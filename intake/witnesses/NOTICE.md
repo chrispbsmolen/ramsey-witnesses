@@ -3,6 +3,9 @@
 Each file here is a third-party file, stored under its license or with its author's written permission. For each: the
 creator, the source, the license, and what was changed.
 
+The file R3_3_3_7_n258.colormat.gz was built here (MIT, this repository) from a file already in the repository. Its
+entry below says how.
+
 ## R3_23_n138.g6.gz
 
 - Creator: ste-al (GitHub)
@@ -121,3 +124,10 @@ SOFTWARE.
 - License: none
 - Changed: the author sent the order and the connection set of a circulant graph. The graph6 file was written here from
   them (`intake/checks/2026-11-22_kuznetsov_R6_14_n356/connection_set.txt`)
+
+## R3_3_3_7_n258.colormat.gz
+
+- Creator: built here, 29 November 2026, by Robertson's construction (Electron. J. Combin. 6 (1999) #R3, Part Two)
+- Source: Geoffrey Exoo's (3,3,7;84) coloring, `phase2/witnesses/R3_3_7_n84.colormat.gz`, sent by him on 16 November 2026
+- License: MIT (this repository)
+- How it was built: `intake/checks/2026-11-29_built_R3_3_3_7_n258/build/BUILD.md`
