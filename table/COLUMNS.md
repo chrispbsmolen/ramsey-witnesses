@@ -28,7 +28,7 @@ columns `status_4_nov`, `label_phase2` and `label_in_phase`, with the meaning th
 | license | the license found for the file |
 | held | stored here, or linked at its fixed address |
 | file, url, sha256 | where the file is and its SHA-256 |
-| canonical_hash | SHA-256 of a canonical form of the graph (pynauty certificate), so that two files of the same graph are recognized. Computed for intake rows |
+| canonical_hash | SHA-256 of a canonical form of the graph (pynauty certificate), so that two files of the same graph are recognized. For a coloring with more than two colors, the certificate of the layered graph that `intake/check_colormat.py` describes (colors kept as numbered). Computed for intake rows |
 | checks | two checkers, every color; two checkers, symmetry-reduced; two checkers and a cited theorem; one checker, every color; one checker, some colors; not completed; not checked; failed |
 | check_scope | what was checked, in the words of the record |
 | check_date | the date of the check run here, where recorded |
