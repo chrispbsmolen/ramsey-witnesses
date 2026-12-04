@@ -83,6 +83,24 @@ bounds) searches for a clique of the forbidden size. `selftest.py` checks the so
 graphs and on planted cliques and corrupted witnesses; `crosscheck.py` rechecks some witnesses with networkx, which
 shares no solver code with `clique.c`.
 
+## How to use this
+
+Nothing needs installing to read the table: it is on this page, and every file can be viewed or downloaded from the
+browser.
+
+1. Find the Ramsey number in `table/register.csv`, which has one row for every witness file listed here: the number
+   (column `cell`), the bound it gives, the file or its address, and who made it. GitHub shows it as a table you can search.
+   `table/CURRENT.md` and the current table below summarize where each number stands, and `table/cells.csv` has one
+   row for each lower bound in the survey.
+2. Open the file named in the row's `file` column. Most are graph6 (`.g6`, a graph) or `.colormat` (n lines of n
+   digits, the digit in row i, column j being the color of edge ij); `.gz` files are gzip-compressed. The
+   `.lengths.gz` files and the other formats are described in `phase2/README.md` (File formats) and at the top of
+   `verify_ramsey.py`. Each witness entered since 21 November 2026 has its check record in `intake/checks/<id>/`.
+3. To check a graph6 or colormat file yourself (Python 3 with numpy, and a C compiler):
+   `python3 verify_ramsey.py g6 FILE k,l` for a graph, or `python3 verify_ramsey.py colormat FILE k1,k2,...` for a
+   coloring. `verify_ramsey.py` lists the other formats it reads at its top, and `phase2/check_phase2.py` also reads
+   the `.lengths.gz` files.
+
 The current table comes first. The dated sections after it are kept, with their dates added to the headings: the results of 4 November 2026
 (phase 1), and phase 2 (7 to 21 November 2026), which added witnesses, checks and notes for the 105 cells that had no
 public witness then and is kept in `phase2/`. Two statements, one of them in the License section, are corrected and
