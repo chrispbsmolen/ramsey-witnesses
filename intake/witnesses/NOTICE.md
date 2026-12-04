@@ -131,3 +131,12 @@ SOFTWARE.
 - Source: Geoffrey Exoo's (3,3,7;84) coloring, `phase2/witnesses/R3_3_7_n84.colormat.gz`, sent by him on 16 November 2026
 - License: MIT (this repository)
 - How it was built: `intake/checks/2026-11-29_built_R3_3_3_7_n258/build/BUILD.md`
+
+## R3_23_n139.g6.gz, R3_23_n140.g6.gz and R3_23_n140_surgery.g6.gz
+
+- Creator: ste-al (GitHub)
+- Source: https://github.com/ste-al/ramsey-zero, files `certificates/R3-23_n139.g6` (commit
+  9b907685ae5d3039a4e651a94dd053d0328be1db), `certificates/R3-23_n140.g6` (commit 9325ff40cc43f2e2f3ccbc9523450c72a38e7717)
+  and `certificates/R3-23_n140_surgery.g6` (commit 8987ff2b1bb8c3906b29e74e860f767e0e30e6d5)
+- License: MIT, the same copyright and permission notice as for R3_23_n138.g6.gz above (Copyright (c) 2026 ste-al)
+- Changed: compressed with gzip -n -9; the content is the file as published
