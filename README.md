@@ -90,7 +90,7 @@ Checked witnesses that give more than the survey's table:
 | R(6,6,6,6,6,6) | 4515702 [Row2/Row3 (linear Ramsey graphs)] | 5499102 | Rowley, A generalised linear Ramsey graph construction, Australas. J. Combin. 81(2) (2021) 245-256, Def. 3.1 and Thm 3.2 p.248, construction and proof pp.248-250, with Rowley Table 1 and its ancillary sheet: U = (6,6,3;235), column 15, phi = 100, V = the R(6,6,6,6) object, N = 234*23500+1+100 = 5499101 | built here from a published construction | two checkers and a cited theorem | above the survey table | 2026-11-12 |
 | R(3,3,3,7) | 247 [6.2.h (derived, unpublished explicit)] | 259 | built here by Robertson's construction (Electron. J. Combin. 6 (1999) #R3, Part Two) from Geoffrey Exoo's (3,3,7;84) coloring | built here from a published construction | two checkers, every color | implied by the survey's own items | 2026-11-29 |
 
-Intake: 15 accepted, 0 pending, 0 recorded as claims with no file checked here (`table/CURRENT.md`). To offer a witness, open a GitHub issue
+Intake: 16 accepted, 0 pending, 0 recorded as claims with no file checked here (`table/CURRENT.md`). To offer a witness, open a GitHub issue
 with the template "Offer a witness".
 
 ## Results of 4 November 2026 (phase 1)
