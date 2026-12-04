@@ -1,9 +1,15 @@
 """Check a multicolor witness in colormat form as registration/REGISTRATION_intake.md requires.
 
-usage: python3 intake/check_colormat.py FILE K0,K1,... OUTDIR
+usage: python3 intake/check_colormat.py FILE K0,K1,... OUTDIR [--circulant]
 
 FILE: n lines of n digits (gzip allowed), digit = color of edge ij, colors numbered from 0 in the order of the
 bounds K0, K1, ...; the diagonal is ignored. Color c must contain no clique of size Kc.
+
+--circulant: the symmetry reduction of phase-2 Amendment 1, for a coloring invariant under i -> i + 1 mod n. Both
+readers' matrices are first checked to satisfy color(i, j) = color(0, j - i mod n) for every pair, so the rotation is an
+automorphism of every color and the group it generates is transitive. Every clique then has a copy through vertex 0, so
+clique.c runs with --sym on the whole color graph and gen0 runs on the color-c neighborhood of vertex 0 with size Kc - 1.
+Controls are run on the same reduced problems.
 """
 import os, sys, gzip, json, time, random, hashlib, subprocess
 import numpy as np
@@ -11,6 +17,7 @@ import pynauty
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 src, ks, out = sys.argv[1], [int(x) for x in sys.argv[2].split(',')], sys.argv[3]
+CIRC = '--circulant' in sys.argv[4:]
 os.makedirs(out, exist_ok=True)
 log = open(os.path.join(out, 'checks.jsonl'), 'a')
 
@@ -58,16 +65,31 @@ def text(a, color):
                                 for i in range(n))
 
 
+def nbhd(a, color):
+    """The color-c neighborhood of vertex 0, as a coloring of its own (only color c matters to gen0)."""
+    vs = [v for v in range(1, len(a)) if a[0][v] == color]
+    return [[a[x][y] for y in vs] for x in vs]
+
+
 def ask(checker, a, color, size, what):
     t = time.time()
+    args = [os.path.join(out, 'bin', checker)]
+    if CIRC and checker == 'clique':
+        args += [str(size), '--sym']
+    elif CIRC and checker == 'gen0':
+        a, size = nbhd(a, color), size - 1
+        args += [str(size)]
+    else:
+        args += [str(size)]
     body = text(a, color)
     try:
-        p = subprocess.run([os.path.join(out, 'bin', checker), str(size)], input=body, capture_output=True, text=True,
+        p = subprocess.run(args, input=body, capture_output=True, text=True,
                            timeout=3600)
         ans = p.stdout.strip()
     except subprocess.TimeoutExpired:
         ans = 'TIMEOUT after 3600 s'
-    record(step=what, checker=checker, color=color, clique_size=size,
+    record(step=what, checker=' '.join([checker] + args[2:]) + (' (vertex-0 neighborhood, size - 1)' if CIRC and checker == 'gen0' else ''),
+           color=color, clique_size=size, n_input=len(a),
            input_sha256=hashlib.sha256(body.encode()).hexdigest(), answer=ans, seconds=round(time.time() - t, 1))
     return ans
 
@@ -75,6 +97,8 @@ def ask(checker, a, color, size, what):
 def plant(a, color, size, seed):
     b = [row[:] for row in a]
     vs = random.Random(seed).sample(range(len(a)), size)
+    if CIRC:  # the reduced checks see only cliques through vertex 0, so the planted clique contains it
+        vs = [0] + random.Random(seed).sample(range(1, len(a)), size - 1)
     for x in vs:
         for y in vs:
             if x != y:
@@ -122,6 +146,12 @@ record(step='read', file=os.path.basename(src), file_sha256=hashlib.sha256(open(
        readers_agree=A == B, reader_for_clique='numpy over each line', reader_for_gen0='own character reader')
 if A != B or not square or not symmetric or colors != list(range(r)):
     raise SystemExit('the readers disagree, or the matrix is not a symmetric coloring with colors 0..%d' % (r - 1))
+if CIRC:
+    rot = [all(M[i][j] == M[0][(j - i) % n] for i in range(n) for j in range(n) if i != j) for M in (A, B)]
+    record(step='reduction', kind='circulant (phase-2 Amendment 1)', automorphism='i -> i + 1 mod n',
+           checked_on_both_readers=rot, transitive=True)
+    if not all(rot):
+        raise SystemExit('--circulant given, but the coloring is not invariant under i -> i + 1 mod n')
 record(step='canonical form', tool='pynauty %s certificate of the layered graph (see canonical_hash)' % pynauty.__version__,
        canonical_hash=canonical_hash(B, r))
 
