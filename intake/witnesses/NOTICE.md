@@ -3,8 +3,8 @@
 Each file here is a third-party file, stored under its license or with its author's written permission. For each: the
 creator, the source, the license, and what was changed.
 
-The file R3_3_3_7_n258.colormat.gz was built here (MIT, this repository) from a file already in the repository. Its
-entry below says how.
+The files R3_3_3_7_n258.colormat.gz and R8_8_8_n6533.colormat.gz were built here (MIT, this repository) from files
+already in the repository. Their entries below say how.
 
 ## R3_23_n138.g6.gz
 
@@ -149,3 +149,11 @@ SOFTWARE.
 - License: none
 - Changed: each of his files gives the order and the first column of a circulant coloring. The full color matrix was
   written here from it, with the colors renumbered 3, 1, 2 -> 0, 1, 2, so that color 0 is the triangle-free one
+
+## R8_8_8_n6533.colormat.gz
+
+- Creator: built here, 28 November 2026, by the route of Rowley, arXiv:2203.13476v3 Sec. 7 (Cor. 5 of Xu, Xie, Exoo,
+  Radziszowski, Electron. J. Combin. 11 (2004) #R35, applied twice)
+- Source: Fred Rowley's (3,7,7;673) coloring, `intake/witnesses/R3_7_7_n673_rowley.colormat.gz`
+- License: MIT (this repository)
+- How it was built and what was checked: `intake/checks/2026-11-28_built_R8_8_8_n6533/CHECKS.md`. Its row is pending

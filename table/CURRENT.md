@@ -86,7 +86,7 @@ Written by `table/make_register.py` from `table/register.csv` and `table/cells.c
 
 | number | witness | bound the file would give, or the bound claimed | decision | checks |
 |---|---|---|---|---|
-| none | | | | |
+| R(8,8,8) | `in:2026-11-28_built_R8_8_8_n6533` | 6534 | pending | two checkers and a cited theorem |
 
 ## Claims with no file checked here
 
