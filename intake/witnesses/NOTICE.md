@@ -140,3 +140,12 @@ SOFTWARE.
   and `certificates/R3-23_n140_surgery.g6` (commit 8987ff2b1bb8c3906b29e74e860f767e0e30e6d5)
 - License: MIT, the same copyright and permission notice as for R3_23_n138.g6.gz above (Copyright (c) 2026 ste-al)
 - Changed: compressed with gzip -n -9; the content is the file as published
+
+## R3_7_7_n673_rowley.colormat.gz and R3_10_10_n2480.colormat.gz
+
+- Creator: Fred Rowley
+- Source: sent by the author by email on 28 November 2026 (files `tft(7,7,3;673;202).adh` and `cyc(10,10,3;2480).adh`).
+  Published here with his written permission (email of 29 November 2026), credited to him
+- License: none
+- Changed: each of his files gives the order and the first column of a circulant coloring. The full color matrix was
+  written here from it, with the colors renumbered 3, 1, 2 -> 0, 1, 2, so that color 0 is the triangle-free one
