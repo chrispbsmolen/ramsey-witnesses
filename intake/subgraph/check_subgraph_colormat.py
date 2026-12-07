@@ -1,0 +1,212 @@
+"""Check a phase 3 witness: color c of the coloring contains no copy of pattern c.
+
+usage: python3 intake/subgraph/check_subgraph_colormat.py FILE PATTERN0/PATTERN1/... OUTDIR [--extend=C:A-B:D]
+
+FILE: n lines of n digits (gzip allowed), digit = color of edge ij, colors numbered from 0 in the
+order of the patterns; the diagonal is ignored (same format as intake/check_colormat.py).
+Patterns are survey names (intake/subgraph/patterns.py), separated by '/', e.g.  C4/K1,6  or  K4-e/K4-e/K4-e.
+
+For every color two independent exact checkers run on the whole color graph (no symmetry reduction):
+  pattern not complete: (a) subg.c, backtracking in C, its own reader of the color matrix;
+                        (b) subg_vf2.py, networkx VF2, its own reader.
+  pattern Kk:           the repository's clique checkers clique.c and gen0.c, as for the classical
+                        cells (registration/REGISTRATION_phase3.md, Amendment 2: in a color whose
+                        forbidden graph is complete, these two replace subg.c and VF2).
+Both must report "none". Controls: in every color whose pattern has at most n vertices, a copy of
+the pattern planted on random vertices must be found by both (a pattern with more than n vertices
+cannot be planted, and cannot occur, in a coloring of K_n). Every result is appended to OUTDIR/checks.jsonl.
+
+--extend=C:A-B:D  the one-vertex-larger control of the registration: a new vertex n is joined in color C to
+vertices A..B (inclusive) and in color D to every other vertex. The caller chooses A..B so that theory says
+color C must then contain pattern C (for example, joining the new vertex in color C to a whole K_(m-1) of
+color C makes a K_m, which contains every graph on m vertices). Both checkers must find a copy in color C.
+"""
+import gzip
+import hashlib
+import json
+import os
+import random
+import subprocess
+import sys
+import tempfile
+import time
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+import patterns  # noqa: E402
+
+
+def record(log, **kw):
+    kw["logged_at"] = time.strftime("%Y-%m-%dT%H:%M:%S%z")
+    log.write(json.dumps(kw, sort_keys=True) + "\n")
+    log.flush()
+    print(json.dumps(kw, sort_keys=True), flush=True)
+
+
+def load(path):
+    b = open(path, "rb").read()
+    return gzip.decompress(b) if path.endswith(".gz") else b
+
+
+def rows_of(data):
+    rows = []
+    for line in data.decode("ascii").splitlines():
+        r = "".join(ch for ch in line if not ch.isspace())
+        if r:
+            rows.append(list(r))
+    return rows
+
+
+ROOT = os.path.dirname(os.path.dirname(HERE))
+CLIQUE_SRC = {"clique": os.path.join(ROOT, "clique.c"),
+              "gen0": os.path.join(ROOT, "phase2", "scripts_as_run", "build_round2", "checker", "gen0.c")}
+
+
+def build_clique_tools(bindir):
+    os.makedirs(bindir, exist_ok=True)
+    for name, src in CLIQUE_SRC.items():
+        subprocess.run(["cc", "-O2", "-o", os.path.join(bindir, name), src], check=True)
+
+
+def run_clique_pair(bindir, rows, color, k):
+    n = len(rows)
+    body = "%d\n" % n + "".join(
+        "".join("1" if i != j and int(rows[i][j]) == color else "0" for j in range(n)) + "\n" for i in range(n))
+    out = {}
+    for tool in ("clique", "gen0"):
+        t0 = time.time()
+        r = subprocess.run([os.path.join(bindir, tool), str(k)], input=body, capture_output=True, text=True)
+        ans = r.stdout.strip()
+        word = "none" if ans.startswith("NONE") else ("found" if ans.startswith("FOUND") else "error:" + ans[:60])
+        out[tool] = (word, [ans], round(time.time() - t0, 3))
+    return out
+
+
+def checker_ids():
+    """SHA-256 of every checker source and of the subg binary used, and the Python and networkx versions, so each
+    record says exactly which tested programs produced it."""
+    def h(path):
+        return hashlib.sha256(open(path, "rb").read()).hexdigest() if os.path.exists(path) else None
+    import networkx
+    ids = {name: h(os.path.join(HERE, name)) for name in ("check_subgraph_colormat.py", "subg.c", "subg_vf2.py", "patterns.py")}
+    ids["subg binary"] = h(os.path.join(HERE, "subg"))
+    for name, src in CLIQUE_SRC.items():
+        ids[name + ".c"] = h(src)
+    ids["python"] = sys.version.split()[0]
+    ids["networkx"] = networkx.__version__
+    return ids
+
+
+def is_complete(nm):
+    """True when the pattern is a complete graph, whatever its name (C3 is K3)."""
+    k, edges = patterns.parse(nm)
+    return len(edges) == k * (k - 1) // 2
+
+
+def run_both(pfile, mfile, color):
+    out = {}
+    for tool, cmd in (
+        ("subg.c", [os.path.join(HERE, "subg"), "colormat-find", pfile, mfile, str(color)]),
+        ("subg_vf2.py", [sys.executable, os.path.join(HERE, "subg_vf2.py"), "colormat-find", pfile, mfile, str(color)]),
+    ):
+        t0 = time.time()
+        r = subprocess.run(cmd, capture_output=True, text=True)
+        if r.returncode != 0:
+            raise SystemExit(tool + " failed: " + r.stderr)
+        res = r.stdout.split()
+        out[tool] = (res[2], res[3:], round(time.time() - t0, 3))
+    return out
+
+
+def main():
+    src, names, outdir = sys.argv[1], sys.argv[2], sys.argv[3]
+    pats = [x for x in names.split("/") if x]
+    for nm in pats:
+        patterns.parse(nm)  # raises on an unknown name
+    os.makedirs(outdir, exist_ok=True)
+    log = open(os.path.join(outdir, "checks.jsonl"), "a")
+    data = load(src)
+    rows = rows_of(data)
+    n = len(rows)
+    if any(len(r) != n for r in rows):
+        raise SystemExit("not square")
+    colors = set()
+    for i in range(n):
+        for j in range(n):
+            if i != j:
+                if rows[i][j] != rows[j][i]:
+                    raise SystemExit("not symmetric")
+                colors.add(int(rows[i][j]))
+    if not colors <= set(range(len(pats))):
+        raise SystemExit(f"colors used {sorted(colors)} but {len(pats)} patterns given")
+    sha = hashlib.sha256(open(src, "rb").read()).hexdigest()
+    record(log, check="input", file=os.path.basename(src), sha256=sha, n=n, patterns=pats, checkers=checker_ids())
+    tmp = tempfile.mkdtemp()
+    mfile = os.path.join(tmp, "m.txt")
+    with open(mfile, "w") as f:
+        f.write("\n".join("".join(r) for r in rows) + "\n")
+    # subg.c and VF2 read the witness file itself with their own readers; only a gzip file,
+    # which neither reads, is given to them as the decompressed copy written above
+    wfile = mfile if src.endswith(".gz") else src
+    all_ok = True
+    rng = random.Random(sha)
+    bindir = os.path.join(tmp, "bin")
+    if any(is_complete(nm) for nm in pats):
+        build_clique_tools(bindir)
+    for c, nm in enumerate(pats):
+        pfile = os.path.join(tmp, f"p{c}.txt")
+        patterns.write_patterns([nm], pfile)
+        if is_complete(nm):
+            res = run_clique_pair(bindir, rows, c, patterns.parse(nm)[0])
+        else:
+            res = run_both(pfile, wfile, c)
+        ok = all(v[0] == "none" for v in res.values())
+        all_ok &= ok
+        record(log, check="no_copy", color=c, pattern=nm, result="PASS" if ok else "FAIL",
+               **{t: {"answer": v[0], "map": v[1], "seconds": v[2]} for t, v in res.items()})
+        # control: plant a copy of the pattern in color c
+        k, edges = patterns.parse(nm)
+        if k <= n:
+            verts = rng.sample(range(n), k)
+            planted = [r[:] for r in rows]
+            for u, v in edges:
+                a, b = verts[u], verts[v]
+                planted[a][b] = planted[b][a] = str(c)
+            cfile = os.path.join(tmp, f"planted{c}.txt")
+            with open(cfile, "w") as f:
+                f.write("\n".join("".join(r) for r in planted) + "\n")
+            res2 = run_clique_pair(bindir, planted, c, k) if is_complete(nm) else run_both(pfile, cfile, c)
+            ok2 = all(v[0] == "found" for v in res2.values())
+            all_ok &= ok2
+            record(log, check="control_planted", color=c, pattern=nm, vertices=verts,
+                   result="PASS" if ok2 else "FAIL", **{t: v[0] for t, v in res2.items()})
+    for arg in sys.argv[4:]:
+        if not arg.startswith("--extend="):
+            continue
+        cc, rng_, dd = arg.split("=", 1)[1].split(":")
+        cc, dd = int(cc), int(dd)
+        a, b = map(int, rng_.split("-"))
+        ext = [r[:] + [str(cc) if a <= i <= b else str(dd)] for i, r in enumerate(rows)]
+        ext.append([str(cc) if a <= j <= b else str(dd) for j in range(n)] + ["0"])
+        efile = os.path.join(tmp, f"extended{cc}.txt")
+        with open(efile, "w") as f:
+            f.write("\n".join("".join(r) for r in ext) + "\n")
+        nm = pats[cc]
+        pfile = os.path.join(tmp, f"p{cc}.txt")
+        patterns.write_patterns([nm], pfile)
+        if is_complete(nm):
+            if not os.path.exists(os.path.join(bindir, "clique")):
+                build_clique_tools(bindir)
+            res3 = run_clique_pair(bindir, ext, cc, patterns.parse(nm)[0])
+        else:
+            res3 = run_both(pfile, efile, cc)
+        ok3 = all(v[0] == "found" for v in res3.values())
+        all_ok &= ok3
+        record(log, check="control_extension", color=cc, pattern=nm, joined_in_color=cc, to_vertices=[a, b],
+               other_color=dd, n_extended=n + 1, result="PASS" if ok3 else "FAIL", **{t: v[0] for t, v in res3.items()})
+    record(log, check="summary", file=os.path.basename(src), sha256=sha, result="PASS" if all_ok else "FAIL")
+    sys.exit(0 if all_ok else 1)
+
+
+if __name__ == "__main__":
+    main()

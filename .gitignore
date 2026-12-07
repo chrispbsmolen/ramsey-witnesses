@@ -2,3 +2,10 @@ data/
 __pycache__/
 *.pyc
 /clique
+/intake/subgraph/subg
+/intake/subgraph/.venv/
+/intake/subgraph/build/
+/intake/subgraph/geng
+/intake/subgraph/out_*/
+/recheck_*/
+/intake/subgraph/pynauty-*.tar.gz
