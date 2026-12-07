@@ -68,6 +68,7 @@ current = '\n'.join([
     % (tint['accepted'], tint['pending'], tint['noted']) + ' (`table/CURRENT.md`). To offer a witness, open a GitHub issue',
     'with the template "Offer a witness".'])
 phase2 = rd('phase2/README_section.md') + '\n' if os.path.exists('phase2/README_section.md') else ''
+phase3 = rd('phase3/README_section.md') + '\n' if os.path.exists('phase3/README_section.md') else ''
 fl = rd('results/fetch_log.txt').split('\n'); fetch_ok = sum(1 for l in fl if l.startswith('OK ')); fetch_n = len(fl) - 1
 
 readme = f'''# ramsey-witnesses
@@ -193,6 +194,7 @@ of K_127):
 construction these give the survey's bounds for {pc}, whose graphs were not built or checked here by 4 November (status RECIPE). Phase 2 built them, and their status on 16 November is in the section Phase 2.
 
 {phase2}
+{phase3}
 ## Usage
 
 Python 3 with numpy and networkx (`requirements.txt`), a C compiler (`clique.c` is compiled on first use) and,

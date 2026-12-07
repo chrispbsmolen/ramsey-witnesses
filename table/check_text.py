@@ -13,16 +13,20 @@ os.chdir(ROOT)
 CRLF = ['phase2/coverage.csv', 'phase2/witnesses/manifest.csv', 'phase2/checks/logs/INDEX.csv',
         'phase2/scripts_as_run/INDEX.csv', 'phase2/above_survey.csv', 'sources/manifest.csv', 'survey/search_notes.csv',
         'results/coverage.csv', 'table/register.csv', 'table/cells.csv', 'table/claims.csv', 'table/intake.csv',
-        'table/closed_inputs.csv', 'table/phase2_entered.csv']
+        'table/closed_inputs.csv', 'table/phase2_entered.csv', 'phase3/coverage.csv',
+        'phase3/cells_V.csv', 'phase3/cells_DS1rev18_tables_III_XIII.csv']
 PROSE = ['README.md', 'CORRECTIONS.md', 'CITATION.cff', 'phase2/README.md', 'phase2/NOTES.md', 'phase2/COVERAGE.md',
          'phase2/CHECKS.md', 'table/COLUMNS.md', 'table/CURRENT.md', 'registration/EDITS.md',
-         'registration/REGISTRATION_intake.md', 'intake/witnesses/NOTICE.md', '.github/ISSUE_TEMPLATE/offer_a_witness.md']
+         'registration/REGISTRATION_intake.md', 'intake/witnesses/NOTICE.md', '.github/ISSUE_TEMPLATE/offer_a_witness.md',
+         'phase3/README.md', 'phase3/README_section.md', 'phase3/COVERAGE.md', 'phase3/VERIFICATION_LOG.md',
+         'intake/subgraph/README.md', 'phase3/checker_tests/README.md']
 BRITISH = re.compile(r'colour|licence|neighbour|labelled|labelling|afterwards|behaviour|favour|honour|centre|'
                      r'organis|recognis|summaris|minimis|maximis|optimis|analyse|stabilis|catalogue|modelling|'
                      r'travelled|whilst|amongst|programme|artefact', re.I)
 TITLES = ['Neighbourhood counting and new bounds for small three-colour Ramsey numbers']
 
-EDITIONS = ['registration/REGISTRATION_phase1.md', 'registration/REGISTRATION_phase2.md']
+EDITIONS = ['registration/REGISTRATION_phase1.md', 'registration/REGISTRATION_phase2.md',
+            'registration/REGISTRATION_phase3.md']
 PRIVATE = re.compile(r'~/')
 
 bad = []
