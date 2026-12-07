@@ -1,0 +1,200 @@
+table,G,H,survey_kind,survey_value,witness_n,survey_ref,survey_ref_from,route
+Va,P3,P3,exact,3,2,GeGy,"5.1.a, p.34",paper_form
+Va,P3,C3,exact,5,4,FLPS,"4.1.l, p.26",paper_form
+Va,C3,P3,exact,5,4,FLPS,"4.1.l, p.26",paper_form
+Va,C3,C3,exact,6,5,BaLiu;Bush;GG,"4.1.a, p.25",five_cycle
+Va,P3,P4,exact,4,3,GeGy,"5.1.a, p.34",paper_form
+Va,P3,C4,exact,4,3,FLPS,"4.1.l, p.26",paper_form
+Va,C3,P4,exact,7,6,FLPS,"4.1.l, p.26",paper_form
+Va,C3,C4,exact,7,6,Ros1;FS1;ChaS,"4.1.c, 4.1.b, p.25",paper_form
+Va,P3,P5,exact,5,4,GeGy,"5.1.a, p.34",paper_form
+Va,P3,C5,exact,5,4,FLPS,"4.1.l, p.26",paper_form
+Va,C3,P5,exact,9,8,FLPS,"4.1.l, p.26",paper_form
+Va,C3,C5,exact,9,8,Ros1;FS1;ChaS,"4.1.c, 4.1.b, p.25",paper_form
+Va,P3,P6,exact,6,5,GeGy,"5.1.a, p.34",paper_form
+Va,P3,C6,exact,6,5,FLPS,"4.1.l, p.26",paper_form
+Va,C3,P6,exact,11,10,FLPS,"4.1.l, p.26",paper_form
+Va,C3,C6,exact,11,10,Ros1;FS1;ChaS,"4.1.c, 4.1.b, p.25",paper_form
+Va,P3,P7,exact,7,6,GeGy,"5.1.a, p.34",paper_form
+Va,P3,C7,exact,7,6,FLPS,"4.1.l, p.26",paper_form
+Va,C3,P7,exact,13,12,FLPS,"4.1.l, p.26",paper_form
+Va,C3,C7,exact,13,12,Ros1;FS1;ChaS,"4.1.c, 4.1.b, p.25",paper_form
+Va,P3,P8,exact,8,7,GeGy,"5.1.a, p.34",paper_form
+Va,P3,C8,exact,8,7,FLPS,"4.1.l, p.26",paper_form
+Va,C3,P8,exact,15,14,FLPS,"4.1.l, p.26",paper_form
+Va,C3,C8,exact,15,14,Ros1;FS1;ChaS,"4.1.c, 4.1.b, p.25",paper_form
+Va,P3,P9,exact,9,8,GeGy,"5.1.a, p.34",paper_form
+Va,P3,C9,exact,9,8,FLPS,"4.1.l, p.26",paper_form
+Va,C3,P9,exact,17,16,FLPS,"4.1.l, p.26",paper_form
+Va,C3,C9,exact,17,16,Ros1;FS1;ChaS,"4.1.c, 4.1.b, p.25",paper_form
+Va,P3,P10,exact,10,9,GeGy,"5.1.a, p.34",paper_form
+Va,P3,C10,exact,10,9,FLPS,"4.1.l, p.26",paper_form
+Va,C3,P10,exact,19,18,FLPS,"4.1.l, p.26",paper_form
+Va,C3,C10,exact,19,18,Ros1;FS1;ChaS,"4.1.c, 4.1.b, p.25",paper_form
+Va,P4,P4,exact,5,4,GeGy,"5.1.a, p.34",paper_form
+Va,P4,C4,exact,5,4,FLPS,"4.1.l, p.26",paper_form
+Va,C4,P4,exact,5,4,FLPS,"4.1.l, p.26",paper_form
+Va,C4,C4,exact,6,5,ChH1,"4.1.a, p.25",five_cycle
+Va,P4,P5,exact,6,5,GeGy,"5.1.a, p.34",paper_form
+Va,P4,C5,exact,7,6,FLPS,"4.1.l, p.26",paper_form
+Va,C4,P5,exact,6,5,FLPS,"4.1.l, p.26",paper_form
+Va,C4,C5,exact,7,6,Ros1;FS1,"4.1.c, p.25",paper_form
+Va,P4,P6,exact,7,6,GeGy,"5.1.a, p.34",paper_form
+Va,P4,C6,exact,7,6,FLPS,"4.1.l, p.26",paper_form
+Va,C4,P6,exact,7,6,FLPS,"4.1.l, p.26",paper_form
+Va,C4,C6,exact,7,6,Ros1;FS1;ChaS,"4.1.c, 4.1.b, p.25",paper_form
+Va,P4,P7,exact,8,7,GeGy,"5.1.a, p.34",paper_form
+Va,P4,C7,exact,8,7,FLPS,"4.1.l, p.26",paper_form
+Va,C4,P7,exact,8,7,FLPS,"4.1.l, p.26",paper_form
+Va,C4,C7,exact,8,7,Ros1;FS1;ChaS,"4.1.c, 4.1.b, p.25",paper_form
+Va,P4,P8,exact,9,8,GeGy,"5.1.a, p.34",paper_form
+Va,P4,C8,exact,9,8,FLPS,"4.1.l, p.26",paper_form
+Va,C4,P8,exact,9,8,FLPS,"4.1.l, p.26",paper_form
+Va,C4,C8,exact,9,8,Ros1;FS1;ChaS,"4.1.c, 4.1.b, p.25",paper_form
+Va,P4,P9,exact,10,9,GeGy,"5.1.a, p.34",paper_form
+Va,P4,C9,exact,10,9,FLPS,"4.1.l, p.26",paper_form
+Va,C4,P9,exact,10,9,FLPS,"4.1.l, p.26",paper_form
+Va,C4,C9,exact,10,9,Ros1;FS1;ChaS,"4.1.c, 4.1.b, p.25",paper_form
+Va,P4,P10,exact,11,10,GeGy,"5.1.a, p.34",paper_form
+Va,P4,C10,exact,11,10,FLPS,"4.1.l, p.26",paper_form
+Va,C4,P10,exact,11,10,FLPS,"4.1.l, p.26",paper_form
+Va,C4,C10,exact,11,10,Ros1;FS1;ChaS,"4.1.c, 4.1.b, p.25",paper_form
+Va,P5,P5,exact,6,5,GeGy,"5.1.a, p.34",paper_form
+Va,P5,C5,exact,9,8,FLPS,"4.1.l, p.26",paper_form
+Va,C5,P5,exact,9,8,FLPS,"4.1.l, p.26",paper_form
+Va,C5,C5,exact,9,8,Ros1;FS1;ChaS,"4.1.c, 4.1.b, p.25",paper_form
+Va,P5,P6,exact,7,6,GeGy,"5.1.a, p.34",paper_form
+Va,P5,C6,exact,7,6,FLPS,"4.1.l, p.26",paper_form
+Va,C5,P6,exact,11,10,FLPS,"4.1.l, p.26",paper_form
+Va,C5,C6,exact,11,10,Ros1;FS1;ChaS,"4.1.c, 4.1.b, p.25",paper_form
+Va,P5,P7,exact,8,7,GeGy,"5.1.a, p.34",paper_form
+Va,P5,C7,exact,9,8,FLPS,"4.1.l, p.26",paper_form
+Va,C5,P7,exact,13,12,FLPS,"4.1.l, p.26",paper_form
+Va,C5,C7,exact,13,12,Ros1;FS1;ChaS,"4.1.c, 4.1.b, p.25",paper_form
+Va,P5,P8,exact,9,8,GeGy,"5.1.a, p.34",paper_form
+Va,P5,C8,exact,9,8,FLPS,"4.1.l, p.26",paper_form
+Va,C5,P8,exact,15,14,FLPS,"4.1.l, p.26",paper_form
+Va,C5,C8,exact,15,14,Ros1;FS1;ChaS,"4.1.c, 4.1.b, p.25",paper_form
+Va,P5,P9,exact,10,9,GeGy,"5.1.a, p.34",paper_form
+Va,P5,C9,exact,10,9,FLPS,"4.1.l, p.26",paper_form
+Va,C5,P9,exact,17,16,FLPS,"4.1.l, p.26",paper_form
+Va,C5,C9,exact,17,16,Ros1;FS1;ChaS,"4.1.c, 4.1.b, p.25",paper_form
+Va,P5,P10,exact,11,10,GeGy,"5.1.a, p.34",paper_form
+Va,P5,C10,exact,11,10,FLPS,"4.1.l, p.26",paper_form
+Va,C5,P10,exact,19,18,FLPS,"4.1.l, p.26",paper_form
+Va,C5,C10,exact,19,18,Ros1;FS1;ChaS,"4.1.c, 4.1.b, p.25",paper_form
+Va,P6,P6,exact,8,7,GeGy,"5.1.a, p.34",paper_form
+Va,P6,C6,exact,8,7,FLPS,"4.1.l, p.26",paper_form
+Va,C6,P6,exact,8,7,FLPS,"4.1.l, p.26",paper_form
+Va,C6,C6,exact,8,7,Ros1;FS1;ChaS,"4.1.c, 4.1.b, p.25",paper_form
+Va,P6,P7,exact,9,8,GeGy,"5.1.a, p.34",paper_form
+Va,P6,C7,exact,11,10,FLPS,"4.1.l, p.26",paper_form
+Va,C6,P7,exact,9,8,FLPS,"4.1.l, p.26",paper_form
+Va,C6,C7,exact,11,10,Ros1;FS1,"4.1.c, p.25",paper_form
+Va,P6,P8,exact,10,9,GeGy,"5.1.a, p.34",paper_form
+Va,P6,C8,exact,10,9,FLPS,"4.1.l, p.26",paper_form
+Va,C6,P8,exact,10,9,FLPS,"4.1.l, p.26",paper_form
+Va,C6,C8,exact,10,9,Ros1;FS1,"4.1.c, p.25",paper_form
+Va,P6,P9,exact,11,10,GeGy,"5.1.a, p.34",paper_form
+Va,P6,C9,exact,11,10,FLPS,"4.1.l, p.26",paper_form
+Va,C6,P9,exact,11,10,FLPS,"4.1.l, p.26",paper_form
+Va,C6,C9,exact,11,10,Ros1;FS1,"4.1.c, p.25",paper_form
+Va,P6,P10,exact,12,11,GeGy,"5.1.a, p.34",paper_form
+Va,P6,C10,exact,12,11,FLPS,"4.1.l, p.26",paper_form
+Va,C6,P10,exact,12,11,FLPS,"4.1.l, p.26",paper_form
+Va,C6,C10,exact,12,11,Ros1;FS1,"4.1.c, p.25",paper_form
+Va,P7,P7,exact,9,8,GeGy,"5.1.a, p.34",paper_form
+Va,P7,C7,exact,13,12,FLPS,"4.1.l, p.26",paper_form
+Va,C7,P7,exact,13,12,FLPS,"4.1.l, p.26",paper_form
+Va,C7,C7,exact,13,12,Ros1;FS1,"4.1.c, p.25",paper_form
+Va,P7,P8,exact,10,9,GeGy,"5.1.a, p.34",paper_form
+Va,P7,C8,exact,10,9,FLPS,"4.1.l, p.26",paper_form
+Va,C7,P8,exact,15,14,FLPS,"4.1.l, p.26",paper_form
+Va,C7,C8,exact,15,14,Ros1;FS1,"4.1.c, p.25",paper_form
+Va,P7,P9,exact,11,10,GeGy,"5.1.a, p.34",paper_form
+Va,P7,C9,exact,13,12,FLPS,"4.1.l, p.26",paper_form
+Va,C7,P9,exact,17,16,FLPS,"4.1.l, p.26",paper_form
+Va,C7,C9,exact,17,16,Ros1;FS1,"4.1.c, p.25",paper_form
+Va,P7,P10,exact,12,11,GeGy,"5.1.a, p.34",paper_form
+Va,P7,C10,exact,12,11,FLPS,"4.1.l, p.26",paper_form
+Va,C7,P10,exact,19,18,FLPS,"4.1.l, p.26",paper_form
+Va,C7,C10,exact,19,18,Ros1;FS1,"4.1.c, p.25",paper_form
+Va,P8,P8,exact,11,10,GeGy,"5.1.a, p.34",paper_form
+Va,P8,C8,exact,11,10,FLPS,"4.1.l, p.26",paper_form
+Va,C8,P8,exact,11,10,FLPS,"4.1.l, p.26",paper_form
+Va,C8,C8,exact,11,10,Ros1;FS1,"4.1.c, p.25",paper_form
+Va,P8,P9,exact,12,11,GeGy,"5.1.a, p.34",paper_form
+Va,P8,C9,exact,15,14,FLPS,"4.1.l, p.26",paper_form
+Va,C8,P9,exact,12,11,FLPS,"4.1.l, p.26",paper_form
+Va,C8,C9,exact,15,14,Ros1;FS1,"4.1.c, p.25",paper_form
+Va,P8,P10,exact,13,12,GeGy,"5.1.a, p.34",paper_form
+Va,P8,C10,exact,13,12,FLPS,"4.1.l, p.26",paper_form
+Va,C8,P10,exact,13,12,FLPS,"4.1.l, p.26",paper_form
+Va,C8,C10,exact,13,12,Ros1;FS1,"4.1.c, p.25",paper_form
+Va,P9,P9,exact,12,11,GeGy,"5.1.a, p.34",paper_form
+Va,P9,C9,exact,17,16,FLPS,"4.1.l, p.26",paper_form
+Va,C9,P9,exact,17,16,FLPS,"4.1.l, p.26",paper_form
+Va,C9,C9,exact,17,16,Ros1;FS1,"4.1.c, p.25",paper_form
+Va,P9,P10,exact,13,12,GeGy,"5.1.a, p.34",paper_form
+Va,P9,C10,exact,13,12,FLPS,"4.1.l, p.26",paper_form
+Va,C9,P10,exact,19,18,FLPS,"4.1.l, p.26",paper_form
+Va,C9,C10,exact,19,18,Ros1;FS1,"4.1.c, p.25",paper_form
+Va,P10,P10,exact,14,13,GeGy,"5.1.a, p.34",paper_form
+Va,P10,C10,exact,14,13,FLPS,"4.1.l, p.26",paper_form
+Va,C10,P10,exact,14,13,FLPS,"4.1.l, p.26",paper_form
+Va,C10,C10,exact,14,13,Ros1;FS1,"4.1.c, p.25",paper_form
+Vb,C3,K3,exact,6,5,BaLiu;Bush,"Table Vb cell ""2.1.a"", p.28; item 2.1.a, p.7 (credited there for R(3,3) <= 6)",classical_cell
+Vb,C4,K3,exact,7,6,ChaS,"Table Vb cell ""ChaS"", p.28",ChH2
+Vb,C5,K3,exact,9,8,ChaS,"Table Vb, ""..."" slot; the reference of the row's formula entry for K3 (4.2, p.27)",ChH2
+Vb,C6,K3,exact,11,10,ChaS,"Table Vb, empty reference slot, to the right of a ""..."" slot in the same row; the reference of the row's formula entry for K3 (4.2, p.27)",ChH2
+Vb,C7,K3,exact,13,12,ChaS,"Table Vb, empty reference slot, to the right of a ""..."" slot in the same row; the reference of the row's formula entry for K3 (4.2, p.27)",ChH2
+Vb,C8,K3,exact,15,14,ChaS,"Table Vb, empty reference slot, to the right of a ""..."" slot in the same row; the reference of the row's formula entry for K3 (4.2, p.27)",ChH2
+Vb,C9,K3,exact,17,16,ChaS,"Table Vb, empty reference slot, to the right of a ""..."" slot in the same row; the reference of the row's formula entry for K3 (4.2, p.27)",ChH2
+Vb,C3,K4,exact,9,8,GG,"Table Vb cell ""GG"", p.28",classical_cell
+Vb,C4,K4,exact,10,9,ChH2,"Table Vb cell ""ChH2"", p.28",ChH2
+Vb,C5,K4,exact,13,12,He4;JR4,"Table Vb cell ""He4/JR4"", p.28",ChH2
+Vb,C6,K4,exact,16,15,JR2,"Table Vb cell ""JR2"", p.28",ChH2
+Vb,C7,K4,exact,19,18,YHZ1,"Table Vb cell ""YHZ1"", p.28",ChH2
+Vb,C8,K4,exact,22,21,YHZ1,"Table Vb, ""..."" slot; the reference of the row's formula entry for K4 (4.2, p.27)",ChH2
+Vb,C9,K4,exact,25,24,YHZ1,"Table Vb, empty reference slot, to the right of a ""..."" slot in the same row; the reference of the row's formula entry for K4 (4.2, p.27)",ChH2
+Vb,C3,K5,exact,14,13,GG,"Table Vb cell ""GG"", p.28",classical_cell
+Vb,C4,K5,exact,14,13,Clan,"Table Vb cell ""Clan"", p.28",cited
+Vb,C5,K5,exact,17,16,He2;JR4,"Table Vb cell ""He2/JR4"", p.28",ChH2
+Vb,C6,K5,exact,21,20,JR2,"Table Vb cell ""JR2"", p.28",ChH2
+Vb,C7,K5,exact,25,24,YHZ2,"Table Vb cell ""YHZ2"", p.28",ChH2
+Vb,C8,K5,exact,29,28,BolJY+,"Table Vb cell ""BolJY+"", p.28",ChH2
+Vb,C9,K5,exact,33,32,BolJY+,"Table Vb, ""..."" slot; the reference of the row's formula entry for K5 (4.2, p.27)",ChH2
+Vb,C3,K6,exact,18,17,Kéry,"Table Vb cell ""Kéry"", p.28",classical_cell
+Vb,C4,K6,exact,18,17,Ex2,"Table Vb cell ""Ex2-RoJa1"", p.28; first reference is for the lower bound (4.2.b, p.28)",cited
+Vb,C5,K6,exact,21,20,JR5,"Table Vb cell ""JR5"", p.28",ChH2
+Vb,C6,K6,exact,26,25,Schi1,"Table Vb cell ""Schi1"", p.28",ChH2
+Vb,C7,K6,exact,31,30,Schi1,"Table Vb, ""..."" slot; the reference of the row's formula entry for K6 (4.2, p.27)",ChH2
+Vb,C8,K6,exact,36,35,Schi1,"Table Vb, empty reference slot, to the right of a ""..."" slot in the same row; the reference of the row's formula entry for K6 (4.2, p.27)",ChH2
+Vb,C9,K6,exact,41,40,Schi1,"Table Vb, empty reference slot, to the right of a ""..."" slot in the same row; the reference of the row's formula entry for K6 (4.2, p.27)",ChH2
+Vb,C3,K7,exact,23,22,Ka2,"Table Vb cell ""Ka2-GrY"", p.28; first reference is for the lower bound (4.2.b, p.28)",classical_cell
+Vb,C4,K7,exact,22,21,RaT,"Table Vb cell ""RaT-JR1"", p.28; first reference is for the lower bound (4.2.b, p.28)",authors_graph
+Vb,C5,K7,exact,25,24,Schi2,"Table Vb cell ""Schi2"", p.28",ChH2
+Vb,C6,K7,exact,31,30,CheCZN,"Table Vb cell ""CheCZN"", p.28",ChH2
+Vb,C7,K7,exact,37,36,CheCZN,"Table Vb cell ""CheCZN"", p.28",ChH2
+Vb,C8,K7,exact,43,42,JaBa;Ch+,"Table Vb cell ""JaBa/Ch+"", p.28",ChH2
+Vb,C9,K7,exact,49,48,Ch+,"Table Vb cell ""Ch+"", p.28",ChH2
+Vb,C3,K8,exact,28,27,GR,"Table Vb cell ""GR-McZ"", p.28; first reference is for the lower bound (4.2.b, p.28)",classical_cell
+Vb,C4,K8,exact,26,25,RaT,"Table Vb cell ""RaT"", p.28",authors_graph
+Vb,C5,K8,exact,29,28,LidP,"Table Vb cell ""LidP"", p.28",ChH2
+Vb,C6,K8,exact,36,35,ChenCX,"Table Vb cell ""ChenCX"", p.28",ChH2
+Vb,C7,K8,exact,43,42,ChenCZ1,"Table Vb cell ""ChenCZ1"", p.28",ChH2
+Vb,C8,K8,exact,50,49,JaAl;ZZ3,"Table Vb cell ""JaAl/ZZ3"", p.28",ChH2
+Vb,C9,K8,exact,57,56,BatJA,"Table Vb cell ""BatJA"", p.28",ChH2
+Vb,C3,K9,exact,36,35,Ka2,"Table Vb cell ""Ka2-GR"", p.28; first reference is for the lower bound (4.2.b, p.28)",classical_cell
+Vb,C4,K9,exact,30,29,RaT,"Table Vb cell ""RaT-LaLR"", p.28; first reference is for the lower bound (4.2.b, p.28)",cited
+Vb,C5,K9,bounds,33,32,LidP,"Table Vb cell ""LidP"", p.28",ChH2
+Vb,C6,K9,exact,41,40,LidP,"Table Vb cell ""LidP"", p.28",ChH2
+Vb,C7,K9,exact,49,48,BanAA,"Table Vb cell ""BanAA"", p.28",ChH2
+Vb,C8,K9,exact,56,55,BanAA,"Table Vb cell ""BanAA"", p.28",ChH2
+Vb,C9,K9,conjecture,65,64,FS4;EFRS2,"4.2, p.27 (conjecture); lower bound 5.18.a [ChH2], p.53",ChH2
+Vb,C3,K10,bounds,40,39,Ex5,"Table Vb cell ""Ex5-Ang1"", p.28; first reference is for the lower bound (4.2.b, p.28)",classical_cell
+Vb,C4,K10,exact,36,35,LaLR,"Table Vb cell ""LaLR"", p.28",authors_graph
+Vb,C3,K11,bounds,47,46,Ex20,"Table Vb cell ""Ex20-GoeR1"", p.28; first reference is for the lower bound (4.2.b, p.28)",classical_cell
+Vb,C4,K11,bounds,40,39,VO,"Table Vb cell ""VO-BoRa"", p.28; first reference is for the lower bound (4.2.b, p.28)",authors_graph
+Vb,C3,K12,bounds,53,52,Kol1,"Table Vb cell ""Kol1-Les"", p.28; first reference is for the lower bound (4.2.b, p.28)",classical_cell
+Vb,C4,K12,bounds,43,42,BoRa,"Table Vb cell ""BoRa"", p.28",authors_graph

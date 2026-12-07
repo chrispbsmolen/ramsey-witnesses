@@ -262,6 +262,15 @@ No row is PARTIAL.
 
 **R(3,3,16), built here above the survey's table.** A witness for R(3,3,16), built here, was added on 21 November. It is not one of the 105 cells. Table XIb of the survey lists R(3,3,16) >= 291 [ExT], and that value has a public witness, checked in phase 1. The survey's item 6.2.g (p.58), R(3,k,l) >= 4R(k,l-1) - 3 [XuX2, XXER], with its own entry R(3,15) >= 74 [Kol2] (Tables Ia and IIa), gives 4 * 74 - 3 = 293. `phase2/witnesses/R3_3_16_n292.colormat.gz` is a 3-coloring of K_292 with no triangle in colors 1 and 2 and no K_16 in color 3, so R(3,3,16) >= 293. It was built here by the construction in the proof of Theorem 7 of Xu, Xie, Exoo and Radziszowski (Electron. J. Combin. 11 (2004) #R35, pp.11-12) from Kolodyazhny's (3,15;73) graph, read from the same archived page as the R(3,14) graph. Every color was checked on the whole graph by `clique.c` and `gen0.c`, with controls. This is not a new bound. It is a checked, explicit coloring for the value the survey's own items give. The row is in `phase2/above_survey.csv` and `phase2/COVERAGE.md`, and the logs are in `phase2/checks/logs/build_r3316_292/`.
 
+## Phase 3: the survey's other tables (6 December 2026)
+
+Phase 3 extends the repository to the survey's Tables IIIa to XIII, its other two-color tables and its cycle tables, for graphs that are not complete (paths, cycles, wheels, books, fans, complete bipartite graphs and others), following `registration/REGISTRATION_phase3.md`. Each group of tables is published on its own. The first group, Tables Va (paths and cycles) and Vb (cycles against complete graphs), is in `phase3/`:
+
+- Table Va: all 144 cells VERIFIED. 142 use the constructions printed by Gerencsér and Gyárfás; Faudree, Lawrence, Parsons and Schelp; Faudree and Schelp; and Chartrand and Schuster. Two of these, R(C4,C5) and R(C4,C6), use a printed sentence just outside the range the paper states for it, and their rows say so. R(C3,C3) and R(C4,C4) use the 5-cycle coloring.
+- Table Vb: 42 cells VERIFIED (37 by Chvátal and Harary's Lemma 4, and five C4 cells from the graphs of Radziszowski and Tse, Livinsky, Lange and Radziszowski, Van Overberghe, and Boza and Radziszowski), 10 cells that are classical cells (R(C3, Kn) = R(3, n)), and 3 cells CITED. The conjectured value R(C9,K9) = 65 has its own row, and its lower bound is VERIFIED.
+
+A new pair of exact subgraph checkers (`intake/subgraph/`) was tested against a brute-force count on every graph with up to 8 vertices, and every published check record was made after that test, by the same sources. Every row, with its source and page, is in `phase3/coverage.csv` and `phase3/COVERAGE.md`.
+
 ## Usage
 
 Python 3 with numpy and networkx (`requirements.txt`), a C compiler (`clique.c` is compiled on first use) and,

@@ -1,0 +1,175 @@
+# Phase 3: the survey's other tables (first group, Tables Va and Vb, 6 December 2026)
+
+Phases 1 and 2 covered the classical Ramsey numbers, where every forbidden graph is complete. Radziszowski's
+survey (DS1, revision 18) also has Tables IIIa to XIII, its other two-color tables and its cycle tables (Tables XII and
+XIII are for three or more colors), with graphs that are not complete, such as
+paths, cycles, wheels, books, fans and complete bipartite graphs. A lower bound R(G, H) >= n + 1 is shown by a
+coloring of the edges of K_n in two colors, with no copy of G in the first color and no copy of H in the second
+(a copy is a subgraph, not necessarily induced). Phase 3 builds and checks these colorings in the order set in
+`registration/REGISTRATION_phase3.md`. Each group of tables is published on its own. This first group is Tables Va
+(paths and cycles) and Vb (cycles against complete graphs).
+
+## What is here
+
+| | |
+|---|---|
+| `coverage.csv` | One row per cell of Tables Va and Vb with a lower side. Each row gives the survey's value and reference, the label, the witness and its SHA-256, the construction with the sentence it comes from and its page, who gets credit for the file, and the check record. The file has CRLF line endings. |
+| `COVERAGE.md` | The same rows in short form, with counts. |
+| `witnesses/Va/`, `witnesses/Vb/` | The witness colorings as color matrices: n lines of n digits, where digit c is the color of edge ij. Color 0 must avoid G and color 1 must avoid H. The diagonal is ignored. |
+| `../intake/checks/2026-12-06_phase3_<id>/` | One check record per witness: `checks.jsonl`, with every answer of every checker, and `SHA256SUMS`. |
+| `build_V.py`, `build_Vb.py` | Build every witness listed in `cells_V.csv` and run the checks. |
+| `make_phase3.py` | Writes `coverage.csv`, `COVERAGE.md`, the witness folders and the check records from a build. |
+| `scripts/` | Read the authors' graphs used for the five C4 cells K7, K8, K10, K11 and K12 from their published forms (see below). |
+| `recheck_mac.sh` | Rebuilds and checks every witness and compares each rebuilt coloring with the stored one (or, for a file not stored, its SHA-256); the published check records are the output of its run of 7 December 03:07 (`VERIFICATION_LOG.md`). |
+| `make_cells_V.py` | Writes `cells_V.csv` from the transcription, with the rule for each reference. |
+| `cells_V.csv` | The cells of Tables Va and Vb with a lower side: the survey's value, kind and reference (from the transcription), the order of the witness, and how it is obtained (`route`: the paper's form, Chvátal and Harary's Lemma 4, the classical cell, an author's graph, or cited). The file has CRLF line endings. |
+| `cells_DS1rev18_tables_III_XIII.csv` | The transcription of Tables IIIa to XIII made before any build (789 entries). |
+| `VERIFICATION_LOG.md` | The runs behind this group: the tests of the checkers and the builds. |
+| `checker_tests/` | The output of the checker tests on the final sources. |
+
+## The checkers
+
+Two independent exact checkers look at every color of every witness, and no symmetry reduction is used.
+
+- When the forbidden graph is not complete, the checkers are `intake/subgraph/subg.c`, a backtracking subgraph
+  search in C written here, and `intake/subgraph/subg_vf2.py`, networkx's VF2 matcher. Each reads the witness file
+  itself, with its own reader.
+- When the forbidden graph is complete, the checkers are the repository's `clique.c` and `gen0.c`, as for the
+  classical cells. The graph is taken as complete by its edges, not its name, so C3 (which is K3) counts. The wrapper
+  `check_subgraph_colormat.py` writes that color as a 0/1 matrix, and each of the two programs reads that matrix with
+  its own reader. The registration first named subg.c and VF2 for every color; Amendment 2 (7 December) sets the
+  clique checkers for a complete forbidden graph, because a general subgraph search for K_m in a dense color does not
+  finish in practice (one K11 color on 39 vertices: subg.c stopped after 2 minutes and VF2 after 5, without an
+  answer).
+
+Both subgraph checkers were tested in two ways, and every check record published here was made after the full test, by
+the same sources (each record lists their SHA-256; see `VERIFICATION_LOG.md` for the order of events).
+
+- **Against brute force.** For every graph on 1 to 8 vertices (all 13,598 of them, from nauty's geng) and 94
+  pattern graphs, `subg.c` and VF2 must count the same number of copies as a brute-force count over every injective
+  map. Both find modes must agree with that count. There were 0 disagreements out of 1,278,212 graph and pattern
+  pairs. A copy of the C checker with one deliberate bug was caught, which shows the test can fail.
+- **On known values.** Both checkers re-derived five survey values exhaustively: R(K3,K3) = 6, R(C4,C4) = 6,
+  R(K3,C4) = 7, R(K3,K4-e) = 7 and R(C5,C5) = 9. The last one covers all 274,668 graphs on 9 vertices.
+
+The commands and the results on the final sources are in `checker_tests/` and `intake/subgraph/README.md`.
+
+Every witness check also has these controls.
+
+- In each color, a copy of that color's forbidden graph is planted on random vertices, and both checkers must find
+  it. This is not possible in 16 of the 372 colors checked, all in the P3 rows of Table Va: there the forbidden
+  graph has more vertices than the coloring, so it cannot be planted and cannot occur. Each such row says so in its
+  `checks` column.
+- In each color, the coloring is extended by one vertex in a way where theory says a copy must then exist, and both
+  checkers must find it. There are three forms.
+  - The new vertex is joined in color x to a whole clique K_(m-1) of color x. This makes a K_m, which contains every
+    graph on m vertices.
+  - For the 5-cycle coloring of R(C3,C3) and R(C4,C4), the new vertex is joined in color 0 to three consecutive
+    vertices 0, 1, 2 of the 5-cycle: it closes a triangle with 0 and 1 and a C4 with 0, 1 and 2.
+  - The new vertex is joined in one color to every vertex. When the cell's value is exact, the other color is
+    unchanged, so the value itself forces a copy in the first color. Where that does not apply, the structure forces a copy (the check records give only the result; the reasons are these):
+    - a C4 color: the new vertex and any vertex with two neighbors in that color close a C4;
+    - a complete multipartite color (Chvátal and Harary): the new vertex is one more part, so the color contains
+      K_n;
+    - the complete color of a C4 cell R(C4, K_n): the C4-free color has at least R(C4, K_(n-1)) vertices (Table Vb:
+      R(C4,K6) = 18, R(C4,K7) = 22, R(C4,K9) = 30, R(C4,K10) = 36, against 21, 25, 35 and 39 vertices), so the other
+      color has a K_(n-1), and the new vertex makes it K_n; for K12 the added K3 gives one vertex more, joined to
+      that K10 in the complete color.
+
+## Labels
+
+These are the registration's tiers.
+
+- **VERIFIED**: every color was checked by both checkers, with the controls.
+- **CITED**: the bound is in the survey, but no witness was built or found here.
+- **CONJECTURE**: the survey marks the value as conjectured. It is recorded and not counted as a proven value.
+
+One more label is used for a cell of these tables that is also a classical cell. **SAME AS CLASSICAL CELL**: R(C3, Kn)
+is R(3, n). The row points to the classical cell in `table/cells.csv`, whose label and witness apply. It is not
+checked again here.
+
+## Tables Va and Vb on 6 December 2026
+
+- **Table Va, 144 cells: all VERIFIED.** Every cell is an exact value from a published formula.
+  - The witness is the coloring the papers print: two disjoint complete graphs K_a and K_b in one color, and the
+    complete bipartite graph K_(a,b) between them in the other color.
+  - Sources, with the sentence for each row quoted in `coverage.csv`:
+    - Gerencsér and Gyárfás (1967) p.169, for two paths.
+    - Faudree, Lawrence, Parsons and Schelp (1974) pp.273-275, Theorems 1 to 4, for a path against a cycle.
+    - Faudree and Schelp (1974) pp.320, 328 and 329, Corollaries 1, 3 and 4, for two cycles.
+    - Chartrand and Schuster (1971) p.996, Theorem 2, for C4 against a longer cycle (C6 to C10).
+  - Each row uses the form its paper prints for that case (`paper_form` in `build_V.py`). Two rows use a printed
+    sentence just outside the range the paper states for it, and their notes say so: R(C4,C5) and R(C4,C6).
+  - The two smallest cells use the 5-cycle coloring: R(C3,C3) and R(C4,C4).
+- **Table Vb, 55 cells.**
+  - **VERIFIED, 42 cells.**
+    - **37 from Chvátal and Harary** (1972, p.338, Lemma 4, the survey's item 5.18.a). The witness for
+      R(C_m, K_n) is n - 1 disjoint copies of K_(m-1) in color 0, with everything else in color 1.
+    - **The C4 cells for K7 and K8**: the graphs printed as Figures 1 and 2 of Radziszowski and Tse (2002).
+    - **The C4 cell for K10**: the graph H1 of Livinsky, Lange and Radziszowski, printed in arXiv:1310.3017.
+    - **The C4 cell for K11**: Steven Van Overberghe's graph on House of Graphs.
+    - **The C4 cell for K12**: Boza and Radziszowski's construction from the K11 graph.
+  - **SAME AS CLASSICAL CELL, 10 cells**: the C3 cells.
+  - **CITED, 3 cells**: C4 against K5, K6 and K9. No construction or file was used here; each row's notes say why.
+  - **The conjectured value R(C9,K9) = 65** has a CONJECTURE row and a separate VERIFIED row for its lower bound,
+    R(C9,K9) >= 65, by item 5.18.a. This is decision 1 of the registration.
+  - **R(C8,K9), printed as 56.** The witness for the printed value has 55 vertices: in color 0, seven disjoint
+    copies of K7 and one K6, with everything else in color 1. It is the lemma's coloring with one vertex removed.
+
+## The authors' graphs for the C4 cells
+
+- **Radziszowski and Tse (K7 and K8).** The author copy of the paper
+  (https://www.cs.rit.edu/~spr/PUBL/paper42.pdf) has no readable text layer.
+  - The two printed matrices were read from 220 dpi page images by `scripts/read_matrix_image.py`. It stops unless
+    it finds exactly n rows of n digits.
+  - Each matrix was then checked to be symmetric, with the edge count given in its caption (45 and 60), by
+    `scripts/rat_to_colormat.py`.
+  - The author copy states no license, so under rule 4 of the registration the two files are not stored. Each row
+    lists the address and the SHA-256 of the coloring checked here, and the scripts rebuild it.
+- **Livinsky, Lange and Radziszowski (K10).** H1 was read from the arXiv source file `liv_adj.tex` by
+  `scripts/extract_lalr_h1.py`.
+  - arXiv holds the paper under its non-exclusive license to distribute (the abstract page links it as "view
+    license"), which gives no one else a license, so under rule 4 of the registration the file is not stored. The row lists its address and the SHA-256 of the coloring checked here, and the script rebuilds it.
+- **Van Overberghe (K11).** His graph was read from https://houseofgraphs.org/api/graphs/44167 by
+  `scripts/hog_to_colormat.py`.
+  - No license is stated, so under rule 4 of the registration the file is not stored. The row lists its address
+    and the SHA-256 of the coloring checked here.
+  - The K12 witness contains the K11 graph, so it is not stored either. The script rebuilds both.
+
+## Credit
+
+On every row, the bound is credited to the people the survey cites for it. The construction is credited to the paper
+it comes from, with the page. A file built here is "built here (MIT, this repository)", and the authors of the
+construction keep the credit for it. Corrections and requests go through `CORRECTIONS.md`.
+
+## Rerunning
+
+`phase3/cells_V.csv` is written from the transcription by `python3 phase3/make_cells_V.py`.
+
+Everything below is also done in one run, from the repository root, by `bash phase3/recheck_mac.sh 12` (12 parallel
+parts; it fetches the author copy of Radziszowski and Tse, the arXiv e-print of Livinsky, Lange and Radziszowski
+and House of Graphs 44167, and checks each against its SHA-256 or, for House of Graphs, its adjacency list).
+
+The 144 Table Va colorings and the 37 colorings from Chvátal and Harary's lemma are built and checked by:
+
+    gcc -O2 -Wall -o intake/subgraph/subg intake/subgraph/subg.c
+    python3 phase3/build_V.py phase3/cells_V.csv BUILD/Va
+    python3 phase3/build_Vb.py phase3/cells_V.csv BUILD/Vb
+
+The checks of the larger Table Va colorings take a few minutes each with VF2. `build_Vb.py` lists the other Table Vb
+rows without building them.
+
+The five C4 colorings from the authors' graphs are made from the published sources by the scripts in `scripts/`
+(each command was rerun on 6 December and gave the SHA-256 in `coverage.csv`; none of the five files is stored):
+
+    pdftoppm -r 220 -f 9 -l 10 -png paper42.pdf pg          # https://www.cs.rit.edu/~spr/PUBL/paper42.pdf
+    python3 phase3/scripts/read_matrix_image.py pg-09.png 21 620 270 1300 1110 > k7.txt
+    python3 phase3/scripts/rat_to_colormat.py k7.txt 45 Vb_C4_K7_n21_RaT.colormat
+    python3 phase3/scripts/read_matrix_image.py pg-10.png 25 560 270 1350 1275 > k8.txt
+    python3 phase3/scripts/rat_to_colormat.py k8.txt 60 Vb_C4_K8_n25_RaT.colormat
+    python3 phase3/scripts/extract_lalr_h1.py liv_adj.tex Vb_C4_K10_n35_H1_LaLR.colormat   # https://arxiv.org/e-print/1310.3017v1
+    python3 phase3/scripts/hog_to_colormat.py graph44167.json K11.colormat K12.colormat     # https://houseofgraphs.org/api/graphs/44167
+
+Each is then checked like any witness, for example:
+
+    python3 intake/subgraph/check_subgraph_colormat.py Vb_C4_K7_n21_RaT.colormat C4/K7 OUT --extend=0:0-20:1 --extend=1:0-20:0

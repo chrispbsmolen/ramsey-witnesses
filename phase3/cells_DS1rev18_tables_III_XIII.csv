@@ -1,0 +1,790 @@
+table,row_label,col_label,G,H,kind,value,lower,upper,refs,note
+IIIa,K3-e,K3-e,K3-e,K3-e,exact,3,,,,
+IIIa,K3-e,K4-e,K3-e,K4-e,exact,5,,,,
+IIIa,K3-e,K5-e,K3-e,K5-e,exact,7,,,,
+IIIa,K3-e,K6-e,K3-e,K6-e,exact,9,,,,
+IIIa,K3-e,K7-e,K3-e,K7-e,exact,11,,,,
+IIIa,K3-e,K8-e,K3-e,K8-e,exact,13,,,,
+IIIa,K3-e,K9-e,K3-e,K9-e,exact,15,,,,
+IIIa,K3-e,K10-e,K3-e,K10-e,exact,17,,,,
+IIIa,K3-e,K11-e,K3-e,K11-e,exact,19,,,,
+IIIa,K3,K3-e,K3,K3-e,exact,5,,,,
+IIIa,K3,K4-e,K3,K4-e,exact,7,,,ChH2,
+IIIa,K3,K5-e,K3,K5-e,exact,11,,,Clan,
+IIIa,K3,K6-e,K3,K6-e,exact,17,,,FRS1,
+IIIa,K3,K7-e,K3,K7-e,exact,21,,,GrH,
+IIIa,K3,K8-e,K3,K8-e,exact,25,,,Ra1,
+IIIa,K3,K9-e,K3,K9-e,exact,31,,,Ra1,
+IIIa,K3,K10-e,K3,K10-e,exact,37,,,MPR;GoeR2,refs listed top;bottom (refs table shows them on two lines)
+IIIa,K3,K11-e,K3,K11-e,bounds,,42,45,WWY2;GoeR2,refs listed top;bottom (refs table shows them on two lines)
+IIIa,K4-e,K3-e,K4-e,K3-e,exact,5,,,,
+IIIa,K4-e,K4-e,K4-e,K4-e,exact,10,,,ChH1,
+IIIa,K4-e,K5-e,K4-e,K5-e,exact,13,,,FRS2,
+IIIa,K4-e,K6-e,K4-e,K6-e,exact,17,,,McR,
+IIIa,K4-e,K7-e,K4-e,K7-e,exact,28,,,McR,
+IIIa,K4-e,K8-e,K4-e,K8-e,bounds,,30,32,AnM2;LidP,refs listed top;bottom (refs table shows them on two lines)
+IIIa,K4-e,K9-e,K4-e,K9-e,bounds,,36,45,VO;BZ2,refs listed top;bottom (refs table shows them on two lines)
+IIIa,K4-e,K10-e,K4-e,K10-e,bounds,,43,57,GoeVO;BZ2,refs listed top;bottom (refs table shows them on two lines)
+IIIa,K4-e,K11-e,K4-e,K11-e,bounds,,,73,BZ2,only an upper bound shown (bottom entry)
+IIIa,K4,K3-e,K4,K3-e,exact,7,,,,
+IIIa,K4,K4-e,K4,K4-e,exact,11,,,ChH2,
+IIIa,K4,K5-e,K4,K5-e,exact,19,,,EHM1,
+IIIa,K4,K6-e,K4,K6-e,exact,30,,,Boza6;JamKR,refs listed top;bottom (refs table shows them on two lines)
+IIIa,K4,K7-e,K4,K7-e,bounds,,37,49,Ex14;LidP,refs listed top;bottom (refs table shows them on two lines)
+IIIa,K4,K8-e,K4,K8-e,bounds,,52,71,VO;BZ3,refs listed top;bottom (refs table shows them on two lines)
+IIIa,K4,K9-e,K4,K9-e,bounds,,62,102,VO;Ea1,refs listed top;bottom (refs table shows them on two lines)
+IIIa,K4,K10-e,K4,K10-e,bounds,,,135,AnM3,only an upper bound shown (bottom entry)
+IIIa,K4,K11-e,K4,K11-e,bounds,,,170,AnM3,only an upper bound shown (bottom entry)
+IIIa,K5-e,K3-e,K5-e,K3-e,exact,7,,,,
+IIIa,K5-e,K4-e,K5-e,K4-e,exact,13,,,FRS2,
+IIIa,K5-e,K5-e,K5-e,K5-e,exact,22,,,CE+,CE+ abbreviates ClEHMS
+IIIa,K5-e,K6-e,K5-e,K6-e,exact,37,,,VO,
+IIIa,K5-e,K7-e,K5-e,K7-e,exact,65,,,VO,
+IIIa,K5-e,K8-e,K5-e,K8-e,bounds,,66,91,Ea1;BZ3,refs listed top;bottom (refs table shows them on two lines)
+IIIa,K5-e,K9-e,K5-e,K9-e,bounds,,69,136,Ea1;Ea1,refs listed top;bottom (refs table shows them on two lines)
+IIIa,K5-e,K10-e,K5-e,K10-e,bounds,,,188,BZ3,only an upper bound shown (bottom entry)
+IIIa,K5-e,K11-e,K5-e,K11-e,bounds,,,261,BZ3,only an upper bound shown (bottom entry)
+IIIa,K5,K3-e,K5,K3-e,exact,9,,,,
+IIIa,K5,K4-e,K5,K4-e,exact,16,,,BoH,
+IIIa,K5,K5-e,K5,K5-e,exact,30,,,Ex6;Ang2,refs listed top;bottom (refs table shows them on two lines)
+IIIa,K5,K6-e,K5,K6-e,bounds,,43,59,Ea1;Ea1,refs listed top;bottom (refs table shows them on two lines)
+IIIa,K5,K7-e,K5,K7-e,bounds,,65,102,VO;LidP,refs listed top;bottom (refs table shows them on two lines)
+IIIa,K5,K8-e,K5,K8-e,bounds,,81,172,VO;BZ3,refs listed top;bottom (refs table shows them on two lines)
+IIIa,K5,K9-e,K5,K9-e,bounds,,121,273,VO;BZ3,refs listed top;bottom (refs table shows them on two lines)
+IIIa,K5,K10-e,K5,K10-e,bounds,,,381,AnM3,only an upper bound shown (bottom entry)
+IIIa,K5,K11-e,K5,K11-e,bounds,,,511,AnM3,only an upper bound shown (bottom entry)
+IIIa,K6-e,K3-e,K6-e,K3-e,exact,9,,,,
+IIIa,K6-e,K4-e,K6-e,K4-e,exact,17,,,McR,
+IIIa,K6-e,K5-e,K6-e,K5-e,exact,37,,,VO,
+IIIa,K6-e,K6-e,K6-e,K6-e,bounds,,45,70,Ex14;HZ3,refs listed top;bottom (refs table shows them on two lines)
+IIIa,K6-e,K7-e,K6-e,K7-e,bounds,,66,124,VO;LidP,refs listed top;bottom (refs table shows them on two lines)
+IIIa,K6-e,K8-e,K6-e,K8-e,bounds,,83,206,VO;BZ3,refs listed top;bottom (refs table shows them on two lines)
+IIIa,K6-e,K9-e,K6-e,K9-e,bounds,,,334,BZ3,only an upper bound shown (bottom entry)
+IIIa,K6-e,K10-e,K6-e,K10-e,bounds,,,505,BZ3,only an upper bound shown (bottom entry)
+IIIa,K6-e,K11-e,K6-e,K11-e,bounds,,,757,BZ3,only an upper bound shown (bottom entry)
+IIIa,K6,K3-e,K6,K3-e,exact,11,,,,
+IIIa,K6,K4-e,K6,K4-e,exact,21,,,McN;ShWR,refs printed as 'McN/' over 'ShWR' (one joint credit split over two lines)
+IIIa,K6,K5-e,K6,K5-e,bounds,,43,51,VO;Ea1,refs listed top;bottom (refs table shows them on two lines)
+IIIa,K6,K6-e,K6,K6-e,bounds,,58,104,Ea1;BZ4,refs listed top;bottom (refs table shows them on two lines)
+IIIa,K6,K7-e,K6,K7-e,bounds,,,202,BZ3,only an upper bound shown (bottom entry)
+IIIa,K6,K8-e,K6,K8-e,bounds,,,353,BZ4,only an upper bound shown (bottom entry)
+IIIa,K6,K9-e,K6,K9-e,bounds,,,615,BZ3,only an upper bound shown (bottom entry)
+IIIa,K6,K10-e,K6,K10-e,bounds,,,944,AnM3,only an upper bound shown (bottom entry)
+IIIa,K6,K11-e,K6,K11-e,bounds,,,1346,AnM3,only an upper bound shown (bottom entry)
+IIIa,K7-e,K3-e,K7-e,K3-e,exact,11,,,,
+IIIa,K7-e,K4-e,K7-e,K4-e,exact,28,,,McR,
+IIIa,K7-e,K5-e,K7-e,K5-e,exact,65,,,VO,
+IIIa,K7-e,K6-e,K7-e,K6-e,bounds,,66,124,VO;LidP,refs listed top;bottom (refs table shows them on two lines)
+IIIa,K7-e,K7-e,K7-e,K7-e,bounds,,,247,Ea1,only an upper bound shown (bottom entry)
+IIIa,K7-e,K8-e,K7-e,K8-e,bounds,,,432,BZ3,only an upper bound shown (bottom entry)
+IIIa,K7-e,K9-e,K7-e,K9-e,bounds,,,761,BZ3,only an upper bound shown (bottom entry)
+IIIa,K7-e,K10-e,K7-e,K10-e,bounds,,,1218,BZ3,only an upper bound shown (bottom entry)
+IIIa,K7-e,K11-e,K7-e,K11-e,bounds,,,1964,BZ3,only an upper bound shown (bottom entry)
+IIIa,K7,K3-e,K7,K3-e,exact,13,,,,
+IIIa,K7,K4-e,K7,K4-e,bounds,,28,29,Ea1;LidP,refs listed top;bottom (refs table shows them on two lines)
+IIIa,K7,K5-e,K7,K5-e,bounds,,65,79,Ea1;BZ3,refs listed top;bottom (refs table shows them on two lines)
+IIIa,K7,K6-e,K7,K6-e,bounds,,80,178,Ea1;BZ3,refs listed top;bottom (refs table shows them on two lines)
+IIIa,K7,K7-e,K7,K7-e,bounds,,,364,BZ4,only an upper bound shown (bottom entry)
+IIIa,K7,K8-e,K7,K8-e,bounds,,,702,BZ4,only an upper bound shown (bottom entry)
+IIIa,K7,K9-e,K7,K9-e,bounds,,,1278,BZ4,only an upper bound shown (bottom entry)
+IIIa,K7,K10-e,K7,K10-e,bounds,,,2119,AnM3,only an upper bound shown (bottom entry)
+IIIa,K7,K11-e,K7,K11-e,bounds,,,3197,AnM3,only an upper bound shown (bottom entry)
+IIIa,K8,K3-e,K8,K3-e,exact,15,,,,
+IIIa,K8,K4-e,K8,K4-e,bounds,,36,39,VO;LidP,refs listed top;bottom (refs table shows them on two lines)
+IIIa,K8,K5-e,K8,K5-e,bounds,,69,117,Ea1;BZ3,refs listed top;bottom (refs table shows them on two lines)
+IIIa,K8,K6-e,K8,K6-e,bounds,,,284,BZ3,only an upper bound shown (bottom entry)
+IIIa,K8,K7-e,K8,K7-e,bounds,,,636,BZ3,only an upper bound shown (bottom entry)
+IIIa,K8,K8-e,K8,K8-e,bounds,,,1277,BZ4,only an upper bound shown (bottom entry)
+IIIa,K8,K9-e,K8,K9-e,bounds,,,2504,BZ4,only an upper bound shown (bottom entry)
+IIIa,K8,K10-e,K8,K10-e,bounds,,,4402,AnM3,only an upper bound shown (bottom entry)
+IIIa,K8,K11-e,K8,K11-e,bounds,,,7040,AnM3,only an upper bound shown (bottom entry)
+IIIa,K9,K3-e,K9,K3-e,exact,17,,,,
+IIIa,K9,K4-e,K9,K4-e,bounds,,41,53,VO;BZ2,refs listed top;bottom (refs table shows them on two lines)
+IIIa,K9,K5-e,K9,K5-e,bounds,,75,169,Ea1;BZ3,refs listed top;bottom (refs table shows them on two lines)
+IIIa,K9,K6-e,K9,K6-e,bounds,,,446,BZ3,only an upper bound shown (bottom entry)
+IIIa,K9,K7-e,K9,K7-e,bounds,,,1053,BZ3,only an upper bound shown (bottom entry)
+IIIa,K9,K8-e,K9,K8-e,bounds,,,2293,BZ3,only an upper bound shown (bottom entry)
+IIIa,K9,K9-e,K9,K9-e,bounds,,,4667,BZ4,only an upper bound shown (bottom entry)
+IIIa,K9,K10-e,K9,K10-e,bounds,,,8675,AnM3,only an upper bound shown (bottom entry)
+IIIa,K9,K11-e,K9,K11-e,bounds,,,14631,AnM3,only an upper bound shown (bottom entry)
+IIIa,K10,K3-e,K10,K3-e,exact,19,,,,
+IIIa,K10,K4-e,K10,K4-e,bounds,,49,68,VO;BZ2,refs listed top;bottom (refs table shows them on two lines)
+IIIa,K10,K5-e,K10,K5-e,bounds,,,233,BZ3,only an upper bound shown (bottom entry)
+IIIa,K10,K6-e,K10,K6-e,bounds,,,660,BZ3,only an upper bound shown (bottom entry)
+IIIa,K10,K7-e,K10,K7-e,bounds,,,1680,BZ3,only an upper bound shown (bottom entry)
+IIIa,K10,K8-e,K10,K8-e,bounds,,,3847,BZ3,only an upper bound shown (bottom entry)
+IIIa,K10,K9-e,K10,K9-e,bounds,,,8345,BZ3,only an upper bound shown (bottom entry)
+IIIa,K10,K10-e,K10,K10-e,bounds,,,16064,AnM3,only an upper bound shown (bottom entry)
+IIIb,lower/upper bound,k=11,K3,K11-e,bounds,,42,45,WWY2;GoeR2,refs: lower;upper
+IIIb,lower/upper bound,k=12,K3,K12-e,bounds,,49,53,VO;GoeR2,refs: lower;upper
+IIIb,lower/upper bound,k=13,K3,K13-e,bounds,,55,62,GoeR2;GoeR2,refs: lower;upper
+IIIb,lower/upper bound,k=14,K3,K14-e,bounds,,61,71,VO;GoeR2,refs: lower;upper
+IIIb,lower/upper bound,k=15,K3,K15-e,bounds,,69,80,WWY2;GoeR2,refs: lower;upper
+IIIb,lower/upper bound,k=16,K3,K16-e,bounds,,74,91,Ea1;GoeR2,refs: lower;upper
+IVa,n=2,"R(C4,K1,n)",C4,"K1,2",exact,4,,,ChH2,table is on PDF page 21
+IVa,n=3,"R(C4,K1,n)",C4,"K1,3",exact,6,,,ChH2,table is on PDF page 21
+IVa,n=4,"R(C4,K1,n)",C4,"K1,4",exact,7,,,Par3,table is on PDF page 21
+IVa,n=5,"R(C4,K1,n)",C4,"K1,5",exact,8,,,Par3,table is on PDF page 21
+IVa,n=6,"R(C4,K1,n)",C4,"K1,6",exact,9,,,FRS4,table is on PDF page 21
+IVa,n=7,"R(C4,K1,n)",C4,"K1,7",exact,11,,,FRS4,table is on PDF page 21
+IVa,n=8,"R(C4,K1,n)",C4,"K1,8",exact,12,,,Tse1,table is on PDF page 21
+IVa,n=9,"R(C4,K1,n)",C4,"K1,9",exact,13,,,Par3;Tse1,refs printed as 'Par3/Tse1'; table is on PDF page 21
+IVa,n=10,"R(C4,K1,n)",C4,"K1,10",exact,14,,,Par3;Tse1,refs printed as 'Par3/Tse1'; table is on PDF page 21
+IVa,n=11,"R(C4,K1,n)",C4,"K1,11",exact,16,,,Tse1,table is on PDF page 21
+IVa,n=12,"R(C4,K1,n)",C4,"K1,12",exact,17,,,Tse1,table is on PDF page 21
+IVa,n=13,"R(C4,K1,n)",C4,"K1,13",exact,18,,,DyDz2,table is on PDF page 21
+IVa,n=14,"R(C4,K1,n)",C4,"K1,14",exact,19,,,DyDz2,table is on PDF page 21
+IVa,n=15,"R(C4,K1,n)",C4,"K1,15",exact,20,,,Law2;DyDz2,refs printed as 'Law2/DyDz2'; table is on PDF page 21
+IVa,n=16,"R(C4,K1,n)",C4,"K1,16",exact,21,,,Par3;DyDz2,refs printed as 'Par3/DyDz2'; table is on PDF page 21
+IVa,n=17,"R(C4,K1,n)",C4,"K1,17",exact,22,,,Par3,table is on PDF page 21
+IVa,n=18,"R(C4,K1,n)",C4,"K1,18",exact,23,,,ZhaBC1,table is on PDF page 21
+IVa,n=19,"R(C4,K1,n)",C4,"K1,19",exact,24,,,WuSR,table is on PDF page 21
+IVa,n=20,"R(C4,K1,n)",C4,"K1,20",exact,25,,,WuSR,table is on PDF page 21
+IVa,n=21,"R(C4,K1,n)",C4,"K1,21",exact,27,,,Par5,table is on PDF page 21
+IVa,n=22,"R(C4,K1,n)",C4,"K1,22",exact,28,,,SunSh,table is on PDF page 21
+IVa,n=23,"R(C4,K1,n)",C4,"K1,23",exact,29,,,Par5,table is on PDF page 21
+IVa,n=24,"R(C4,K1,n)",C4,"K1,24",exact,30,,,WuSZR,table is on PDF page 21
+IVa,n=25,"R(C4,K1,n)",C4,"K1,25",exact,31,,,Par3,table is on PDF page 21
+IVa,n=26,"R(C4,K1,n)",C4,"K1,26",exact,32,,,Par3,table is on PDF page 21
+IVa,n=27,"R(C4,K1,n)",C4,"K1,27",exact,33,,,Boza8,table is on PDF page 21
+IVa,n=28,"R(C4,K1,n)",C4,"K1,28",exact,35,,,Boza8,table is on PDF page 21
+IVa,n=29,"R(C4,K1,n)",C4,"K1,29",exact,36,,,Boza8,table is on PDF page 21
+IVa,n=30,"R(C4,K1,n)",C4,"K1,30",exact,37,,,Boza8,table is on PDF page 21
+IVa,n=31,"R(C4,K1,n)",C4,"K1,31",exact,38,,,Boza8,table is on PDF page 21
+IVa,n=32,"R(C4,K1,n)",C4,"K1,32",exact,39,,,Boza8,table is on PDF page 21
+IVa,n=33,"R(C4,K1,n)",C4,"K1,33",exact,40,,,Boza8,table is on PDF page 21
+IVa,n=34,"R(C4,K1,n)",C4,"K1,34",exact,41,,,WuSR,table is on PDF page 21
+IVa,n=35,"R(C4,K1,n)",C4,"K1,35",exact,42,,,WuSR,table is on PDF page 21
+IVa,n=36,"R(C4,K1,n)",C4,"K1,36",exact,43,,,WuSR,table is on PDF page 21
+IVa,n=37,"R(C4,K1,n)",C4,"K1,37",exact,44,,,Boza8,table is on PDF page 21
+IVa,n=38,"R(C4,K1,n)",C4,"K1,38",exact,45,,,ZhaCC2,table is on PDF page 21
+IVa,n=39,"R(C4,K1,n)",C4,"K1,39",bounds,,46,47,WuSR;DyDz2,refs printed as 'WuSR/DyDz2'; table is on PDF page 21
+IVa,n=40,"R(C4,K1,n)",C4,"K1,40",exact,47,,,ZhaCC2,table is on PDF page 21
+IVa,n=41,"R(C4,K1,n)",C4,"K1,41",exact,49,,,Boza8,table is on PDF page 21
+IVb,"m,n=2,2","p,q=1,2","K2,2","K1,2",exact,4,,,ChH2,
+IVb,"m,n=2,2","p,q=1,3","K2,2","K1,3",exact,6,,,ChH2,
+IVb,"m,n=2,2","p,q=1,4","K2,2","K1,4",exact,7,,,Par3,
+IVb,"m,n=2,2","p,q=1,5","K2,2","K1,5",exact,8,,,Par3,
+IVb,"m,n=2,2","p,q=1,6","K2,2","K1,6",exact,9,,,FRS4,
+IVb,"m,n=2,2","p,q=2,2","K2,2","K2,2",exact,6,,,ChH1,
+IVb,"m,n=2,3","p,q=1,2","K2,3","K1,2",exact,5,,,ChH2,
+IVb,"m,n=2,3","p,q=1,3","K2,3","K1,3",exact,7,,,FRS4,
+IVb,"m,n=2,3","p,q=1,4","K2,3","K1,4",exact,9,,,Stev,
+IVb,"m,n=2,3","p,q=1,5","K2,3","K1,5",exact,10,,,FRS4,
+IVb,"m,n=2,3","p,q=1,6","K2,3","K1,6",exact,11,,,FRS4,
+IVb,"m,n=2,3","p,q=2,2","K2,3","K2,2",exact,8,,,HaMe4,
+IVb,"m,n=2,3","p,q=2,3","K2,3","K2,3",exact,10,,,Bu4,
+IVb,"m,n=2,4","p,q=1,2","K2,4","K1,2",exact,6,,,ChH2,
+IVb,"m,n=2,4","p,q=1,3","K2,4","K1,3",exact,8,,,HaMe3,
+IVb,"m,n=2,4","p,q=1,4","K2,4","K1,4",exact,9,,,Stev,
+IVb,"m,n=2,4","p,q=1,5","K2,4","K1,5",exact,11,,,HaMe4,
+IVb,"m,n=2,4","p,q=1,6","K2,4","K1,6",exact,13,,,LoM4,
+IVb,"m,n=2,4","p,q=2,2","K2,4","K2,2",exact,9,,,HaMe4,
+IVb,"m,n=2,4","p,q=2,3","K2,4","K2,3",exact,12,,,ExRe,
+IVb,"m,n=2,4","p,q=2,4","K2,4","K2,4",exact,14,,,EHM2,
+IVb,"m,n=2,5","p,q=1,2","K2,5","K1,2",exact,7,,,ChH2,
+IVb,"m,n=2,5","p,q=1,3","K2,5","K1,3",exact,9,,,HaMe3,
+IVb,"m,n=2,5","p,q=1,4","K2,5","K1,4",exact,11,,,Stev,
+IVb,"m,n=2,5","p,q=1,5","K2,5","K1,5",exact,13,,,Stev,
+IVb,"m,n=2,5","p,q=1,6","K2,5","K1,6",exact,14,,,LoM4,
+IVb,"m,n=2,5","p,q=2,2","K2,5","K2,2",exact,11,,,HaMe4,
+IVb,"m,n=2,5","p,q=2,3","K2,5","K2,3",exact,13,,,LoM3,
+IVb,"m,n=2,5","p,q=2,4","K2,5","K2,4",exact,16,,,LoM1,
+IVb,"m,n=2,5","p,q=2,5","K2,5","K2,5",exact,18,,,EHM2,
+IVb,"m,n=2,6","p,q=1,2","K2,6","K1,2",exact,8,,,ChH2,
+IVb,"m,n=2,6","p,q=1,3","K2,6","K1,3",exact,10,,,HaMe3,
+IVb,"m,n=2,6","p,q=1,4","K2,6","K1,4",exact,11,,,Stev,
+IVb,"m,n=2,6","p,q=1,5","K2,6","K1,5",exact,14,,,Stev,
+IVb,"m,n=2,6","p,q=1,6","K2,6","K1,6",exact,15,,,Shao,asterisk: unpublished result
+IVb,"m,n=2,6","p,q=2,2","K2,6","K2,2",exact,12,,,HaMe4,
+IVb,"m,n=2,6","p,q=2,3","K2,6","K2,3",exact,14,,,LoM3,
+IVb,"m,n=2,6","p,q=2,4","K2,6","K2,4",exact,17,,,LoM3,
+IVb,"m,n=2,6","p,q=2,5","K2,6","K2,5",exact,20,,,LoM1,
+IVb,"m,n=3,3","p,q=1,2","K3,3","K1,2",exact,7,,,ChH2,
+IVb,"m,n=3,3","p,q=1,3","K3,3","K1,3",exact,8,,,HaMe3,
+IVb,"m,n=3,3","p,q=1,4","K3,3","K1,4",exact,11,,,LoM4,
+IVb,"m,n=3,3","p,q=1,5","K3,3","K1,5",exact,12,,,LoM4,
+IVb,"m,n=3,3","p,q=1,6","K3,3","K1,6",exact,13,,,LoM4,
+IVb,"m,n=3,3","p,q=2,2","K3,3","K2,2",exact,11,,,Lortz,
+IVb,"m,n=3,3","p,q=2,3","K3,3","K2,3",exact,13,,,HaMe3,
+IVb,"m,n=3,3","p,q=2,4","K3,3","K2,4",exact,16,,,LoM4,
+IVb,"m,n=3,3","p,q=2,5","K3,3","K2,5",exact,18,,,LoM4,
+IVb,"m,n=3,3","p,q=3,3","K3,3","K3,3",exact,18,,,HaMe3,
+IVb,"m,n=3,4","p,q=1,2","K3,4","K1,2",exact,7,,,ChH2,
+IVb,"m,n=3,4","p,q=1,3","K3,4","K1,3",exact,9,,,HaMe3,
+IVb,"m,n=3,4","p,q=1,4","K3,4","K1,4",exact,11,,,LoM4,
+IVb,"m,n=3,4","p,q=1,5","K3,4","K1,5",exact,13,,,LoM4,
+IVb,"m,n=3,4","p,q=1,6","K3,4","K1,6",exact,14,,,LoM4,
+IVb,"m,n=3,4","p,q=2,2","K3,4","K2,2",exact,11,,,Lortz,
+IVb,"m,n=3,4","p,q=2,3","K3,4","K2,3",exact,14,,,LoM4,
+IVb,"m,n=3,4","p,q=2,4","K3,4","K2,4",exact,17,,,Sh1+,Sh1+ abbreviates ShaXBP
+IVb,"m,n=3,4","p,q=2,5","K3,4","K2,5",exact,20,,,VO;LidP,refs printed as 'VO-LidP'
+IVb,"m,n=3,4","p,q=3,3","K3,4","K3,3",bounds,,19,20,VO;LidP,refs printed as 'VO-LidP'
+IVb,"m,n=3,4","p,q=3,4","K3,4","K3,4",exact,25,,,VO;LidP,refs printed as 'VO-LidP'
+IVb,"m,n=3,5","p,q=1,2","K3,5","K1,2",exact,9,,,ChH2,
+IVb,"m,n=3,5","p,q=1,3","K3,5","K1,3",exact,10,,,HaMe3,
+IVb,"m,n=3,5","p,q=1,4","K3,5","K1,4",exact,13,,,Sh1+,Sh1+ abbreviates ShaXBP
+IVb,"m,n=3,5","p,q=1,5","K3,5","K1,5",exact,15,,,Sh1+,Sh1+ abbreviates ShaXBP
+IVb,"m,n=3,5","p,q=1,6","K3,5","K1,6",exact,17,,,LidP,
+IVb,"m,n=3,5","p,q=2,2","K3,5","K2,2",exact,14,,,HaMe4,
+IVb,"m,n=3,5","p,q=2,3","K3,5","K2,3",exact,17,,,Shao,asterisk: unpublished result
+IVb,"m,n=3,5","p,q=2,4","K3,5","K2,4",bounds,,19,20,VO;LidP,refs printed as 'VO-LidP'
+IVb,"m,n=3,5","p,q=2,5","K3,5","K2,5",bounds,,21,23,VO;LidP,refs printed as 'VO-LidP'
+IVb,"m,n=3,5","p,q=3,3","K3,5","K3,3",bounds,,21,24,VO;LidP,refs printed as 'VO-LidP'
+IVb,"m,n=3,5","p,q=3,4","K3,5","K3,4",bounds,,25,29,VO;LidP,refs printed as 'VO-LidP'
+IVc,n=6,m=2,"K2,6","K2,2",exact,12,,,HaMe4,
+IVc,n=6,m=3,"K2,6","K2,3",exact,14,,,LoM3,
+IVc,n=6,m=4,"K2,6","K2,4",exact,17,,,LoM3,
+IVc,n=6,m=5,"K2,6","K2,5",exact,20,,,LoM1,
+IVc,n=6,m=6,"K2,6","K2,6",exact,21,,,EHM2,
+IVc,n=7,m=2,"K2,7","K2,2",exact,14,,,HaMe4,
+IVc,n=7,m=3,"K2,7","K2,3",exact,17,,,LoM3,
+IVc,n=7,m=4,"K2,7","K2,4",exact,19,,,LoM3,
+IVc,n=7,m=5,"K2,7","K2,5",exact,21,,,LoM3,
+IVc,n=7,m=6,"K2,7","K2,6",exact,24,,,LoM1,
+IVc,n=7,m=7,"K2,7","K2,7",exact,26,,,EHM2,
+IVc,n=8,m=2,"K2,8","K2,2",exact,15,,,HaMe4,
+IVc,n=8,m=3,"K2,8","K2,3",exact,18,,,LoM3,
+IVc,n=8,m=4,"K2,8","K2,4",exact,20,,,LoM3,
+IVc,n=8,m=5,"K2,8","K2,5",bounds,,22,23,LoM3,
+IVc,n=8,m=6,"K2,8","K2,6",exact,25,,,VO;LoM3,refs printed as 'VO-LoM3'
+IVc,n=8,m=7,"K2,8","K2,7",exact,28,,,LoM1,
+IVc,n=8,m=8,"K2,8","K2,8",exact,30,,,EHM2,
+IVc,n=9,m=2,"K2,9","K2,2",exact,16,,,HaMe4,
+IVc,n=9,m=3,"K2,9","K2,3",exact,19,,,LoM3,
+IVc,n=9,m=4,"K2,9","K2,4",exact,22,,,LoM3,
+IVc,n=9,m=5,"K2,9","K2,5",exact,25,,,Shao,asterisk: unpublished result
+IVc,n=9,m=6,"K2,9","K2,6",exact,27,,,Shao,asterisk: unpublished result
+IVc,n=9,m=7,"K2,9","K2,7",exact,29,,,Shao,asterisk: unpublished result
+IVc,n=9,m=8,"K2,9","K2,8",exact,32,,,LoM1,
+IVc,n=9,m=9,"K2,9","K2,9",exact,33,,,EHM2,
+IVc,n=10,m=2,"K2,10","K2,2",exact,17,,,HaMe4,
+IVc,n=10,m=3,"K2,10","K2,3",exact,21,,,LoM3,
+IVc,n=10,m=4,"K2,10","K2,4",exact,24,,,LoM3,
+IVc,n=10,m=5,"K2,10","K2,5",exact,27,,,LoM3,
+IVc,n=10,m=6,"K2,10","K2,6",bounds,,27,29,LoM3,
+IVc,n=10,m=7,"K2,10","K2,7",bounds,,29,31,VO;LoM3,refs printed as 'VO-LoM3'
+IVc,n=10,m=8,"K2,10","K2,8",exact,33,,,VO;LoM3,refs printed as 'VO-LoM3'
+IVc,n=10,m=9,"K2,10","K2,9",exact,36,,,LoM1,
+IVc,n=10,m=10,"K2,10","K2,10",exact,38,,,EHM2,
+IVc,n=11,m=2,"K2,11","K2,2",exact,18,,,HaMe4,
+IVc,n=11,m=3,"K2,11","K2,3",bounds,,22,,VO,
+IVc,n=11,m=4,"K2,11","K2,4",bounds,,25,,VO,
+IVc,n=11,m=5,"K2,11","K2,5",bounds,,28,,VO,
+IVc,n=11,m=6,"K2,11","K2,6",bounds,,29,,VO,
+IVc,n=11,m=7,"K2,11","K2,7",bounds,,33,,VO,
+IVc,n=11,m=8,"K2,11","K2,8",exact,35,,,VO;LoM3,refs printed as 'VO-LoM3'
+IVc,n=11,m=9,"K2,11","K2,9",exact,37,,,VO;LoM3,refs printed as 'VO-LoM3'
+IVc,n=11,m=10,"K2,11","K2,10",exact,40,,,LoM1,
+IVc,n=11,m=11,"K2,11","K2,11",exact,42,,,EHM2,
+Va,"m=3,n=3","R(Pm,Pn)",P3,P3,exact,3,,,,
+Va,"m=3,n=3","R(Pm,Cn)",P3,C3,exact,5,,,,
+Va,"m=3,n=3","R(Cm,Pn)",C3,P3,exact,5,,,,
+Va,"m=3,n=3","R(Cm,Cn)",C3,C3,exact,6,,,,
+Va,"m=3,n=4","R(Pm,Pn)",P3,P4,exact,4,,,,
+Va,"m=3,n=4","R(Pm,Cn)",P3,C4,exact,4,,,,
+Va,"m=3,n=4","R(Cm,Pn)",C3,P4,exact,7,,,,
+Va,"m=3,n=4","R(Cm,Cn)",C3,C4,exact,7,,,,
+Va,"m=3,n=5","R(Pm,Pn)",P3,P5,exact,5,,,,
+Va,"m=3,n=5","R(Pm,Cn)",P3,C5,exact,5,,,,
+Va,"m=3,n=5","R(Cm,Pn)",C3,P5,exact,9,,,,
+Va,"m=3,n=5","R(Cm,Cn)",C3,C5,exact,9,,,,
+Va,"m=3,n=6","R(Pm,Pn)",P3,P6,exact,6,,,,
+Va,"m=3,n=6","R(Pm,Cn)",P3,C6,exact,6,,,,
+Va,"m=3,n=6","R(Cm,Pn)",C3,P6,exact,11,,,,
+Va,"m=3,n=6","R(Cm,Cn)",C3,C6,exact,11,,,,
+Va,"m=3,n=7","R(Pm,Pn)",P3,P7,exact,7,,,,
+Va,"m=3,n=7","R(Pm,Cn)",P3,C7,exact,7,,,,
+Va,"m=3,n=7","R(Cm,Pn)",C3,P7,exact,13,,,,
+Va,"m=3,n=7","R(Cm,Cn)",C3,C7,exact,13,,,,
+Va,"m=3,n=8","R(Pm,Pn)",P3,P8,exact,8,,,,
+Va,"m=3,n=8","R(Pm,Cn)",P3,C8,exact,8,,,,
+Va,"m=3,n=8","R(Cm,Pn)",C3,P8,exact,15,,,,
+Va,"m=3,n=8","R(Cm,Cn)",C3,C8,exact,15,,,,
+Va,"m=3,n=9","R(Pm,Pn)",P3,P9,exact,9,,,,
+Va,"m=3,n=9","R(Pm,Cn)",P3,C9,exact,9,,,,
+Va,"m=3,n=9","R(Cm,Pn)",C3,P9,exact,17,,,,
+Va,"m=3,n=9","R(Cm,Cn)",C3,C9,exact,17,,,,
+Va,"m=3,n=10","R(Pm,Pn)",P3,P10,exact,10,,,,
+Va,"m=3,n=10","R(Pm,Cn)",P3,C10,exact,10,,,,
+Va,"m=3,n=10","R(Cm,Pn)",C3,P10,exact,19,,,,
+Va,"m=3,n=10","R(Cm,Cn)",C3,C10,exact,19,,,,
+Va,"m=4,n=4","R(Pm,Pn)",P4,P4,exact,5,,,,
+Va,"m=4,n=4","R(Pm,Cn)",P4,C4,exact,5,,,,
+Va,"m=4,n=4","R(Cm,Pn)",C4,P4,exact,5,,,,
+Va,"m=4,n=4","R(Cm,Cn)",C4,C4,exact,6,,,,
+Va,"m=4,n=5","R(Pm,Pn)",P4,P5,exact,6,,,,
+Va,"m=4,n=5","R(Pm,Cn)",P4,C5,exact,7,,,,
+Va,"m=4,n=5","R(Cm,Pn)",C4,P5,exact,6,,,,
+Va,"m=4,n=5","R(Cm,Cn)",C4,C5,exact,7,,,,
+Va,"m=4,n=6","R(Pm,Pn)",P4,P6,exact,7,,,,
+Va,"m=4,n=6","R(Pm,Cn)",P4,C6,exact,7,,,,
+Va,"m=4,n=6","R(Cm,Pn)",C4,P6,exact,7,,,,
+Va,"m=4,n=6","R(Cm,Cn)",C4,C6,exact,7,,,,
+Va,"m=4,n=7","R(Pm,Pn)",P4,P7,exact,8,,,,
+Va,"m=4,n=7","R(Pm,Cn)",P4,C7,exact,8,,,,
+Va,"m=4,n=7","R(Cm,Pn)",C4,P7,exact,8,,,,
+Va,"m=4,n=7","R(Cm,Cn)",C4,C7,exact,8,,,,
+Va,"m=4,n=8","R(Pm,Pn)",P4,P8,exact,9,,,,
+Va,"m=4,n=8","R(Pm,Cn)",P4,C8,exact,9,,,,
+Va,"m=4,n=8","R(Cm,Pn)",C4,P8,exact,9,,,,
+Va,"m=4,n=8","R(Cm,Cn)",C4,C8,exact,9,,,,
+Va,"m=4,n=9","R(Pm,Pn)",P4,P9,exact,10,,,,
+Va,"m=4,n=9","R(Pm,Cn)",P4,C9,exact,10,,,,
+Va,"m=4,n=9","R(Cm,Pn)",C4,P9,exact,10,,,,
+Va,"m=4,n=9","R(Cm,Cn)",C4,C9,exact,10,,,,
+Va,"m=4,n=10","R(Pm,Pn)",P4,P10,exact,11,,,,
+Va,"m=4,n=10","R(Pm,Cn)",P4,C10,exact,11,,,,
+Va,"m=4,n=10","R(Cm,Pn)",C4,P10,exact,11,,,,
+Va,"m=4,n=10","R(Cm,Cn)",C4,C10,exact,11,,,,
+Va,"m=5,n=5","R(Pm,Pn)",P5,P5,exact,6,,,,
+Va,"m=5,n=5","R(Pm,Cn)",P5,C5,exact,9,,,,
+Va,"m=5,n=5","R(Cm,Pn)",C5,P5,exact,9,,,,
+Va,"m=5,n=5","R(Cm,Cn)",C5,C5,exact,9,,,,
+Va,"m=5,n=6","R(Pm,Pn)",P5,P6,exact,7,,,,
+Va,"m=5,n=6","R(Pm,Cn)",P5,C6,exact,7,,,,
+Va,"m=5,n=6","R(Cm,Pn)",C5,P6,exact,11,,,,
+Va,"m=5,n=6","R(Cm,Cn)",C5,C6,exact,11,,,,
+Va,"m=5,n=7","R(Pm,Pn)",P5,P7,exact,8,,,,
+Va,"m=5,n=7","R(Pm,Cn)",P5,C7,exact,9,,,,
+Va,"m=5,n=7","R(Cm,Pn)",C5,P7,exact,13,,,,
+Va,"m=5,n=7","R(Cm,Cn)",C5,C7,exact,13,,,,
+Va,"m=5,n=8","R(Pm,Pn)",P5,P8,exact,9,,,,
+Va,"m=5,n=8","R(Pm,Cn)",P5,C8,exact,9,,,,
+Va,"m=5,n=8","R(Cm,Pn)",C5,P8,exact,15,,,,
+Va,"m=5,n=8","R(Cm,Cn)",C5,C8,exact,15,,,,
+Va,"m=5,n=9","R(Pm,Pn)",P5,P9,exact,10,,,,
+Va,"m=5,n=9","R(Pm,Cn)",P5,C9,exact,10,,,,
+Va,"m=5,n=9","R(Cm,Pn)",C5,P9,exact,17,,,,
+Va,"m=5,n=9","R(Cm,Cn)",C5,C9,exact,17,,,,
+Va,"m=5,n=10","R(Pm,Pn)",P5,P10,exact,11,,,,
+Va,"m=5,n=10","R(Pm,Cn)",P5,C10,exact,11,,,,
+Va,"m=5,n=10","R(Cm,Pn)",C5,P10,exact,19,,,,
+Va,"m=5,n=10","R(Cm,Cn)",C5,C10,exact,19,,,,
+Va,"m=6,n=6","R(Pm,Pn)",P6,P6,exact,8,,,,
+Va,"m=6,n=6","R(Pm,Cn)",P6,C6,exact,8,,,,
+Va,"m=6,n=6","R(Cm,Pn)",C6,P6,exact,8,,,,
+Va,"m=6,n=6","R(Cm,Cn)",C6,C6,exact,8,,,,
+Va,"m=6,n=7","R(Pm,Pn)",P6,P7,exact,9,,,,
+Va,"m=6,n=7","R(Pm,Cn)",P6,C7,exact,11,,,,
+Va,"m=6,n=7","R(Cm,Pn)",C6,P7,exact,9,,,,
+Va,"m=6,n=7","R(Cm,Cn)",C6,C7,exact,11,,,,
+Va,"m=6,n=8","R(Pm,Pn)",P6,P8,exact,10,,,,
+Va,"m=6,n=8","R(Pm,Cn)",P6,C8,exact,10,,,,
+Va,"m=6,n=8","R(Cm,Pn)",C6,P8,exact,10,,,,
+Va,"m=6,n=8","R(Cm,Cn)",C6,C8,exact,10,,,,
+Va,"m=6,n=9","R(Pm,Pn)",P6,P9,exact,11,,,,
+Va,"m=6,n=9","R(Pm,Cn)",P6,C9,exact,11,,,,
+Va,"m=6,n=9","R(Cm,Pn)",C6,P9,exact,11,,,,
+Va,"m=6,n=9","R(Cm,Cn)",C6,C9,exact,11,,,,
+Va,"m=6,n=10","R(Pm,Pn)",P6,P10,exact,12,,,,
+Va,"m=6,n=10","R(Pm,Cn)",P6,C10,exact,12,,,,
+Va,"m=6,n=10","R(Cm,Pn)",C6,P10,exact,12,,,,
+Va,"m=6,n=10","R(Cm,Cn)",C6,C10,exact,12,,,,
+Va,"m=7,n=7","R(Pm,Pn)",P7,P7,exact,9,,,,
+Va,"m=7,n=7","R(Pm,Cn)",P7,C7,exact,13,,,,
+Va,"m=7,n=7","R(Cm,Pn)",C7,P7,exact,13,,,,
+Va,"m=7,n=7","R(Cm,Cn)",C7,C7,exact,13,,,,
+Va,"m=7,n=8","R(Pm,Pn)",P7,P8,exact,10,,,,
+Va,"m=7,n=8","R(Pm,Cn)",P7,C8,exact,10,,,,
+Va,"m=7,n=8","R(Cm,Pn)",C7,P8,exact,15,,,,
+Va,"m=7,n=8","R(Cm,Cn)",C7,C8,exact,15,,,,
+Va,"m=7,n=9","R(Pm,Pn)",P7,P9,exact,11,,,,
+Va,"m=7,n=9","R(Pm,Cn)",P7,C9,exact,13,,,,
+Va,"m=7,n=9","R(Cm,Pn)",C7,P9,exact,17,,,,
+Va,"m=7,n=9","R(Cm,Cn)",C7,C9,exact,17,,,,
+Va,"m=7,n=10","R(Pm,Pn)",P7,P10,exact,12,,,,
+Va,"m=7,n=10","R(Pm,Cn)",P7,C10,exact,12,,,,
+Va,"m=7,n=10","R(Cm,Pn)",C7,P10,exact,19,,,,
+Va,"m=7,n=10","R(Cm,Cn)",C7,C10,exact,19,,,,
+Va,"m=8,n=8","R(Pm,Pn)",P8,P8,exact,11,,,,
+Va,"m=8,n=8","R(Pm,Cn)",P8,C8,exact,11,,,,
+Va,"m=8,n=8","R(Cm,Pn)",C8,P8,exact,11,,,,
+Va,"m=8,n=8","R(Cm,Cn)",C8,C8,exact,11,,,,
+Va,"m=8,n=9","R(Pm,Pn)",P8,P9,exact,12,,,,
+Va,"m=8,n=9","R(Pm,Cn)",P8,C9,exact,15,,,,
+Va,"m=8,n=9","R(Cm,Pn)",C8,P9,exact,12,,,,
+Va,"m=8,n=9","R(Cm,Cn)",C8,C9,exact,15,,,,
+Va,"m=8,n=10","R(Pm,Pn)",P8,P10,exact,13,,,,
+Va,"m=8,n=10","R(Pm,Cn)",P8,C10,exact,13,,,,
+Va,"m=8,n=10","R(Cm,Pn)",C8,P10,exact,13,,,,
+Va,"m=8,n=10","R(Cm,Cn)",C8,C10,exact,13,,,,
+Va,"m=9,n=9","R(Pm,Pn)",P9,P9,exact,12,,,,
+Va,"m=9,n=9","R(Pm,Cn)",P9,C9,exact,17,,,,
+Va,"m=9,n=9","R(Cm,Pn)",C9,P9,exact,17,,,,
+Va,"m=9,n=9","R(Cm,Cn)",C9,C9,exact,17,,,,
+Va,"m=9,n=10","R(Pm,Pn)",P9,P10,exact,13,,,,
+Va,"m=9,n=10","R(Pm,Cn)",P9,C10,exact,13,,,,
+Va,"m=9,n=10","R(Cm,Pn)",C9,P10,exact,19,,,,
+Va,"m=9,n=10","R(Cm,Cn)",C9,C10,exact,19,,,,
+Va,"m=10,n=10","R(Pm,Pn)",P10,P10,exact,14,,,,
+Va,"m=10,n=10","R(Pm,Cn)",P10,C10,exact,14,,,,
+Va,"m=10,n=10","R(Cm,Pn)",C10,P10,exact,14,,,,
+Va,"m=10,n=10","R(Cm,Cn)",C10,C10,exact,14,,,,
+Vb,K3,C3,C3,K3,exact,6,,,2.1.a,
+Vb,K3,C4,C4,K3,exact,7,,,ChaS,
+Vb,K3,C5,C5,K3,exact,9,,,,ref slot shows '...'
+Vb,K3,C6,C6,K3,exact,11,,,,
+Vb,K3,C7,C7,K3,exact,13,,,,
+Vb,K3,C8,C8,K3,exact,15,,,,
+Vb,K3,C9,C9,K3,exact,17,,,,
+Vb,K3,Cn for n>=m,Cn (n>=m),K3,formula,2n-1,,,ChaS,"'...' column entry beside it skipped (ellipsis, no value)"
+Vb,K4,C3,C3,K4,exact,9,,,GG,
+Vb,K4,C4,C4,K4,exact,10,,,ChH2,
+Vb,K4,C5,C5,K4,exact,13,,,He4;JR4,refs printed as 'He4/JR4'
+Vb,K4,C6,C6,K4,exact,16,,,JR2,
+Vb,K4,C7,C7,K4,exact,19,,,YHZ1,
+Vb,K4,C8,C8,K4,exact,22,,,,ref slot shows '...'
+Vb,K4,C9,C9,K4,exact,25,,,,
+Vb,K4,Cn for n>=m,Cn (n>=m),K4,formula,3n-2,,,YHZ1,"'...' column entry beside it skipped (ellipsis, no value)"
+Vb,K5,C3,C3,K5,exact,14,,,GG,
+Vb,K5,C4,C4,K5,exact,14,,,Clan,
+Vb,K5,C5,C5,K5,exact,17,,,He2;JR4,refs printed as 'He2/JR4'
+Vb,K5,C6,C6,K5,exact,21,,,JR2,
+Vb,K5,C7,C7,K5,exact,25,,,YHZ2,
+Vb,K5,C8,C8,K5,exact,29,,,BolJY+,
+Vb,K5,C9,C9,K5,exact,33,,,,ref slot shows '...'
+Vb,K5,Cn for n>=m,Cn (n>=m),K5,formula,4n-3,,,BolJY+,"'...' column entry beside it skipped (ellipsis, no value)"
+Vb,K6,C3,C3,K6,exact,18,,,Kéry,
+Vb,K6,C4,C4,K6,exact,18,,,Ex2;RoJa1,refs printed as 'Ex2-RoJa1'
+Vb,K6,C5,C5,K6,exact,21,,,JR5,
+Vb,K6,C6,C6,K6,exact,26,,,Schi1,
+Vb,K6,C7,C7,K6,exact,31,,,,ref slot shows '...'
+Vb,K6,C8,C8,K6,exact,36,,,,
+Vb,K6,C9,C9,K6,exact,41,,,,
+Vb,K6,Cn for n>=m,Cn (n>=m),K6,formula,5n-4,,,Schi1,"'...' column entry beside it skipped (ellipsis, no value)"
+Vb,K7,C3,C3,K7,exact,23,,,Ka2;GrY,refs printed as 'Ka2-GrY'
+Vb,K7,C4,C4,K7,exact,22,,,RaT;JR1,refs printed as 'RaT-JR1'
+Vb,K7,C5,C5,K7,exact,25,,,Schi2,
+Vb,K7,C6,C6,K7,exact,31,,,CheCZN,
+Vb,K7,C7,C7,K7,exact,37,,,CheCZN,
+Vb,K7,C8,C8,K7,exact,43,,,JaBa;Ch+,refs printed as 'JaBa/Ch+'; Ch+ abbreviates ChenCZ1
+Vb,K7,C9,C9,K7,exact,49,,,Ch+,Ch+ abbreviates ChenCZ1
+Vb,K7,Cn for n>=m,Cn (n>=m),K7,formula,6n-5,,,Ch+,"'...' column entry beside it skipped (ellipsis, no value); Ch+ abbreviates ChenCZ1"
+Vb,K8,C3,C3,K8,exact,28,,,GR;McZ,refs printed as 'GR-McZ'
+Vb,K8,C4,C4,K8,exact,26,,,RaT,
+Vb,K8,C5,C5,K8,exact,29,,,LidP,
+Vb,K8,C6,C6,K8,exact,36,,,ChenCX,
+Vb,K8,C7,C7,K8,exact,43,,,ChenCZ1,
+Vb,K8,C8,C8,K8,exact,50,,,JaAl;ZZ3,refs printed as 'JaAl/ZZ3'
+Vb,K8,C9,C9,K8,exact,57,,,BatJA,
+Vb,K8,Cn for n>=m,Cn (n>=m),K8,formula,7n-6,,,,"marked 'conj.' (open conjectured case, see 4.2); '...' column entry beside it skipped (ellipsis, no value); conjectured formula (marked conj.)"
+Vb,K9,C3,C3,K9,exact,36,,,Ka2;GR,refs printed as 'Ka2-GR'
+Vb,K9,C4,C4,K9,exact,30,,,RaT;LaLR,refs printed as 'RaT-LaLR'
+Vb,K9,C5,C5,K9,bounds,,33,36,LidP,
+Vb,K9,C6,C6,K9,exact,41,,,LidP,
+Vb,K9,C7,C7,K9,exact,49,,,BanAA,
+Vb,K9,C8,C8,K9,exact,56,,,BanAA,
+Vb,K9,C9,C9,K9,exact,65,,,,"marked 'conj.' (open conjectured case, see 4.2); value 65 is the conjectured value (marked conj.), not a proven value"
+Vb,K9,Cn for n>=m,Cn (n>=m),K9,formula,8n-7,,,,"marked 'conj.' (open conjectured case, see 4.2); '...' column entry beside it skipped (ellipsis, no value); conjectured formula (marked conj.)"
+Vb,K10,C3,C3,K10,bounds,,40,41,Ex5;Ang1,refs printed as 'Ex5-Ang1'
+Vb,K10,C4,C4,K10,exact,36,,,LaLR,
+Vb,K10,Cn for n>=m,Cn (n>=m),K10,formula,9n-8,,,,"marked 'conj.' (open conjectured case, see 4.2); '...' column entry beside it skipped (ellipsis, no value); conjectured formula (marked conj.)"
+Vb,K11,C3,C3,K11,bounds,,47,50,Ex20;GoeR1,refs printed as 'Ex20-GoeR1'
+Vb,K11,C4,C4,K11,bounds,,40,43,VO;BoRa,refs printed as 'VO-BoRa'
+Vb,K11,Cn for n>=m,Cn (n>=m),K11,formula,10n-9,,,,"marked 'conj.' (open conjectured case, see 4.2); '...' column entry beside it skipped (ellipsis, no value); conjectured formula (marked conj.)"
+Vb,K12,C3,C3,K12,bounds,,53,59,Kol1;Les,refs printed as 'Kol1-Les'
+Vb,K12,C4,C4,K12,bounds,,43,51,BoRa,
+Vb,K12,Cn for n>=m,Cn (n>=m),K12,formula,11n-10,,,,"marked 'conj.' (open conjectured case, see 4.2); '...' column entry beside it skipped (ellipsis, no value); conjectured formula (marked conj.)"
+VI,W4,C3,W4,C3,exact,9,,,GG,
+VI,W4,C4,W4,C4,exact,10,,,ChH2,
+VI,W4,C5,W4,C5,exact,13,,,He4,
+VI,W4,C6,W4,C6,exact,16,,,JR2,
+VI,W4,C7,W4,C7,exact,19,,,YHZ1,
+VI,W4,C8,W4,C8,exact,22,,,,ref slot shows '...'
+VI,W4,Cm (for),W4,Cm (m>=4),formula,3m-2 for m>=4,,,YHZ1,'...' printed under the formula
+VI,W5,C3,W5,C3,exact,11,,,Clan,
+VI,W5,C4,W5,C4,exact,9,,,Clan,
+VI,W5,C5,W5,C5,exact,9,,,He2,
+VI,W5,C6,W5,C6,exact,11,,,JR2,
+VI,W5,C7,W5,C7,exact,13,,,SuBB2,
+VI,W5,C8,W5,C8,exact,15,,,,ref slot shows '...'
+VI,W5,Cm (for),W5,Cm (m>=5),formula,2m-1 for m>=5,,,SuBB2,'...' printed under the formula
+VI,W6,C3,W6,C3,exact,11,,,BuE3,
+VI,W6,C4,W6,C4,exact,10,,,JR3,
+VI,W6,C5,W6,C5,exact,13,,,ChvS,
+VI,W6,C6,W6,C6,exact,16,,,SuBB2,
+VI,W6,C7,W6,C7,exact,19,,,SuBB2,
+VI,W6,C8,W6,C8,exact,22,,,,ref slot shows '...'
+VI,W6,Cm (for),W6,Cm (m>=4),formula,3m-2 for m>=4,,,SuBB2,'...' printed under the formula
+VI,W7,C3,W7,C3,exact,13,,,BuE3,
+VI,W7,C4,W7,C4,exact,9,,,Tse1,
+VI,W7,C5,W7,C5,exact,13,,,LuLL,
+VI,W7,C6,W7,C6,exact,11,,,LuLL,
+VI,W7,C7,W7,C7,exact,13,,,LuLL,
+VI,W7,Cm (for),W7,Cm (m>=10),formula,2m-1 for m>=10,,,Ch1,'...' printed under the formula; Ch1 abbreviates ChenCMN
+VI,W8,C3,W8,C3,exact,15,,,BuE3,
+VI,W8,C4,W8,C4,exact,11,,,Tse1,
+VI,W8,C5,W8,C5,exact,15,,,LuLL,
+VI,W8,C6,W8,C6,exact,16,,,LuLL,
+VI,W8,C7,W8,C7,exact,19,,,Ch2,Ch2 abbreviates ChenCNZ
+VI,W8,C8,W8,C8,exact,22,,,,ref slot shows '...'
+VI,W8,Cm (for),W8,Cm (m>=6),formula,3m-2 for m>=6,,,Ch2,'...' printed under the formula; Ch2 abbreviates ChenCNZ
+VI,W9,C3,W9,C3,exact,17,,,BuE3,
+VI,W9,C4,W9,C4,exact,12,,,Tse1,
+VI,W9,C5,W9,C5,exact,17,,,LuLL,
+VI,W9,C6,W9,C6,exact,13,,,LuLL,
+VI,W9,C7,W9,C7,exact,17,,,LuLL,
+VI,W9,Cm (for),W9,Cm (m>=13),formula,2m-1 for m>=13,,,Ch1,Ch1 abbreviates ChenCMN
+VI,W10,C3,W10,C3,exact,19,,,BuE3,
+VI,W10,C4,W10,C4,exact,13,,,Tse1,
+VI,W10,C6,W10,C6,exact,16,,,Z1,Z1 abbreviates ZhaBC6
+VI,W10,C7,W10,C7,exact,19,,,Z2,Z2 abbreviates ZhaZZ
+VI,W10,Cm (for),W10,Cm (m>=9),formula,3m-2 for m>=9,,,Ch2,Ch2 abbreviates ChenCNZ
+VI,Wn for,C3,Wn (n>=6),C3,formula,2n-1 for n>=6,,,BuE3,'...' printed above the formula
+VI,Wn for,C5,Wn (n>=19),C5,formula,2n-1 for n>=19,,,Zhou2,
+VI,Wn for,C7,Wn (n>=29),C7,formula,2n-1 for n>=29,,,Zhou2,
+VII,B2,C3,B2,C3,exact,7,,,RoS1,
+VII,B2,C4,B2,C4,exact,7,,,Fal7,Fal7 = FRS7 (et al. abbreviation)
+VII,B2,C5,B2,C5,exact,9,,,Cal,Cal = ChaRSPS
+VII,B2,C6,B2,C6,exact,11,,,Fal9,Fal9 = FRS9 (et al. abbreviation)
+VII,B2,C7,B2,C7,exact,13,,,,ref slot shows '...'
+VII,B2,C8,B2,C8,exact,15,,,,
+VII,B2,C9,B2,C9,exact,17,,,,
+VII,B2,C10,B2,C10,exact,19,,,,
+VII,B2,C11,B2,C11,exact,21,,,,
+VII,B2,Cm (for),B2,Cm (m>=4),formula,2m-1 for m>=4,,,Fal9,'...' printed under the formula; Fal9 = FRS9 (et al. abbreviation)
+VII,B3,C3,B3,C3,exact,9,,,RoS1,
+VII,B3,C4,B3,C4,exact,9,,,Fal7,Fal7 = FRS7 (et al. abbreviation)
+VII,B3,C5,B3,C5,exact,10,,,Fal9,Fal9 = FRS9 (et al. abbreviation)
+VII,B3,C6,B3,C6,exact,11,,,JR2,
+VII,B3,C7,B3,C7,exact,13,,,Shi5,
+VII,B3,C8,B3,C8,exact,15,,,Fal9,Fal9 = FRS9 (et al. abbreviation)
+VII,B3,C9,B3,C9,exact,17,,,,ref slot shows '...'
+VII,B3,C10,B3,C10,exact,19,,,,
+VII,B3,C11,B3,C11,exact,21,,,,
+VII,B3,Cm (for),B3,Cm (m>=6),formula,2m-1 for m>=6,,,Fal9,'...' printed under the formula; Fal9 = FRS9 (et al. abbreviation)
+VII,B4,C3,B4,C3,exact,11,,,RoS1,
+VII,B4,C4,B4,C4,exact,11,,,Fal7,Fal7 = FRS7 (et al. abbreviation)
+VII,B4,C5,B4,C5,exact,11,,,Fal9,Fal9 = FRS9 (et al. abbreviation)
+VII,B4,C6,B4,C6,exact,12,,,Sal1,Sal1 = ShaXBP
+VII,B4,C7,B4,C7,exact,13,,,Sal1,Sal1 = ShaXBP
+VII,B4,C8,B4,C8,exact,15,,,Shi5,
+VII,B4,C9,B4,C9,exact,17,,,Shi5,
+VII,B4,C10,B4,C10,exact,19,,,Fal9,Fal9 = FRS9 (et al. abbreviation)
+VII,B4,C11,B4,C11,exact,21,,,,ref slot shows '...'
+VII,B4,Cm (for),B4,Cm (m>=7),formula,2m-1 for m>=7,,,Fal9,'...' printed under the formula; Fal9 = FRS9 (et al. abbreviation)
+VII,B5,C3,B5,C3,exact,13,,,RoS1,
+VII,B5,C4,B5,C4,exact,12,,,Fal7,Fal7 = FRS7 (et al. abbreviation)
+VII,B5,C5,B5,C5,exact,13,,,Fal9,Fal9 = FRS9 (et al. abbreviation)
+VII,B5,C6,B5,C6,exact,14,,,Sal1,Sal1 = ShaXBP
+VII,B5,C7,B5,C7,exact,15,,,Sal1,Sal1 = ShaXBP
+VII,B5,C8,B5,C8,exact,15,,,Sal2,Sal2 = ShaXB
+VII,B5,C9,B5,C9,exact,17,,,Sal2,Sal2 = ShaXB
+VII,B5,C10,B5,C10,exact,19,,,Shi5,
+VII,B5,C11,B5,C11,exact,21,,,Shi5,
+VII,B5,Cm (for),B5,Cm (m>=8),formula,2m-1 for m>=8,,,Fal9,'...' printed under the formula; Fal9 = FRS9 (et al. abbreviation)
+VII,B6,C3,B6,C3,exact,15,,,RoS1,
+VII,B6,C4,B6,C4,exact,13,,,Fal7,Fal7 = FRS7 (et al. abbreviation)
+VII,B6,C5,B6,C5,exact,15,,,Fal9,Fal9 = FRS9 (et al. abbreviation)
+VII,B6,C6,B6,C6,exact,16,,,Sal2,Sal2 = ShaXB
+VII,B6,C7,B6,C7,exact,17,,,Sal2,Sal2 = ShaXB
+VII,B6,C8,B6,C8,exact,18,,,Sal2,Sal2 = ShaXB
+VII,B6,C9,B6,C9,exact,18,,,Sal2,Sal2 = ShaXB
+VII,B6,C11,B6,C11,exact,21,,,Shi5,
+VII,B6,Cm (for),B6,Cm (m>=11),formula,2m-1 for m>=11,,,Shi5,'...' printed under the formula
+VII,B7,C3,B7,C3,exact,17,,,RoS1,
+VII,B7,C4,B7,C4,exact,16,,,Fal7,Fal7 = FRS7 (et al. abbreviation)
+VII,B7,C5,B7,C5,exact,17,,,Fal9,Fal9 = FRS9 (et al. abbreviation)
+VII,B7,C6,B7,C6,exact,16,,,Sal2,Sal2 = ShaXB
+VII,B7,C7,B7,C7,exact,19,,,Sal2,Sal2 = ShaXB
+VII,B7,C8,B7,C8,exact,20,,,Sal2,Sal2 = ShaXB
+VII,B7,C9,B7,C9,exact,21,,,Sal2,Sal2 = ShaXB
+VII,B7,Cm (for),B7,Cm (m>=13),formula,2m-1 for m>=13,,,Shi5,
+VII,B8,C3,B8,C3,exact,19,,,RoS1,
+VII,B8,C4,B8,C4,exact,17,,,Tse1,
+VII,B8,C5,B8,C5,exact,19,,,Fal9,Fal9 = FRS9 (et al. abbreviation)
+VII,B8,C6,B8,C6,exact,17,,,Sal2,Sal2 = ShaXB
+VII,B8,C7,B8,C7,exact,19,,,Sal2,Sal2 = ShaXB
+VII,B8,C8,B8,C8,exact,22,,,Sal2,Sal2 = ShaXB
+VII,B8,C9,B8,C9,bounds,,23,,Sal2,Sal2 = ShaXB
+VII,B8,Cm (for),B8,Cm (m>=14),formula,2m-1 for m>=14,,,Shi5,
+VII,B9,C3,B9,C3,exact,21,,,RoS1,
+VII,B9,C4,B9,C4,exact,18,,,Tse1,
+VII,B9,C5,B9,C5,exact,21,,,Fal9,Fal9 = FRS9 (et al. abbreviation)
+VII,B9,C6,B9,C6,exact,18,,,Sal2,Sal2 = ShaXB
+VII,B9,C9,B9,C9,bounds,,25,,Sal2,Sal2 = ShaXB
+VII,B9,C10,B9,C10,bounds,,26,,Sal2,Sal2 = ShaXB
+VII,B9,Cm (for),B9,Cm (m>=16),formula,2m-1 for m>=16,,,Shi5,
+VII,B10,C3,B10,C3,exact,23,,,RoS1,
+VII,B10,C4,B10,C4,exact,19,,,Tse1,
+VII,B10,C5,B10,C5,exact,23,,,Fal9,Fal9 = FRS9 (et al. abbreviation)
+VII,B10,C6,B10,C6,exact,19,,,Sal2,Sal2 = ShaXB
+VII,B10,C10,B10,C10,bounds,,28,,Sal2,Sal2 = ShaXB
+VII,B10,Cm (for),B10,Cm (m>=17),formula,2m-1 for m>=17,,,Shi5,
+VII,B11,C3,B11,C3,exact,25,,,RoS1,
+VII,B11,C4,B11,C4,exact,20,,,Tse1,
+VII,B11,C5,B11,C5,exact,25,,,Fal9,Fal9 = FRS9 (et al. abbreviation)
+VII,B11,Cm (for),B11,Cm (m>=19),formula,2m-1 for m>=19,,,Shi5,
+VII,Bn for,C3,Bn (n>=2),C3,formula,2n+3 for n>=2,,,RoS1,'...' printed above the formula
+VII,Bn for,C4,Bn,C4,formula,approx n (for some n),,,,"printed as '≈ n' / 'some' / '(c)(d)': approximate, for some n, see items 4.4.(c),(d); not a value"
+VII,Bn for,C5,Bn (n>=4),C5,formula,2n+3 for n>=4,,,Fal9,'...' printed above the formula; Fal9 = FRS9 (et al. abbreviation)
+VII,Bn for,C7,Bn (n>=15),C7,formula,2n+3 for n>=15,,,Fal9,Fal9 = FRS9 (et al. abbreviation)
+VII,Bn for,C9,Bn (n>=23),C9,formula,2n+3 for n>=23,,,Fal9,Fal9 = FRS9 (et al. abbreviation)
+VII,Bn for,C11,Bn (n>=31),C11,formula,2n+3 for n>=31,,,Fal9,Fal9 = FRS9 (et al. abbreviation)
+VIII,m=3,n=3,W3,W3,exact,6,,,,
+VIII,m=3,n=4,W3,W4,exact,9,,,GG,
+VIII,m=3,n=5,W3,W5,exact,11,,,Clan,
+VIII,m=3,n=6,W3,W6,exact,11,,,BuE3,
+VIII,m=3,n=7,W3,W7,exact,13,,,BuE3,
+VIII,m=3,n=8,W3,W8,exact,15,,,BuE3,
+VIII,m=3,n=9,W3,W9,exact,17,,,BuE3,
+VIII,m=3,n=10,W3,W10,exact,19,,,BuE3,
+VIII,m=4,n=4,W4,W4,exact,18,,,GG,
+VIII,m=4,n=5,W4,W5,exact,17,,,He3,
+VIII,m=4,n=6,W4,W6,exact,19,,,FM,
+VIII,m=4,n=7,W4,W7,exact,21,,,V;L,"refs printed as 'V-L'; W/V/L = [We1]/[VO],[VO1]/[LidP],[LidMPV] (caption)"
+VIII,m=4,n=8,W4,W8,bounds,,22,26,LidP,
+VIII,m=4,n=9,W4,W9,bounds,,25,,,
+VIII,m=5,n=5,W5,W5,exact,15,,,He2,
+VIII,m=5,n=6,W5,W6,exact,17,,,FM,
+VIII,m=5,n=7,W5,W7,exact,15,,,W;V;L,"refs printed as 'W-V-L'; W/V/L = [We1]/[VO],[VO1]/[LidP],[LidMPV] (caption)"
+VIII,m=5,n=8,W5,W8,exact,17,,,V;L,"refs printed as 'V-L'; W/V/L = [We1]/[VO],[VO1]/[LidP],[LidMPV] (caption)"
+VIII,m=5,n=9,W5,W9,exact,18,,,V;L,"refs printed as 'V-L'; W/V/L = [We1]/[VO],[VO1]/[LidP],[LidMPV] (caption)"
+VIII,m=5,n=10,W5,W10,bounds,,21,,VO,
+VIII,m=6,n=6,W6,W6,exact,17,,,FM,
+VIII,m=6,n=7,W6,W7,exact,19,,,LidP,
+VIII,m=6,n=8,W6,W8,bounds,,22,26,LidP,
+VIII,m=6,n=9,W6,W9,bounds,,25,,,
+VIII,m=7,n=7,W7,W7,exact,19,,,V;L,"refs printed as 'V-L'; W/V/L = [We1]/[VO],[VO1]/[LidP],[LidMPV] (caption)"
+VIII,m=7,n=8,W7,W8,bounds,,19,21,LidP,
+VIII,m=7,n=9,W7,W9,bounds,,19,,VO,
+VIII,m=7,n=10,W7,W10,bounds,,21,,VO,
+VIII,m=8,n=8,W8,W8,bounds,,22,25,LidP,
+VIII,m=8,n=9,W8,W9,bounds,,25,,,
+VIII,m=9,n=9,W9,W9,bounds,,21,,VO,
+VIII,m=10,n=10,W10,W10,bounds,,28,,,
+IXa,m=1,n=1,B1,B1,exact,6,,,,
+IXa,m=1,n=2,B1,B2,exact,7,,,ChH2,
+IXa,m=1,n=3,B1,B3,exact,9,,,Clan,
+IXa,m=1,n=4,B1,B4,exact,11,,,RoS1,
+IXa,m=1,n=5,B1,B5,exact,13,,,RoS1,
+IXa,m=1,n=6,B1,B6,exact,15,,,RoS1,
+IXa,m=1,n=7,B1,B7,exact,17,,,RoS1,
+IXa,m=1,n=8,B1,B8,exact,19,,,RoS1,
+IXa,m=1,n=9,B1,B9,exact,21,,,RoS1,
+IXa,m=1,n=10,B1,B10,exact,23,,,RoS1,
+IXa,m=1,n=11,B1,B11,exact,25,,,RoS1,
+IXa,m=2,n=2,B2,B2,exact,10,,,ChH1,
+IXa,m=2,n=3,B2,B3,exact,11,,,Clan,
+IXa,m=2,n=4,B2,B4,exact,13,,,Rou,
+IXa,m=2,n=5,B2,B5,exact,16,,,RoS1,
+IXa,m=2,n=6,B2,B6,exact,17,,,Rou,
+IXa,m=2,n=7,B2,B7,exact,18,,,BlLR,
+IXa,m=2,n=8,B2,B8,exact,21,,,V;W;L,"refs printed as 'V-W-L'; W/V/L = [We1, We2]/[VO, VO1]/[LidP, LidMPV] (caption)"
+IXa,m=2,n=9,B2,B9,exact,22,,,V;W;L,"refs printed as 'V-W-L'; W/V/L = [We1, We2]/[VO, VO1]/[LidP, LidMPV] (caption)"
+IXa,m=2,n=10,B2,B10,exact,25,,,V;W;L,"refs printed as 'V-W-L'; W/V/L = [We1, We2]/[VO, VO1]/[LidP, LidMPV] (caption)"
+IXa,m=2,n=11,B2,B11,exact,28,,,FRS8,
+IXa,m=3,n=3,B3,B3,exact,14,,,RoS1,
+IXa,m=3,n=4,B3,B4,exact,15,,,Sh1+,Sh1+ abbreviates ShaXBP
+IXa,m=3,n=5,B3,B5,exact,17,,,RoS1,
+IXa,m=3,n=6,B3,B6,exact,19,,,W;L,"refs printed as 'W-L'; W/V/L = [We1, We2]/[VO, VO1]/[LidP, LidMPV] (caption)"
+IXa,m=3,n=7,B3,B7,exact,20,,,W;L,"refs printed as 'W-L'; W/V/L = [We1, We2]/[VO, VO1]/[LidP, LidMPV] (caption)"
+IXa,m=4,n=4,B4,B4,exact,18,,,RoS1,
+IXa,m=4,n=5,B4,B5,exact,19,,,We1,
+IXa,m=4,n=6,B4,B6,exact,22,,,RoS1,
+IXa,m=4,n=7,B4,B7,bounds,,,23,L,"W/V/L = [We1, We2]/[VO, VO1]/[LidP, LidMPV] (caption)"
+IXa,m=4,n=9,B4,B9,bounds,,27,28,5.3.lk,
+IXa,m=5,n=5,B5,B5,exact,21,,,RoS1,
+IXa,m=5,n=6,B5,B6,exact,23,,,V;L,"refs printed as 'V-L'; W/V/L = [We1, We2]/[VO, VO1]/[LidP, LidMPV] (caption)"
+IXa,m=5,n=7,B5,B7,bounds,,25,,W;L,"refs printed as 'W-L'; W/V/L = [We1, We2]/[VO, VO1]/[LidP, LidMPV] (caption)"
+IXa,m=5,n=9,B5,B9,bounds,,28,,VO1,
+IXa,m=6,n=6,B6,B6,exact,26,,,5.3.g,
+IXa,m=6,n=7,B6,B7,exact,27,,,V;L,"refs printed as 'V-L'; W/V/L = [We1, We2]/[VO, VO1]/[LidP, LidMPV] (caption)"
+IXa,m=6,n=8,B6,B8,exact,29,,,V;W;L,"refs printed as 'V-W-L'; W/V/L = [We1, We2]/[VO, VO1]/[LidP, LidMPV] (caption)"
+IXa,m=7,n=7,B7,B7,exact,30,,,5.3.g,
+IXa,m=7,n=8,B7,B8,exact,31,,,V;L,"refs printed as 'V-L'; W/V/L = [We1, We2]/[VO, VO1]/[LidP, LidMPV] (caption)"
+IXa,m=7,n=9,B7,B9,bounds,,33,,W;L,"refs printed as 'W-L'; W/V/L = [We1, We2]/[VO, VO1]/[LidP, LidMPV] (caption)"
+IXa,m=7,n=10,B7,B10,exact,36,,,5.3.lk,
+IXa,m=7,n=11,B7,B11,bounds,,37,38,5.3.lk,
+IXa,m=8,n=8,B8,B8,exact,33,,,V;W;L,"refs printed as 'V-W-L'; W/V/L = [We1, We2]/[VO, VO1]/[LidP, LidMPV] (caption)"
+IXa,m=8,n=9,B8,B9,exact,35,,,VO1,
+IXa,m=8,n=10,B8,B10,bounds,,37,,W;L,"refs printed as 'W-L'; W/V/L = [We1, We2]/[VO, VO1]/[LidP, LidMPV] (caption)"
+IXa,m=9,n=9,B9,B9,exact,38,,,5.3.g,
+IXa,m=9,n=10,B9,B10,exact,39,,,V;W,"refs printed as 'V-W'; W/V/L = [We1, We2]/[VO, VO1]/[LidP, LidMPV] (caption)"
+IXa,m=9,n=11,B9,B11,exact,41,,,V;W,"refs printed as 'V-W'; W/V/L = [We1, We2]/[VO, VO1]/[LidP, LidMPV] (caption)"
+IXa,m=10,n=10,B10,B10,exact,42,,,5.3.g,
+IXa,m=10,n=11,B10,B11,exact,43,,,V;W,"refs printed as 'V-W'; W/V/L = [We1, We2]/[VO, VO1]/[LidP, LidMPV] (caption)"
+IXb,"m=11,n=11","R(Bm,Bn)",B11,B11,exact,46,,,,"strongly regular graph columns (v,k,lambda,mu)=(45,22,10,11); caption cites 5.3.k/l [NiRo3]"
+IXb,"m=14,n=17","R(Bm,Bn)",B14,B17,exact,64,,,,"strongly regular graph columns (v,k,lambda,mu)=(63,30,13,15); caption cites 5.3.k/l [NiRo3]"
+IXb,"m=23,n=26","R(Bm,Bn)",B23,B26,exact,100,,,,"strongly regular graph columns (v,k,lambda,mu)=(99,48,22,24); caption cites 5.3.k/l [NiRo3]"
+IXb,"m=22,n=37","R(Bm,Bn)",B22,B37,exact,120,,,,"strongly regular graph columns (v,k,lambda,mu)=(119,54,21,27); caption cites 5.3.k/l [NiRo3]"
+IXb,"m=29,n=38","R(Bm,Bn)",B29,B38,exact,136,,,,"strongly regular graph columns (v,k,lambda,mu)=(135,64,28,32); caption cites 5.3.k/l [NiRo3]"
+IXb,"m=34,n=37","R(Bm,Bn)",B34,B37,exact,144,,,,"strongly regular graph columns (v,k,lambda,mu)=(143,70,33,35); caption cites 5.3.k/l [NiRo3]"
+IXb,"m=47,n=50","R(Bm,Bn)",B47,B50,exact,196,,,,"strongly regular graph columns (v,k,lambda,mu)=(195,96,46,48); caption cites 5.3.k/l [NiRo3]"
+IXb,"m=46,n=58","R(Bm,Bn)",B46,B58,exact,210,,,,"strongly regular graph columns (v,k,lambda,mu)=(209,100,45,50); caption cites 5.3.k/l [NiRo3]"
+IXb,"m=56,n=56","R(Bm,Bn)",B56,B56,exact,226,,,,"strongly regular graph columns (v,k,lambda,mu)=(225,112,55,56); caption cites 5.3.k/l [NiRo3]"
+IXb,"m=38,n=82","R(Bm,Bn)",B38,B82,exact,244,,,,"strongly regular graph columns (v,k,lambda,mu)=(243,110,37,60); caption cites 5.3.k/l [NiRo3]"
+IXb,"m=62,n=65","R(Bm,Bn)",B62,B65,exact,256,,,,"strongly regular graph columns (v,k,lambda,mu)=(255,126,61,63); caption cites 5.3.k/l [NiRo3]"
+IXb,"m=69,n=71","R(Bm,Bn)",B69,B71,exact,281,,,,"strongly regular graph columns (v,k,lambda,mu)=(280,135,70,60); caption cites 5.3.k/l [NiRo3]"
+X,m=1,n=1,F1,F1,exact,6,,,2.1.a,
+X,m=1,n=2,F1,F2,exact,9,,,LiR2,
+X,m=1,n=3,F1,F3,exact,13,,,LiR2,
+X,m=1,n=4,F1,F4,exact,17,,,LiR2,
+X,m=2,n=2,F2,F2,exact,9,,,Bu4,
+X,m=2,n=3,F2,F3,exact,13,,,LinLi1,
+X,m=2,n=4,F2,F4,exact,17,,,LinLi1,
+X,m=3,n=3,F3,F3,exact,14,,,ZhaoW,
+X,m=4,n=4,F4,F4,bounds,,,28,5.7.d,
+XII,3 3 3,"R(Cm,Cn,Ck)","C3,C3,C3",,exact,17,,,GG,diagonal case printed in bold
+XII,3 3 4,"R(Cm,Cn,Ck)","C3,C3,C4",,exact,17,,,ExRe,
+XII,3 3 5,"R(Cm,Cn,Ck)","C3,C3,C5",,exact,21,,,Sun1+;Tse3,refs printed as 'Sun1+/Tse3'; Sun1+ abbreviates SunYWLX
+XII,3 3 6,"R(Cm,Cn,Ck)","C3,C3,C6",,exact,26,,,Sun1+,Sun1+ abbreviates SunYWLX
+XII,3 3 7,"R(Cm,Cn,Ck)","C3,C3,C7",,exact,31,,,Sun1+,Sun1+ abbreviates SunYWLX
+XII,3 4 4,"R(Cm,Cn,Ck)","C3,C4,C4",,exact,12,,,Schu,
+XII,3 4 5,"R(Cm,Cn,Ck)","C3,C4,C5",,exact,13,,,Sun1+;Rao;Tse3,refs printed as 'Sun1+/Rao/Tse3'; Sun1+ abbreviates SunYWLX
+XII,3 4 6,"R(Cm,Cn,Ck)","C3,C4,C6",,exact,13,,,Sun1+;Tse3,refs printed as 'Sun1+/Tse3'; Sun1+ abbreviates SunYWLX
+XII,3 4 7,"R(Cm,Cn,Ck)","C3,C4,C7",,exact,15,,,Sun1+;Tse3,refs printed as 'Sun1+/Tse3'; Sun1+ abbreviates SunYWLX
+XII,3 5 5,"R(Cm,Cn,Ck)","C3,C5,C5",,exact,17,,,Tse3;LidP,refs printed as 'Tse3/LidP'
+XII,3 5 6,"R(Cm,Cn,Ck)","C3,C5,C6",,exact,21,,,Sun1+,Sun1+ abbreviates SunYWLX
+XII,3 5 7,"R(Cm,Cn,Ck)","C3,C5,C7",,exact,25,,,Sun1+,Sun1+ abbreviates SunYWLX
+XII,3 6 6,"R(Cm,Cn,Ck)","C3,C6,C6",,exact,15,,,LidP;We3,refs printed as 'LidP/We3'
+XII,3 6 7,"R(Cm,Cn,Ck)","C3,C6,C7",,exact,21,,,Sun1+,Sun1+ abbreviates SunYWLX
+XII,4 4 4,"R(Cm,Cn,Ck)","C4,C4,C4",,exact,11,,,BiaS,diagonal case printed in bold
+XII,4 4 5,"R(Cm,Cn,Ck)","C4,C4,C5",,exact,12,,,Sun2+;Tse3,refs printed as 'Sun2+/Tse3'; Sun2+ abbreviates SunYLZ2
+XII,4 4 6,"R(Cm,Cn,Ck)","C4,C4,C6",,exact,12,,,Sun2+;Tse3,refs printed as 'Sun2+/Tse3'; Sun2+ abbreviates SunYLZ2
+XII,4 4 7,"R(Cm,Cn,Ck)","C4,C4,C7",,exact,12,,,Sun2+;Tse3,refs printed as 'Sun2+/Tse3'; Sun2+ abbreviates SunYLZ2
+XII,4 5 5,"R(Cm,Cn,Ck)","C4,C5,C5",,exact,13,,,Tse3,
+XII,4 5 6,"R(Cm,Cn,Ck)","C4,C5,C6",,exact,13,,,Sun1+,Sun1+ abbreviates SunYWLX
+XII,4 5 7,"R(Cm,Cn,Ck)","C4,C5,C7",,exact,15,,,Sun1+,Sun1+ abbreviates SunYWLX
+XII,4 6 6,"R(Cm,Cn,Ck)","C4,C6,C6",,exact,11,,,Tse3,
+XII,4 6 7,"R(Cm,Cn,Ck)","C4,C6,C7",,exact,13,,,Sun1+;Tse3,refs printed as 'Sun1+/Tse3'; Sun1+ abbreviates SunYWLX
+XII,5 5 5,"R(Cm,Cn,Ck)","C5,C5,C5",,exact,17,,,YR1,diagonal case printed in bold
+XII,5 5 6,"R(Cm,Cn,Ck)","C5,C5,C6",,exact,21,,,Sun1+,Sun1+ abbreviates SunYWLX
+XII,5 5 7,"R(Cm,Cn,Ck)","C5,C5,C7",,exact,25,,,Sun1+,Sun1+ abbreviates SunYWLX
+XII,5 6 6,"R(Cm,Cn,Ck)","C5,C6,C6",,exact,15,,,LidP;We3,refs printed as 'LidP/We3'
+XII,5 6 7,"R(Cm,Cn,Ck)","C5,C6,C7",,exact,21,,,Sun1+,Sun1+ abbreviates SunYWLX
+XII,6 6 6,"R(Cm,Cn,Ck)","C6,C6,C6",,exact,12,,,YR2,diagonal case printed in bold
+XII,6 6 7,"R(Cm,Cn,Ck)","C6,C6,C7",,exact,15,,,Sun1+,Sun1+ abbreviates SunYWLX
+XII,7 7 7,"R(Cm,Cn,Ck)","C7,C7,C7",,exact,25,,,FSS3,diagonal case printed in bold
+XII,8 8 8,"R(Cm,Cn,Ck)","C8,C8,C8",,exact,16,,,Sun;SunY,refs printed as 'Sun/SunY'; diagonal case printed in bold
+XII,3 3 k (general results),general results,"C3,C3,Ck (k>=5)",,formula,"5k-4 for k>=5, m=n=3",,,Sun1+,general-results column; Sun1+ abbreviates SunYWLX
+XII,4 4 k (general results),general results,"C4,C4,Ck (k>=11)",,formula,"k+2 for k>=11, m=n=4",,,Sun2+,general-results column; Sun2+ abbreviates SunYLZ2
+XII,4 4 8 (general results),general results,"C4,C4,C8",,exact,12,,,Sun2+,"from general-results text 'values for k=8, 9, 10 are 12, 13, 13 [Sun2+]' (one printed cell, three values); Sun2+ abbreviates SunYLZ2"
+XII,4 4 9 (general results),general results,"C4,C4,C9",,exact,13,,,Sun2+,"from general-results text 'values for k=8, 9, 10 are 12, 13, 13 [Sun2+]' (one printed cell, three values); Sun2+ abbreviates SunYLZ2"
+XII,4 4 10 (general results),general results,"C4,C4,C10",,exact,13,,,Sun2+,"from general-results text 'values for k=8, 9, 10 are 12, 13, 13 [Sun2+]' (one printed cell, three values); Sun2+ abbreviates SunYLZ2"
+XII,6 6 6 (general results),general results,"C2q,C2q,C2q (q>=2)",,formula,R3(C2q) >= 4q for q>=2,,,DzNS,general-results column; a lower-bound formula
+XII,7 7 7 (general results),general results,"C2q+1,C2q+1,C2q+1 (large q)",,formula,R3(C2q+1) = 8q+1 for large q,,,KoSS1;KoSS2,general-results column
+XII,8 8 8 (general results),general results,"C2q,C2q,C2q (large q)",,formula,R3(C2q) = 4q for large q,,,BenSk,general-results column
+XIII,k=3,m=3,"3 colors, C3",,exact,17,,,,
+XIII,k=3,m=4,"3 colors, C4",,exact,11,,,,
+XIII,k=3,m=5,"3 colors, C5",,exact,17,,,,
+XIII,k=3,m=6,"3 colors, C6",,exact,12,,,,
+XIII,k=3,m=7,"3 colors, C7",,exact,25,,,,
+XIII,k=3,m=8,"3 colors, C8",,exact,16,,,,
+XIII,k=4,m=3,"4 colors, C3",,bounds,,51,62,,
+XIII,k=4,m=4,"4 colors, C4",,exact,18,,,,
+XIII,k=4,m=5,"4 colors, C5",,bounds,,33,77,,
+XIII,k=4,m=6,"4 colors, C6",,bounds,,18,20,,
+XIII,k=4,m=7,"4 colors, C7",,bounds,,49,,,only a lower bound shown (top entry)
+XIII,k=4,m=8,"4 colors, C8",,bounds,,20,,,only a lower bound shown (top entry)
+XIII,k=5,m=3,"5 colors, C3",,bounds,,162,307,,
+XIII,k=5,m=4,"5 colors, C4",,bounds,,27,29,,
+XIII,k=5,m=5,"5 colors, C5",,bounds,,65,,,only a lower bound shown (top entry)
+XIII,k=5,m=6,"5 colors, C6",,exact,26,,,,
+XIII,k=5,m=7,"5 colors, C7",,bounds,,97,,,only a lower bound shown (top entry)
+XIII,k=5,m=8,"5 colors, C8",,bounds,,28,,,only a lower bound shown (top entry)
+XIII,k=6,m=3,"6 colors, C3",,bounds,,538,1838,,
+XIII,k=6,m=4,"6 colors, C4",,bounds,,34,38,,
+XIII,k=6,m=5,"6 colors, C5",,bounds,,129,,,only a lower bound shown (top entry)
+XIII,k=6,m=7,"6 colors, C7",,bounds,,193,,,only a lower bound shown (top entry)
