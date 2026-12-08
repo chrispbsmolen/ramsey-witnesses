@@ -5,4 +5,12 @@ Phase 3 extends the repository to the survey's Tables IIIa to XIII, its other tw
 - Table Va: all 144 cells VERIFIED. 142 use the constructions printed by Gerencsér and Gyárfás; Faudree, Lawrence, Parsons and Schelp; Faudree and Schelp; and Chartrand and Schuster. Two of these, R(C4,C5) and R(C4,C6), use a printed sentence just outside the range the paper states for it, and their rows say so. R(C3,C3) and R(C4,C4) use the 5-cycle coloring.
 - Table Vb: 42 cells VERIFIED (37 by Chvátal and Harary's Lemma 4, and five C4 cells from the graphs of Radziszowski and Tse, Livinsky, Lange and Radziszowski, Van Overberghe, and Boza and Radziszowski), 10 cells that are classical cells (R(C3, Kn) = R(3, n)), and 3 cells CITED. The conjectured value R(C9,K9) = 65 has its own row, and its lower bound is VERIFIED.
 
+The second group, Tables IIIa and IIIb (complete graphs against complete graphs minus one edge, 7 December 2026), has 75
+cells VERIFIED and 4 CITED, in `phase3/coverage_III.csv` and `phase3/COVERAGE_III.md`. A color avoiding K_k - e is
+checked by the repository's two clique checkers through common neighborhoods, tested against a brute-force count on
+every graph with up to 8 vertices. Witnesses come from survey item 3.1.a, constructions printed in papers, three
+standard graphs built here (K3,3, the Petersen graph and the Paley graph of order 9, whose cited papers were not read here),
+Steven Van Overberghe's graphs (GPL-3.0), the datasets of Robert Fidytek and Grzegorz Graff (CC BY 4.0), other published
+files and witnesses of the classical table, each credited on its row.
+
 A new pair of exact subgraph checkers (`intake/subgraph/`) was tested against a brute-force count on every graph with up to 8 vertices, and every published check record was made after that test, by the same sources. Every row, with its source and page, is in `phase3/coverage.csv` and `phase3/COVERAGE.md`.
