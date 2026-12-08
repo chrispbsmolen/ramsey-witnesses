@@ -12,11 +12,15 @@ For every color two independent exact checkers run on the whole color graph (no 
   pattern Kk:           the repository's clique checkers clique.c and gen0.c, as for the classical
                         cells (registration/REGISTRATION_phase3.md, Amendment 2: in a color whose
                         forbidden graph is complete, these two replace subg.c and VF2).
+  pattern Kk - e, k >= 4: the same two programs through common neighborhoods (run_kme_pair).
+  pattern Ks,t (stars K1,t included; C4 = K2,2, by either name, keeps subg.c and VF2): kst.c in C and kst_count.py in Python, each
+                        with its own reader: some s vertices with at least t common neighbors
+                        (registration, Amendment 3).
 Both must report "none". Controls: in every color whose pattern has at most n vertices, a copy of
 the pattern planted on random vertices must be found by both (a pattern with more than n vertices
 cannot be planted, and cannot occur, in a coloring of K_n). Every result is appended to OUTDIR/checks.jsonl.
 
---extend=C:A-B:D  the one-vertex-larger control of the registration: a new vertex n is joined in color C to
+--extend=C:A-B:D  (or C:V1,V2,...:D, a list of vertices) the one-vertex-larger control of the registration: a new vertex n is joined in color C to
 vertices A..B (inclusive) and in color D to every other vertex. The caller chooses A..B so that theory says
 color C must then contain pattern C (for example, joining the new vertex in color C to a whole K_(m-1) of
 color C makes a K_m, which contains every graph on m vertices). Both checkers must find a copy in color C.
@@ -26,6 +30,7 @@ import hashlib
 import json
 import os
 import random
+import re
 import subprocess
 import sys
 import tempfile
@@ -121,8 +126,10 @@ def checker_ids():
     def h(path):
         return hashlib.sha256(open(path, "rb").read()).hexdigest() if os.path.exists(path) else None
     import networkx
-    ids = {name: h(os.path.join(HERE, name)) for name in ("check_subgraph_colormat.py", "subg.c", "subg_vf2.py", "patterns.py")}
+    ids = {name: h(os.path.join(HERE, name)) for name in ("check_subgraph_colormat.py", "subg.c", "subg_vf2.py", "patterns.py",
+                                                      "kst.c", "kst_count.py")}
     ids["subg binary"] = h(os.path.join(HERE, "subg"))
+    ids["kst binary"] = h(os.path.join(HERE, "kst"))
     for name, src in CLIQUE_SRC.items():
         ids[name + ".c"] = h(src)
     ids["python"] = sys.version.split()[0]
@@ -143,6 +150,39 @@ def is_complete_minus_edge(nm):
     return k >= 4 and len(edges) == k * (k - 1) // 2 - 1
 
 
+def complete_bipartite_sides(nm):
+    """(s, t) with s <= t when the pattern is named Ks,t (stars K1,t included) and is not complete; else None.
+    C4 = K2,2 stays with subg.c and VF2 (Amendment 3), whether it is named C4 or K2,2."""
+    m = re.fullmatch(r"K(\d+),(\d+)", nm.replace(" ", ""))
+    if not m or is_complete(nm):
+        return None
+    a, b = int(m.group(1)), int(m.group(2))
+    if (a, b) == (2, 2):
+        return None
+    return min(a, b), max(a, b)
+
+
+def run_kst_pair(rows, color, s, t):
+    """K_s,t by two independent counts of common neighborhoods (registration, Amendment 3): kst.c in C and
+    kst_count.py in Python, each with its own reader of the color matrix. A graph contains K_s,t exactly when some
+    s vertices have at least t common neighbors."""
+    tmp = tempfile.mkdtemp()
+    mfile = os.path.join(tmp, "m.txt")
+    with open(mfile, "w") as f:
+        f.write("\n".join("".join(r) for r in rows) + "\n")
+    out = {}
+    for tool, cmd in (("kst.c", [os.path.join(HERE, "kst"), mfile, str(color), str(s), str(t)]),
+                      ("kst_count.py", [sys.executable, os.path.join(HERE, "kst_count.py"), mfile, str(color), str(s), str(t)])):
+        t0 = time.time()
+        r = subprocess.run(cmd, capture_output=True, text=True)
+        ans = r.stdout.strip()
+        if r.returncode != 0:
+            raise SystemExit(tool + " failed: " + r.stderr)
+        word = "none" if ans == "NONE" else ("found" if ans.startswith("FOUND") else "error:" + ans[:60])
+        out[tool] = (word, [ans], round(time.time() - t0, 3))
+    return out
+
+
 def uses_clique_tools(nm):
     return is_complete(nm) or is_complete_minus_edge(nm)
 
@@ -155,6 +195,9 @@ def run_pattern(bindir, rows, color, nm, pfile, path):
         return run_clique_pair(bindir, rows, color, k)
     if is_complete_minus_edge(nm):
         return run_kme_pair(bindir, rows, color, k)
+    st = complete_bipartite_sides(nm)
+    if st:
+        return run_kst_pair(rows, color, *st)
     return run_both(pfile, path, color)
 
 
@@ -237,7 +280,7 @@ def main():
             continue
         cc, rng_, dd = arg.split("=", 1)[1].split(":")
         cc, dd = int(cc), int(dd)
-        if "," in rng_:   # an explicit vertex list
+        if "," in rng_ or "-" not in rng_:   # an explicit vertex list (one vertex alone is a list of one)
             joined = {int(x) for x in rng_.split(",")}
             a, b = None, None
         else:             # a range a-b

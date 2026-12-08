@@ -8,8 +8,10 @@ had already been found, Amendment 5 applies its rule to a check that had already
 say they were recorded after the results.
 
 Phase 3 was registered on 5 Dec 2026 before its computation. Its Amendment 2 was written on 7 Dec 2026 after the 42
-Table Vb rows it names had been checked under it, as its last sentence says. Every check record published for Tables
-Va and Vb was then made again, after Amendment 2 and by the final sources (`phase3/VERIFICATION_LOG.md`).
+Table Vb rows it names had been checked under it, as its last sentence says. Its Amendment 3 is of 7 Dec 2026, after
+trial checks of Table IV witnesses in a workspace and before any published Table IV check record was made. The note of
+8 Dec 2026 to Amendment 3 records how it was applied to colors named K2,2. Every check record published for Tables Va
+and Vb was then made again, after Amendment 2 and by the final sources (`phase3/VERIFICATION_LOG.md`).
 
 None of the three phase registrations is a preregistration in the sense of a public, time-stamped record made before
 the work. The phase-1 and phase-2 pages were first made public with the release tagged table-2026-11-22. The phase-3
