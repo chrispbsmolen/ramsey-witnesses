@@ -82,6 +82,39 @@ def run_clique_pair(bindir, rows, color, k):
     return out
 
 
+def run_kme_pair(bindir, rows, color, k):
+    """K_k - e (k >= 3) by the two clique checkers. A graph contains K_k - e exactly when two vertices u, v
+    have a K_(k-2) in their common neighborhood (u and v may be adjacent or not; K_k contains K_k - e). Each
+    checker is asked, for every pair u < v with at least k - 2 common neighbors, whether that common
+    neighborhood has a clique of k - 2 vertices."""
+    n = len(rows)
+    nb = [{j for j in range(n) if j != i and int(rows[i][j]) == color} for i in range(n)]
+    out = {}
+    for tool in ("clique", "gen0"):
+        t0 = time.time()
+        word, detail, asked = "none", [], 0
+        for u in range(n):
+            for v in range(u + 1, n):
+                common = sorted(nb[u] & nb[v])
+                if len(common) < k - 2:
+                    continue
+                asked += 1
+                body = "%d\n" % len(common) + "".join(
+                    "".join("1" if a != b and int(rows[a][b]) == color else "0" for b in common) + "\n" for a in common)
+                r = subprocess.run([os.path.join(bindir, tool), str(k - 2)], input=body, capture_output=True, text=True)
+                ans = r.stdout.strip()
+                if ans.startswith("FOUND"):
+                    word, detail = "found", [f"pair {u} {v}, common neighborhood {common}", ans]
+                    break
+                if not ans.startswith("NONE"):
+                    word, detail = "error:" + ans[:60], []
+                    break
+            if word != "none":
+                break
+        out[tool] = (word, detail or [f"{asked} common neighborhoods asked, none has K{k - 2}"], round(time.time() - t0, 3))
+    return out
+
+
 def checker_ids():
     """SHA-256 of every checker source and of the subg binary used, and the Python and networkx versions, so each
     record says exactly which tested programs produced it."""
@@ -101,6 +134,28 @@ def is_complete(nm):
     """True when the pattern is a complete graph, whatever its name (C3 is K3)."""
     k, edges = patterns.parse(nm)
     return len(edges) == k * (k - 1) // 2
+
+
+def is_complete_minus_edge(nm):
+    """True when the pattern is K_k minus one edge with k >= 4, whatever its name. K3 - e is the path P3,
+    which stays with subg.c and VF2, as in Table Va."""
+    k, edges = patterns.parse(nm)
+    return k >= 4 and len(edges) == k * (k - 1) // 2 - 1
+
+
+def uses_clique_tools(nm):
+    return is_complete(nm) or is_complete_minus_edge(nm)
+
+
+def run_pattern(bindir, rows, color, nm, pfile, path):
+    """The two checkers for one color: clique.c and gen0 for K_k or K_k - e (registration, Amendment 2 and
+    the clique-check rule), subg.c and VF2 otherwise."""
+    k = patterns.parse(nm)[0]
+    if is_complete(nm):
+        return run_clique_pair(bindir, rows, color, k)
+    if is_complete_minus_edge(nm):
+        return run_kme_pair(bindir, rows, color, k)
+    return run_both(pfile, path, color)
 
 
 def run_both(pfile, mfile, color):
@@ -151,15 +206,12 @@ def main():
     all_ok = True
     rng = random.Random(sha)
     bindir = os.path.join(tmp, "bin")
-    if any(is_complete(nm) for nm in pats):
+    if any(uses_clique_tools(nm) for nm in pats) or any(a.startswith("--extend=") for a in sys.argv[4:]):
         build_clique_tools(bindir)
     for c, nm in enumerate(pats):
         pfile = os.path.join(tmp, f"p{c}.txt")
         patterns.write_patterns([nm], pfile)
-        if is_complete(nm):
-            res = run_clique_pair(bindir, rows, c, patterns.parse(nm)[0])
-        else:
-            res = run_both(pfile, wfile, c)
+        res = run_pattern(bindir, rows, c, nm, pfile, wfile)
         ok = all(v[0] == "none" for v in res.values())
         all_ok &= ok
         record(log, check="no_copy", color=c, pattern=nm, result="PASS" if ok else "FAIL",
@@ -175,7 +227,7 @@ def main():
             cfile = os.path.join(tmp, f"planted{c}.txt")
             with open(cfile, "w") as f:
                 f.write("\n".join("".join(r) for r in planted) + "\n")
-            res2 = run_clique_pair(bindir, planted, c, k) if is_complete(nm) else run_both(pfile, cfile, c)
+            res2 = run_pattern(bindir, planted, c, nm, pfile, cfile)
             ok2 = all(v[0] == "found" for v in res2.values())
             all_ok &= ok2
             record(log, check="control_planted", color=c, pattern=nm, vertices=verts,
@@ -185,24 +237,25 @@ def main():
             continue
         cc, rng_, dd = arg.split("=", 1)[1].split(":")
         cc, dd = int(cc), int(dd)
-        a, b = map(int, rng_.split("-"))
-        ext = [r[:] + [str(cc) if a <= i <= b else str(dd)] for i, r in enumerate(rows)]
-        ext.append([str(cc) if a <= j <= b else str(dd) for j in range(n)] + ["0"])
+        if "," in rng_:   # an explicit vertex list
+            joined = {int(x) for x in rng_.split(",")}
+            a, b = None, None
+        else:             # a range a-b
+            a, b = map(int, rng_.split("-"))
+            joined = set(range(a, b + 1))
+        ext = [r[:] + [str(cc) if i in joined else str(dd)] for i, r in enumerate(rows)]
+        ext.append([str(cc) if j in joined else str(dd) for j in range(n)] + ["0"])
         efile = os.path.join(tmp, f"extended{cc}.txt")
         with open(efile, "w") as f:
             f.write("\n".join("".join(r) for r in ext) + "\n")
         nm = pats[cc]
         pfile = os.path.join(tmp, f"p{cc}.txt")
         patterns.write_patterns([nm], pfile)
-        if is_complete(nm):
-            if not os.path.exists(os.path.join(bindir, "clique")):
-                build_clique_tools(bindir)
-            res3 = run_clique_pair(bindir, ext, cc, patterns.parse(nm)[0])
-        else:
-            res3 = run_both(pfile, efile, cc)
+        res3 = run_pattern(bindir, ext, cc, nm, pfile, efile)
         ok3 = all(v[0] == "found" for v in res3.values())
         all_ok &= ok3
-        record(log, check="control_extension", color=cc, pattern=nm, joined_in_color=cc, to_vertices=[a, b],
+        record(log, check="control_extension", color=cc, pattern=nm, joined_in_color=cc,
+               to_vertices=[a, b] if a is not None else sorted(joined),
                other_color=dd, n_extended=n + 1, result="PASS" if ok3 else "FAIL", **{t: v[0] for t, v in res3.items()})
     record(log, check="summary", file=os.path.basename(src), sha256=sha, result="PASS" if all_ok else "FAIL")
     sys.exit(0 if all_ok else 1)

@@ -3,7 +3,7 @@
 # usage: bash run_mac.sh [CORES]     (default 12)
 # Builds geng (nauty 2.8.8, from the bundled pynauty 2.8.8.1 source) and subg,
 # then runs: patterns self-test; test_small for n = 1..7; test_known; test_small
-# for n = 8 split over CORES processes; merge. Everything is written to ./out_<time>/.
+# for n = 8 split over CORES processes; test_kme (K_k-e by the clique checkers); merge. Output in ./out_<time>/
 set -euo pipefail
 cd "$(dirname "$0")"
 CORES=${1:-12}
@@ -13,7 +13,7 @@ exec > >(tee "$OUT/run.log") 2>&1
 echo "start $(date)"
 
 echo "== sha256 of inputs"
-shasum -a 256 subg.c subg_vf2.py patterns.py test_small.py test_known.py merge_chunks.py pynauty-2.8.8.1.tar.gz
+shasum -a 256 subg.c subg_vf2.py patterns.py test_small.py test_known.py merge_chunks.py test_kme.py check_subgraph_colormat.py ../../clique.c ../../phase2/scripts_as_run/build_round2/checker/gen0.c pynauty-2.8.8.1.tar.gz
 
 echo "== python environment"
 python3 -m venv .venv
@@ -44,6 +44,14 @@ done
 fail=0
 for p in "${pids[@]}"; do wait "$p" || fail=1; done
 echo "test processes finished, failures: $fail"
+
+echo "== K_k-e check by the two clique checkers against brute force, n = 1..8, k = 4..8, in $CORES chunks"
+kpids=()
+for i in $(seq 0 $((CORES - 1))); do
+  python3 test_kme.py ./geng "$OUT/kme" 8 --chunk=$i/$CORES > "$OUT/kme_chunk$i.log" 2>&1 & kpids+=($!)
+done
+for p in "${kpids[@]}"; do wait "$p" || fail=1; done
+for i in $(seq 0 $((CORES - 1))); do echo "kme chunk $i: $(tail -1 "$OUT/kme_chunk$i.log")"; done
 
 echo "== results"
 tail -1 "$OUT/small_1to7.log"
