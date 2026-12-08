@@ -227,8 +227,8 @@ the large AlphaEvolve witnesses on a separate machine.
 |---|---|---|---|
 {src_rows}
 
-Files of the other sources are identified by URL and SHA-256 in `sources/manifest.csv` and are not
-redistributed. The survey and the papers are not included.
+Files of the other sources are identified by URL and SHA-256 in `sources/manifest.csv`, or, for the phase 3 sources
+that are fetched and not stored, in `phase3/fetch_*.sh` and `phase3/build_*.py`, and are not redistributed. The survey and the papers are not included.
 
 The phase-2 witness files are listed with their source, page or table, license or credit in
 `phase2/witnesses/manifest.csv` and `phase2/coverage.csv`. They use the constructions and data of:
@@ -270,8 +270,10 @@ with its date and reason, in `CORRECTIONS.md`.
 
 MIT (`LICENSE`) for this repository's own code and text. Third-party files keep their own licenses or terms, recorded
 with them: in `third_party/` the NOTICE file of each folder, in `phase2/witnesses/` the license column of
-`phase2/witnesses/manifest.csv`, in `intake/witnesses/` its `NOTICE.md`, in `phase3/witnesses/III/` the NOTICE
-file in `third_party/` named on the witness's row of `phase3/coverage_III.csv`, and for third-party inputs and copies kept
+`phase2/witnesses/manifest.csv`, in `intake/witnesses/` its `NOTICE.md`, in `phase3/witnesses/III/` and
+`phase3/witnesses/IV/` the NOTICE file in `third_party/` of the witness's source (`circulant-Ramsey` for Van Overberghe's
+graphs, `fidytek` for the Fidytek and Graff datasets, `google-research` for the converted R(3,15) witness), the source
+being named on the witness's row of `phase3/coverage_III.csv` or `phase3/coverage_IV.csv`, and for third-party inputs and copies kept
 elsewhere in `phase2/` (for example `phase2/witnesses/inputs/` and the files sent by their authors in
 `phase2/scripts_as_run/`) the row or note that uses them, with its credit.
 
