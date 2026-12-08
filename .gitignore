@@ -9,3 +9,4 @@ __pycache__/
 /intake/subgraph/out_*/
 /recheck_*/
 /intake/subgraph/pynauty-*.tar.gz
+/III_*/
