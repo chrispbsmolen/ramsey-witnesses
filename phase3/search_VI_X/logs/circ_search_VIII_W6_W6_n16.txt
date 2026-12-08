@@ -1,0 +1,2 @@
+command: python3 phase3/search_VI_X/circ_search.py W6 W6 16
+FOUND W6 W6 16 D = 2 3 5 6

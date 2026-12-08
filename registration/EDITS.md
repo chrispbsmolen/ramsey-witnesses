@@ -8,7 +8,7 @@ text. The full originals are kept by Christopher Smolen and can be compared agai
 |---|---|---|
 | `REGISTRATION_phase1.md` | 4aec7e772f2edbefed3f6b00f68ca925e0614929c29a7ae3fd135be2086be732 | 4 Nov 2026 |
 | `REGISTRATION_phase2.md` | 5dca0382c979483686e42880bef2aae2623d7405fc540f7f41458df90bb36216 | 7 Nov 2026, Amendments 1 to 11 to 21 Nov 2026 |
-| `REGISTRATION_phase3.md` | b12b51ca5543b58492b13d4cb64a198e906778565c812e47be0d44c8aec746d5 | 5 Dec 2026, Amendment 1 on 6 Dec 2026, Amendments 2 and 3 on 7 Dec 2026, a note to Amendment 3 on 8 Dec 2026 |
+| `REGISTRATION_phase3.md` | c4f91016f88e7380d2d8cd0fecf3acbabc6826bc7e34925630989507898e6287 | 5 Dec 2026, Amendment 1 on 6 Dec 2026, Amendments 2 and 3 on 7 Dec 2026, a note to Amendment 3, and Amendment 4 with its note, on 8 Dec 2026 |
 
 ## Kinds of edit
 
@@ -39,8 +39,11 @@ they were recorded after the results.
 Phase 3 was registered on 5 Dec 2026 before its computation. Its Amendment 2 was written on 7 Dec 2026 after the 42
 Table Vb rows it names had been checked under it, as its last sentence says. Its Amendment 3 was approved on 7 Dec 2026, after trial
 checks of Table IV witnesses in a workspace and before any published Table IV check record was made; its note of 8 Dec
-2026 records how it was applied to colors named K2,2. Every check record published for Tables Va
-and Vb was then made again, after Amendment 2 and by the final sources (`phase3/VERIFICATION_LOG.md`).
+2026 records how it was applied to colors named K2,2. Every check record
+published for Tables Va and Vb was then made again, after Amendment 2 and by the final sources
+(`phase3/VERIFICATION_LOG.md`). Its Amendment 4 was approved on 8 Dec 2026, after trial runs of the second checker on
+Table VI to X colorings in a workspace and before any Table VI to X check record was made; its note of the same time
+records how it applies to complete graphs and to B2.
 
 None of the three registrations is a preregistration in the sense of a public, time-stamped record made before the
 work. The phase-1 and phase-2 editions were first made public with the push of the commit that adds them, released
@@ -68,3 +71,7 @@ The phase-3 edition uses kinds 1 to 4. Each of its [edited] marks, in order:
 | Amendment 3, text, first mark | 4 | "So:" at its start is removed. |
 | Amendment 3, text, second mark | 4 | The line on who recorded it is removed. The rule is unchanged. |
 | Amendment 3, note | 4 | The line on who recorded it is removed. |
+| Amendment 4, approval | 1, 4 | The approval is stated without Christopher Smolen's answer from the private message and without the wording of the proposal it answered (working-process detail). |
+| Amendment 4, text, first mark | 4 | "So:" at its start is removed. |
+| Amendment 4, text, second mark | 4 | The line on who recorded it is removed. The rule is unchanged. |
+| Amendment 4, note | 4 | The line on who recorded it is removed. |

@@ -123,3 +123,16 @@ Note, 8 Dec 2026: C4 is also printed in Tables IVb and IVc under the name K2,2. 
 name, so in the Mac run of 8 Dec 10:20 those 20 colors went to kst.c and kst_count.py. Fresh check CHECK1 (14:05)
 found this. The checker now sends K2,2 to subg.c and VF2 like C4, as the amendment says; the published records are from
 the run of 14:11 that followed. This applies the amendment and does not change it. [edited]
+
+## Amendment 4 (8 Dec 2026)
+Approved by Christopher Smolen, 8 Dec 2026 16:09 Chicago; the proposal he approved is removed, and the paragraph below,
+which states it, was recorded with his approval. [edited]
+[edited] In Tables VI to X, a color whose forbidden graph is a wheel, a fan or a cycle is checked by subg.c and by a SAT
+encoding of subgraph search solved by CaDiCaL (python-sat), in place of VF2; a color whose forbidden graph is a book B_n
+with n >= 2 is checked by two counting programs, one in C and one in Python, each with its own reader of the color
+matrix; B1 = K3 stays with clique.c and gen0. The SAT check and the book programs are tested against brute force on
+every graph up to 8 vertices before any witness is checked. [edited]
+Note, 8 Dec 2026 16:09: names in these tables also cover complete graphs (W4 = K4, F1 = K3, B1 = K3, and W3 = K3 where
+printed); as for B1, any forbidden graph that is complete stays with clique.c and gen0 (Amendment 2), whatever its name.
+A book is recognized by its edges, so B2 = K4 - e goes to the book programs. This applies the amendment and does not
+change it. [edited]

@@ -39,7 +39,9 @@ def complete_bipartite(m, n):
 
 
 def wheel(i):
-    # Wi = K1 + C(i-1): hub 0, rim 1..i-1
+    # Wi = K1 + C(i-1): hub 0, rim 1..i-1; the survey's W3 is K3 (Table VIII)
+    if i == 3:
+        return complete(3)
     assert i >= 4
     rim = [(1 + a, 1 + (a + 1) % (i - 1)) for a in range(i - 1)]
     return [(0, v) for v in range(1, i)] + rim
@@ -51,7 +53,7 @@ def book(i):
 
 
 def fan(n):
-    # Fn = K1 + nK2: centre 0, blades (1,2), (3,4), ...
+    # Fn = K1 + nK2: center 0, blades (1,2), (3,4), ...
     e = []
     for b in range(n):
         a, c = 1 + 2 * b, 2 + 2 * b
@@ -183,7 +185,7 @@ def self_test():
     same("2K2", nx.disjoint_union(nx.complete_graph(2), nx.complete_graph(2)))
     same("3P3", nx.disjoint_union_all([nx.path_graph(3)] * 3))
     # survey identities: C4 = K2,2 ; B1 = K3 ; W4 = K4 ; F1 = K3 ; K1,2 = P3
-    for a, b in [("C4", "K2,2"), ("B1", "K3"), ("W4", "K4"), ("F1", "K3"), ("K1,2", "P3"), ("B2", "K4-e")]:
+    for a, b in [("C4", "K2,2"), ("B1", "K3"), ("W3", "K3"), ("W4", "K4"), ("F1", "K3"), ("K1,2", "P3"), ("B2", "K4-e")]:
         assert nx.is_isomorphic(g(*parse(a)), g(*parse(b))), a + " != " + b
     return True
 
