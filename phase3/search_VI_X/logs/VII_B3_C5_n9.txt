@@ -1,0 +1,13 @@
+command: python3 phase3/search_VI_X/sat_search.py B3 C5 9 
+clauses 5076 variables 1728
+lazy rounds 1
+FOUND B3 C5 9
+001001011
+000100111
+100011000
+010010100
+001101100
+101010000
+010110000
+110000001
+110000010

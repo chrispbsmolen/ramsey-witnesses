@@ -1,6 +1,7 @@
 """Check a phase 3 witness: color c of the coloring contains no copy of pattern c.
 
 usage: python3 intake/subgraph/check_subgraph_colormat.py FILE PATTERN0/PATTERN1/... OUTDIR [--extend=C:A-B:D]
+       [--tables-VI-X]
 
 FILE: n lines of n digits (gzip allowed), digit = color of edge ij, colors numbered from 0 in the
 order of the patterns; the diagonal is ignored (same format as intake/check_colormat.py).
@@ -16,6 +17,10 @@ For every color two independent exact checkers run on the whole color graph (no 
   pattern Ks,t (stars K1,t included; C4 = K2,2, by either name, keeps subg.c and VF2): kst.c in C and kst_count.py in Python, each
                         with its own reader: some s vertices with at least t common neighbors
                         (registration, Amendment 3).
+  with --tables-VI-X (registration, Amendment 4): a book B_n, n >= 2, recognized by its edges (B2 = K4 - e
+                        included): book.c in C and book_count.py in Python, each with its own reader: an
+                        edge with at least n common neighbors. Any other pattern that is not complete:
+                        subg.c and sat_sub.py (a SAT encoding solved by CaDiCaL) in place of VF2.
 Both must report "none". Controls: in every color whose pattern has at most n vertices, a copy of
 the pattern planted on random vertices must be found by both (a pattern with more than n vertices
 cannot be planted, and cannot occur, in a coloring of K_n). Every result is appended to OUTDIR/checks.jsonl.
@@ -127,9 +132,15 @@ def checker_ids():
         return hashlib.sha256(open(path, "rb").read()).hexdigest() if os.path.exists(path) else None
     import networkx
     ids = {name: h(os.path.join(HERE, name)) for name in ("check_subgraph_colormat.py", "subg.c", "subg_vf2.py", "patterns.py",
-                                                      "kst.c", "kst_count.py")}
+                                                      "kst.c", "kst_count.py", "book.c", "book_count.py", "sat_sub.py")}
     ids["subg binary"] = h(os.path.join(HERE, "subg"))
     ids["kst binary"] = h(os.path.join(HERE, "kst"))
+    ids["book binary"] = h(os.path.join(HERE, "book"))
+    try:
+        import pysat
+        ids["python-sat"] = pysat.__version__
+    except ImportError:
+        ids["python-sat"] = "not installed"
     for name, src in CLIQUE_SRC.items():
         ids[name + ".c"] = h(src)
     ids["python"] = sys.version.split()[0]
@@ -183,6 +194,42 @@ def run_kst_pair(rows, color, s, t):
     return out
 
 
+def book_pages(nm):
+    """n when the pattern is a book B_n = K2 + nK1 with n >= 2, recognized by its edges (B2 = K4 - e included); else
+    None. B1 = K3 is complete and stays with clique.c and gen0."""
+    k, edges = patterns.parse(nm)
+    n = k - 2
+    if n < 2 or len(edges) != 2 * n + 1:
+        return None
+    es = {frozenset(e) for e in edges}
+    for u in range(k):
+        for v in range(u + 1, k):
+            if frozenset((u, v)) in es and all(frozenset((u, w)) in es and frozenset((v, w)) in es
+                                                 for w in range(k) if w not in (u, v)):
+                return n
+    return None
+
+
+def run_book_pair(rows, color, n):
+    """B_n by two independent counts (registration, Amendment 4): book.c in C and book_count.py in Python, each with its
+    own reader of the color matrix. A graph contains B_n exactly when one of its edges has n common neighbors."""
+    tmp = tempfile.mkdtemp()
+    mfile = os.path.join(tmp, "m.txt")
+    with open(mfile, "w") as f:
+        f.write("\n".join("".join(r) for r in rows) + "\n")
+    out = {}
+    for tool, cmd in (("book.c", [os.path.join(HERE, "book"), mfile, str(color), str(n)]),
+                      ("book_count.py", [sys.executable, os.path.join(HERE, "book_count.py"), mfile, str(color), str(n)])):
+        t0 = time.time()
+        r = subprocess.run(cmd, capture_output=True, text=True)
+        ans = r.stdout.strip()
+        if r.returncode != 0:
+            raise SystemExit(tool + " failed: " + r.stderr)
+        word = "none" if ans == "NONE" else ("found" if ans.startswith("FOUND") else "error:" + ans[:60])
+        out[tool] = (word, [ans], round(time.time() - t0, 3))
+    return out
+
+
 def uses_clique_tools(nm):
     return is_complete(nm) or is_complete_minus_edge(nm)
 
@@ -193,6 +240,9 @@ def run_pattern(bindir, rows, color, nm, pfile, path):
     k = patterns.parse(nm)[0]
     if is_complete(nm):
         return run_clique_pair(bindir, rows, color, k)
+    b = book_pages(nm) if SECOND == "sat_sub.py" else None
+    if b:
+        return run_book_pair(rows, color, b)
     if is_complete_minus_edge(nm):
         return run_kme_pair(bindir, rows, color, k)
     st = complete_bipartite_sides(nm)
@@ -201,11 +251,16 @@ def run_pattern(bindir, rows, color, nm, pfile, path):
     return run_both(pfile, path, color)
 
 
+# --tables-VI-X: the rules of Amendment 4 for Tables VI to X: sat_sub.py in place of VF2, and books (by their edges,
+# B2 = K4 - e included) by book.c and book_count.py. Without it, nothing changes for the other tables.
+SECOND = "subg_vf2.py"
+
+
 def run_both(pfile, mfile, color):
     out = {}
     for tool, cmd in (
         ("subg.c", [os.path.join(HERE, "subg"), "colormat-find", pfile, mfile, str(color)]),
-        ("subg_vf2.py", [sys.executable, os.path.join(HERE, "subg_vf2.py"), "colormat-find", pfile, mfile, str(color)]),
+        (SECOND, [sys.executable, os.path.join(HERE, SECOND), "colormat-find", pfile, mfile, str(color)]),
     ):
         t0 = time.time()
         r = subprocess.run(cmd, capture_output=True, text=True)
@@ -217,6 +272,10 @@ def run_both(pfile, mfile, color):
 
 
 def main():
+    global SECOND
+    if "--tables-VI-X" in sys.argv:
+        SECOND = "sat_sub.py"
+        sys.argv.remove("--tables-VI-X")
     src, names, outdir = sys.argv[1], sys.argv[2], sys.argv[3]
     pats = [x for x in names.split("/") if x]
     for nm in pats:

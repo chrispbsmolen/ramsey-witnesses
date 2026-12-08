@@ -33,7 +33,11 @@ TITLES = ['Neighbourhood counting and new bounds for small three-colour Ramsey n
 CODE = ['phase3/build_IV.py', 'phase3/make_IV.py', 'phase3/fetch_IV.sh', 'phase3/run_IV_mac.sh',
         'phase3/search_IV/circ.c', 'phase3/search_IV/bc.c', 'phase3/search_IV/bc1.c', 'phase3/search_IV/sa.c',
         'phase3/search_IV/er_delete.py', 'intake/subgraph/kst.c', 'intake/subgraph/kst_count.py',
-        'intake/subgraph/test_kst.py']
+        'intake/subgraph/test_kst.py', 'phase3/build_VI_X.py', 'phase3/graphs_VI_X.py', 'phase3/make_VI_X.py',
+        'phase3/fetch_VI_X.sh', 'phase3/run_VI_X_mac.sh', 'phase3/search_VI_X/circ_search.py',
+        'phase3/search_VI_X/sat_search.py', 'intake/subgraph/book.c', 'intake/subgraph/book_count.py',
+        'intake/subgraph/sat_sub.py', 'intake/subgraph/test_book.py', 'intake/subgraph/test_sat.py',
+        'intake/subgraph/patterns.py', 'intake/subgraph/check_subgraph_colormat.py', 'intake/subgraph/run_mac.sh']
 
 EDITIONS = ['registration/REGISTRATION_phase1.md', 'registration/REGISTRATION_phase2.md',
             'registration/REGISTRATION_phase3.md']

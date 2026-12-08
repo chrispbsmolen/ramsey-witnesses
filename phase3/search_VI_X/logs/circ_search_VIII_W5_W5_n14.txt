@@ -1,0 +1,2 @@
+command: python3 phase3/search_VI_X/circ_search.py W5 W5 14
+FOUND W5 W5 14 D = 1 3 4
