@@ -8,7 +8,7 @@ text. The full originals are kept by Christopher Smolen and can be compared agai
 |---|---|---|
 | `REGISTRATION_phase1.md` | 4aec7e772f2edbefed3f6b00f68ca925e0614929c29a7ae3fd135be2086be732 | 4 Nov 2026 |
 | `REGISTRATION_phase2.md` | 5dca0382c979483686e42880bef2aae2623d7405fc540f7f41458df90bb36216 | 7 Nov 2026, Amendments 1 to 11 to 21 Nov 2026 |
-| `REGISTRATION_phase3.md` | 778cc755cfa21db3e662ea65f1ae3489135d09bbbac45f74bbf08dd3b5c8fdca | 5 Dec 2026, Amendment 1 on 6 Dec 2026, Amendment 2 on 7 Dec 2026 |
+| `REGISTRATION_phase3.md` | b12b51ca5543b58492b13d4cb64a198e906778565c812e47be0d44c8aec746d5 | 5 Dec 2026, Amendment 1 on 6 Dec 2026, Amendments 2 and 3 on 7 Dec 2026, a note to Amendment 3 on 8 Dec 2026 |
 
 ## Kinds of edit
 
@@ -37,7 +37,9 @@ already been found, Amendment 5 applies its rule to a check that had already bee
 they were recorded after the results.
 
 Phase 3 was registered on 5 Dec 2026 before its computation. Its Amendment 2 was written on 7 Dec 2026 after the 42
-Table Vb rows it names had been checked under it, as its last sentence says. Every check record published for Tables Va
+Table Vb rows it names had been checked under it, as its last sentence says. Its Amendment 3 was approved on 7 Dec 2026, after trial
+checks of Table IV witnesses in a workspace and before any published Table IV check record was made; its note of 8 Dec
+2026 records how it was applied to colors named K2,2. Every check record published for Tables Va
 and Vb was then made again, after Amendment 2 and by the final sources (`phase3/VERIFICATION_LOG.md`).
 
 None of the three registrations is a preregistration in the sense of a public, time-stamped record made before the
@@ -62,3 +64,7 @@ The phase-3 edition uses kinds 1 to 4. Each of its [edited] marks, in order:
 | "Approval" | 1, 4 | The quoted approval is removed, and so is the line on who recorded it. Date and time unchanged. |
 | Amendment 1 | 1, 3, 4 | The quoted words, the private folder names and the line on who recorded it are removed. The decision and its date and time are unchanged. |
 | Amendment 2 | 1, 4 | The approval is stated without the private message, and the line on who recorded it is removed. The amendment's own text is unchanged. |
+| Amendment 3, approval | 1, 4 | The approval is stated without Christopher Smolen's answer from the private message and without the wording of the proposal it answered (working-process detail). |
+| Amendment 3, text, first mark | 4 | "So:" at its start is removed. |
+| Amendment 3, text, second mark | 4 | The line on who recorded it is removed. The rule is unchanged. |
+| Amendment 3, note | 4 | The line on who recorded it is removed. |

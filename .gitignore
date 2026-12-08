@@ -10,3 +10,5 @@ __pycache__/
 /recheck_*/
 /intake/subgraph/pynauty-*.tar.gz
 /III_*/
+/intake/subgraph/kst
+/IV_*/

@@ -111,3 +111,15 @@ other color still uses subg.c and VF2. Reason: a general subgraph search for a c
 finish in practice (6 Dec, one K11 color on 39 vertices: subg.c stopped after 2 minutes and VF2 after 5 minutes without
 an answer), while clique.c and gen0 are exact, independent, each with its own reader, and already check every classical
 cell. This applies to the 42 Table Vb rows checked so far, whose complete-graph colors were checked this way.
+
+## Amendment 3 (7 Dec 2026)
+Approved by Christopher Smolen, 7 Dec 2026 20:57 Chicago; the proposal he approved is removed, and the paragraph below,
+which states it, was recorded with his approval. [edited]
+[edited] In a color whose forbidden graph is a complete bipartite graph K_s,t (stars K1,t included), the no-copy check and
+its controls use kst.c (C) and kst_count.py (Python), each with its own reader of the color matrix, in place of subg.c
+and VF2; C4 stays with subg.c and VF2. Both programs are tested against brute force on every graph up to 8 vertices
+(test_kst.py, run by run_mac.sh) before any witness is checked. [edited]
+Note, 8 Dec 2026: C4 is also printed in Tables IVb and IVc under the name K2,2. The checker chose its programs by the
+name, so in the Mac run of 8 Dec 10:20 those 20 colors went to kst.c and kst_count.py. Fresh check CHECK1 (14:05)
+found this. The checker now sends K2,2 to subg.c and VF2 like C4, as the amendment says; the published records are from
+the run of 14:11 that followed. This applies the amendment and does not change it. [edited]
