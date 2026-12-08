@@ -1,4 +1,4 @@
-# Phase 3: the survey's other tables (first group, Tables Va and Vb, 6 December 2026)
+# Phase 3: the survey's other tables (from 6 December 2026)
 
 Phases 1 and 2 covered the classical Ramsey numbers, where every forbidden graph is complete. Radziszowski's
 survey (DS1, revision 18) also has Tables IIIa to XIII, its other two-color tables and its cycle tables (Tables XII and
@@ -6,10 +6,11 @@ XIII are for three or more colors), with graphs that are not complete, such as
 paths, cycles, wheels, books, fans and complete bipartite graphs. A lower bound R(G, H) >= n + 1 is shown by a
 coloring of the edges of K_n in two colors, with no copy of G in the first color and no copy of H in the second
 (a copy is a subgraph, not necessarily induced). Phase 3 builds and checks these colorings in the order set in
-`registration/REGISTRATION_phase3.md`. Each group of tables is published on its own. This first group is Tables Va
-(paths and cycles) and Vb (cycles against complete graphs).
+`registration/REGISTRATION_phase3.md`. Each group of tables is published on its own. The first group is Tables Va
+(paths and cycles) and Vb (cycles against complete graphs), described from here to the second group's section. The
+second group, Tables IIIa and IIIb, and the third, Tables IVa, IVb and IVc, have their own sections and files below.
 
-## What is here
+## What is here (first group)
 
 | | |
 |---|---|
@@ -218,9 +219,66 @@ its source and page), `fetch_III.sh` (the published sources it reads, each check
     coloring of Nagda, Raghavan and Thakurta.
 - **4 cells CITED**: R(K4, K6 - e), R(K5, K4 - e), R(K6, K4 - e) and R(K3, K15 - e). No published construction or file of a
   coloring was found for them. A search for them would need Christopher Smolen's agreement (registration, rule 3).
-- **Not stored** (registration rule 4, no license): the witnesses from MPR's Figure 1, Angeltveit's string, the JamKR graph and
+- **Not stored** (registration rule 4, no license that allows redistribution; arXiv's license to distribute
+  Angeltveit's e-print is granted to arXiv only): the witnesses from MPR's Figure 1, Angeltveit's string, the JamKR graph and
   Exoo's (5,5) and (5,6) colorings. Their rows give the address and SHA-256, and `fetch_III.sh` with `build_III.py` rebuilds
   them.
+
+Each bound is credited to the survey's reference for it. Each construction is credited to its source with the page, and
+each file to whoever made it.
+
+# Third group, Tables IVa, IVb and IVc (8 December 2026)
+
+Table IVa (survey p.21) gives R(C4, K1,n), and Tables IVb and IVc (p.22) give R(G, H) for complete bipartite graphs G and
+H. Their files are `coverage_IV.csv` and `COVERAGE_IV.md` (one row per cell with a lower side), `witnesses/IV/`, the check
+records `../intake/checks/2026-12-08_phase3_IV*/`, `build_IV.py` (every witness, with its source and page), `fetch_IV.sh`
+(it fetches the two papers and Van Overberghe's repository, and copies the House of Graphs files downloaded by hand;
+`build_IV.py` checks each file against its SHA-256), `search_IV/` (the computer searches), `make_IV.py`,
+`run_IV_mac.sh`, `checker_tests_IV/` and `VERIFICATION_LOG_IV.md`.
+
+## How a color is checked here
+
+- A color whose forbidden graph is K_s,t (the stars K1,t included) is checked by `kst.c` (C) and `kst_count.py` (Python),
+  as in Amendment 3 of the registration. Each reads the color matrix itself and decides whether some s vertices have at
+  least t common neighbors, which is exactly when the color contains K_s,t. Both were tested against a brute-force count on
+  every graph with up to 8 vertices (`checker_tests_IV/`). networkx's VF2 did not finish on the larger patterns of these
+  tables, which is why the registration was amended.
+- C4 = K2,2, under either name, is checked by `subg.c` and VF2, as for the cycles of Table Va.
+- The controls are as before, a planted copy in each color and a one-vertex-larger coloring in each color. For an exact
+  value the new vertex is joined in one color to every vertex. For a bound it is joined in color c to s vertices of color c
+  that have t - 1 common neighbors, and it becomes their t-th common neighbor. When no s vertices have t - 1 common
+  neighbors, it is joined to t common neighbors of s - 1 vertices instead. Every color of every witness has this
+  control.
+
+## Tables IVa, IVb and IVc on 8 December 2026
+
+- **153 cells VERIFIED** (39 in IVa, 71 in IVb, 43 in IVc). Some cells are printed in two tables, and each table has its
+  own row: K2,6 against K2,2 to K2,5 in IVb and IVc, and C4 = K2,2 against K1,2 to K1,6 in IVa and IVb.
+  - 6 use standard graphs in Table IVa (K3, the cycles C5 to C8 and the Petersen graph), and 6 use the polarity graphs ER_3,
+    ER_4 and ER_5, whole or minus one absolute point (survey 3.3.2(d), Parsons).
+  - 15 use constructions of Wu, Sun, Zhang and Radziszowski (Constructions 13 to 15, with G_4 read from their Table 1) and
+    of Wu, Sun and Radziszowski (H22 to H24 from their H20, and H40 to H46 from the Hoffman-Singleton graph), built here.
+    The graphs built by a stated rule were compared with the matrices the papers print (their Tables 4 to 7 and 9).
+  - 6 use graphs of the House of Graphs (53036 and 56941 to 56945), the graphs H34 to H39 of Boza's Lemma 9. Christopher
+    Smolen downloaded them by hand on 8 December 2026. The site gives no license, so they are not stored here.
+  - In Tables IVb and IVc: maximum matchings for K1,2 (survey 3.3.1), cycles for K1,3 (3.3.2(b)), the cube Q3, the Petersen
+    graph and its complement, the Petersen graph minus two adjacent vertices, ER_2 and ER_3, Paley graphs of orders 9
+    to 41 (3.3.2(g); the one of order 9 also for K2,3 against K1,5), and graphs from symmetric Hadamard matrices of
+    orders 16 to 40 for R(K2,n, K2,n-1) (3.3.2(i); the derivation is written in `build_IV.py`, and the paper of Lortz
+    and Mengersen was not read here).
+  - 16 use Steven Van Overberghe's files in `RamseyGraphs/Bipartite` (GPL-3.0, `third_party/circulant-Ramsey/`).
+  - 56 were found here by computer search, as Christopher Smolen decided on 7 December 2026 for the cells where no
+    published construction or file was available here (for R(C4, K1,27), Wang's construction is known only through
+    its mention by Wu, Sun and Radziszowski and was not read). They are circulant and 2-block circulant colorings
+    (one with an extra vertex) found by exhaustive search, one deletion from ER_5, and colorings found by simulated
+    annealing (`search_IV/README.md`). Each is credited
+    "found here by computer search", and the bound stays credited to the survey's reference.
+- **3 cells CITED**: R(C4, K1,41), R(K2,10, K2,4) and R(K2,11, K2,5). No published construction or file was available
+  here, and the searches found no coloring. The Van Overberghe file for R(K2,11, K2,5) is empty.
+- **Not stored**: the six House of Graphs graphs. Their rows give the graph number and SHA-256, and `build_IV.py` rebuilds
+  them from the files in `SRC/hog/`.
+- Five values are marked in the survey with an asterisk as unpublished results of Shao: R(K2,6, K1,6), R(K3,5, K2,3),
+  R(K2,9, K2,5), R(K2,9, K2,6) and R(K2,9, K2,7). Their rows say so.
 
 Each bound is credited to the survey's reference for it. Each construction is credited to its source with the page, and
 each file to whoever made it.

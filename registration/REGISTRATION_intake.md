@@ -35,8 +35,7 @@ Each received or found item gets one row in `table/intake.csv` with one of these
 | pending | recorded, and not yet checked under this registration (a row says what, if anything, phase 2 checked) |
 | accepted | checked here as above, and every check passed |
 | failed | a check here did not pass. The logs are kept and the file is never listed as a witness |
-| noted | a claim with no file checked here, entered only when its source has been read again, and listed only in
-`table/claims.csv` |
+| noted | a claim with no file checked here, entered only when its source has been read again, and listed only in `table/claims.csv` |
 | withdrawn | removed from the current tree at the request of its author or holder (CORRECTIONS.md). Git history keeps it |
 
 Every decision that makes a file count or stop counting (accepted, failed, withdrawn) is its own commit, so every

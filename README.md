@@ -262,12 +262,14 @@ No row is PARTIAL.
 
 **R(3,3,16), built here above the survey's table.** A witness for R(3,3,16), built here, was added on 21 November. It is not one of the 105 cells. Table XIb of the survey lists R(3,3,16) >= 291 [ExT], and that value has a public witness, checked in phase 1. The survey's item 6.2.g (p.58), R(3,k,l) >= 4R(k,l-1) - 3 [XuX2, XXER], with its own entry R(3,15) >= 74 [Kol2] (Tables Ia and IIa), gives 4 * 74 - 3 = 293. `phase2/witnesses/R3_3_16_n292.colormat.gz` is a 3-coloring of K_292 with no triangle in colors 1 and 2 and no K_16 in color 3, so R(3,3,16) >= 293. It was built here by the construction in the proof of Theorem 7 of Xu, Xie, Exoo and Radziszowski (Electron. J. Combin. 11 (2004) #R35, pp.11-12) from Kolodyazhny's (3,15;73) graph, read from the same archived page as the R(3,14) graph. Every color was checked on the whole graph by `clique.c` and `gen0.c`, with controls. This is not a new bound. It is a checked, explicit coloring for the value the survey's own items give. The row is in `phase2/above_survey.csv` and `phase2/COVERAGE.md`, and the logs are in `phase2/checks/logs/build_r3316_292/`.
 
-## Phase 3: the survey's other tables (6 December 2026)
+## Phase 3: the survey's other tables (from 6 December 2026)
 
 Phase 3 extends the repository to the survey's Tables IIIa to XIII, its other two-color tables and its cycle tables, for graphs that are not complete (paths, cycles, wheels, books, fans, complete bipartite graphs and others), following `registration/REGISTRATION_phase3.md`. Each group of tables is published on its own. The first group, Tables Va (paths and cycles) and Vb (cycles against complete graphs), is in `phase3/`:
 
 - Table Va: all 144 cells VERIFIED. 142 use the constructions printed by Gerencsér and Gyárfás; Faudree, Lawrence, Parsons and Schelp; Faudree and Schelp; and Chartrand and Schuster. Two of these, R(C4,C5) and R(C4,C6), use a printed sentence just outside the range the paper states for it, and their rows say so. R(C3,C3) and R(C4,C4) use the 5-cycle coloring.
 - Table Vb: 42 cells VERIFIED (37 by Chvátal and Harary's Lemma 4, and five C4 cells from the graphs of Radziszowski and Tse, Livinsky, Lange and Radziszowski, Van Overberghe, and Boza and Radziszowski), 10 cells that are classical cells (R(C3, Kn) = R(3, n)), and 3 cells CITED. The conjectured value R(C9,K9) = 65 has its own row, and its lower bound is VERIFIED.
+
+A new pair of exact subgraph checkers (`intake/subgraph/`) was tested against a brute-force count on every graph with up to 8 vertices, and every published check record was made after that test, by the same sources. Every row, with its source and page, is in `phase3/coverage.csv` and `phase3/COVERAGE.md`.
 
 The second group, Tables IIIa and IIIb (complete graphs against complete graphs minus one edge, 7 December 2026), has 75
 cells VERIFIED and 4 CITED, in `phase3/coverage_III.csv` and `phase3/COVERAGE_III.md`. A color avoiding K_k - e is
@@ -277,7 +279,14 @@ standard graphs built here (K3,3, the Petersen graph and the Paley graph of orde
 Steven Van Overberghe's graphs (GPL-3.0), the datasets of Robert Fidytek and Grzegorz Graff (CC BY 4.0), other published
 files and witnesses of the classical table, each credited on its row.
 
-A new pair of exact subgraph checkers (`intake/subgraph/`) was tested against a brute-force count on every graph with up to 8 vertices, and every published check record was made after that test, by the same sources. Every row, with its source and page, is in `phase3/coverage.csv` and `phase3/COVERAGE.md`.
+The third group, Tables IVa, IVb and IVc (C4 against stars, and complete bipartite graphs against each other, 8 December
+2026), has 153 cells VERIFIED and 3 CITED, in `phase3/coverage_IV.csv` and `phase3/COVERAGE_IV.md`. A color avoiding
+K_s,t other than C4 = K2,2 is checked by two new exact programs that count common neighborhoods (registration,
+Amendment 3), tested against a brute-force count on every graph with up to 8 vertices; a color avoiding C4 is checked by
+`subg.c` and VF2. Witnesses come from constructions printed by Wu, Sun, Zhang and
+Radziszowski and by Wu, Sun and Radziszowski, standard graphs and polarity graphs built here, symmetric Hadamard
+matrices, Steven Van Overberghe's graphs (GPL-3.0), six House of Graphs graphs (not stored) and, for 56 cells for which no
+published construction or file was available here, computer searches (`phase3/search_IV/`), each credited on its row.
 
 ## Usage
 
@@ -319,11 +328,11 @@ the large AlphaEvolve witnesses on a separate machine.
 | Lachlan Dauth, Neighbourhood counting and new bounds for small three-colour Ramsey numbers (preprint), ancillary data | https://github.com/Lachy-Dauth/ramsey-neighbourhood-counting (commit 5770baac746878a3a63b9720fdda97726fe02851) | MIT (code and data) | circulants.json committed unchanged in third_party/lachy-dauth/ with its LICENSE; the 277-vertex R(3,3,15) file is fetched |
 | witness graphs in the GitHub repository fritzcremer/ramsey-lower-bounds (arXiv:2610.12122) | https://github.com/fritzcremer/ramsey-lower-bounds (commit 9382a5eb8e6ec634873cea0850b133764e0eecbf) | CC BY 4.0 | not redistributed; fetched |
 | Paley graphs, the doubling of Paley graphs on 2p+2 vertices, the 5-cycle, the GF(16) coloring, the cubic-residue graph on Z_127 and the cube-coset coloring of Z_127, built by constructions/build.py | constructions/ | MIT (this repository) | committed as graph6 (color matrices for the two cube-coset colorings) |
-| Steven Van Overberghe, circulant-Ramsey graph files | https://github.com/Steven-VO/circulant-Ramsey (commit f972741192120565db444cfe88ed3c326ba35982) | GPL-3.0 (License.txt) | phase3/witnesses/III: graphs from RamseyGraphs/Jn as color matrices, and witnesses built from one, under GPL-3.0 (third_party/circulant-Ramsey/NOTICE.md) |
+| Steven Van Overberghe, circulant-Ramsey graph files | https://github.com/Steven-VO/circulant-Ramsey (commit f972741192120565db444cfe88ed3c326ba35982) | GPL-3.0 (License.txt) | phase3/witnesses/III and IV: graphs from RamseyGraphs/Jn and RamseyGraphs/Bipartite as color matrices, and witnesses built from one, under GPL-3.0 (third_party/circulant-Ramsey/NOTICE.md) |
 | Robert Fidytek and Grzegorz Graff, datasets of coloring types (K4-e,Km-e;n) and (K4,Km-e;n) | https://doi.org/10.34808/w6ma-y715, https://doi.org/10.34808/nsea-xb70 | CC BY 4.0 (both dataset pages) | phase3/witnesses/III: three graphs as color matrices (third_party/fidytek/NOTICE.md) |
 
-Files of the other sources are identified by URL and SHA-256 in `sources/manifest.csv` and are not
-redistributed. The survey and the papers are not included.
+Files of the other sources are identified by URL and SHA-256 in `sources/manifest.csv`, or, for the phase 3 sources
+that are fetched and not stored, in `phase3/fetch_*.sh` and `phase3/build_*.py`, and are not redistributed. The survey and the papers are not included.
 
 The phase-2 witness files are listed with their source, page or table, license or credit in
 `phase2/witnesses/manifest.csv` and `phase2/coverage.csv`. They use the constructions and data of:
@@ -365,8 +374,10 @@ with its date and reason, in `CORRECTIONS.md`.
 
 MIT (`LICENSE`) for this repository's own code and text. Third-party files keep their own licenses or terms, recorded
 with them: in `third_party/` the NOTICE file of each folder, in `phase2/witnesses/` the license column of
-`phase2/witnesses/manifest.csv`, in `intake/witnesses/` its `NOTICE.md`, in `phase3/witnesses/III/` the NOTICE
-file in `third_party/` named on the witness's row of `phase3/coverage_III.csv`, and for third-party inputs and copies kept
+`phase2/witnesses/manifest.csv`, in `intake/witnesses/` its `NOTICE.md`, in `phase3/witnesses/III/` and
+`phase3/witnesses/IV/` the NOTICE file in `third_party/` of the witness's source (`circulant-Ramsey` for Van Overberghe's
+graphs, `fidytek` for the Fidytek and Graff datasets, `google-research` for the converted R(3,15) witness), the source
+being named on the witness's row of `phase3/coverage_III.csv` or `phase3/coverage_IV.csv`, and for third-party inputs and copies kept
 elsewhere in `phase2/` (for example `phase2/witnesses/inputs/` and the files sent by their authors in
 `phase2/scripts_as_run/`) the row or note that uses them, with its credit.
 

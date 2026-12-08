@@ -3,9 +3,11 @@ repository's own prose.
 
 Copies keep their original text and are not checked for spelling: the public editions of the registrations, logs,
 scripts as run, and third-party files. Paths, file names, code and quoted titles are skipped by rule.
-Run from anywhere: python3 table/check_text.py
+Code written for phase 3 from Tables IV on (CODE) is checked for spelling and em dashes too, comments and strings
+alike. With --commits RANGE, the messages of the commits in RANGE are checked the same way.
+Run from anywhere: python3 table/check_text.py [--commits RANGE]
 """
-import os, re, sys
+import os, re, subprocess, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 os.chdir(ROOT)
@@ -14,18 +16,24 @@ CRLF = ['phase2/coverage.csv', 'phase2/witnesses/manifest.csv', 'phase2/checks/l
         'phase2/scripts_as_run/INDEX.csv', 'phase2/above_survey.csv', 'sources/manifest.csv', 'survey/search_notes.csv',
         'results/coverage.csv', 'table/register.csv', 'table/cells.csv', 'table/claims.csv', 'table/intake.csv',
         'table/closed_inputs.csv', 'table/phase2_entered.csv', 'phase3/coverage.csv',
-        'phase3/cells_V.csv', 'phase3/cells_DS1rev18_tables_III_XIII.csv', 'phase3/coverage_III.csv']
+        'phase3/cells_V.csv', 'phase3/cells_DS1rev18_tables_III_XIII.csv', 'phase3/coverage_III.csv', 'phase3/coverage_IV.csv']
 PROSE = ['README.md', 'CORRECTIONS.md', 'CITATION.cff', 'phase2/README.md', 'phase2/NOTES.md', 'phase2/COVERAGE.md',
          'phase2/CHECKS.md', 'table/COLUMNS.md', 'table/CURRENT.md', 'registration/EDITS.md',
          'registration/REGISTRATION_intake.md', 'intake/witnesses/NOTICE.md', '.github/ISSUE_TEMPLATE/offer_a_witness.md',
          'phase3/README.md', 'phase3/README_section.md', 'phase3/COVERAGE.md', 'phase3/VERIFICATION_LOG.md',
          'intake/subgraph/README.md', 'phase3/checker_tests/README.md', 'phase3/COVERAGE_III.md',
          'phase3/VERIFICATION_LOG_III.md', 'phase3/checker_tests_III/README.md', 'third_party/circulant-Ramsey/NOTICE.md',
-         'third_party/fidytek/NOTICE.md']
+         'third_party/fidytek/NOTICE.md', 'phase3/COVERAGE_IV.md', 'phase3/VERIFICATION_LOG_IV.md',
+         'phase3/checker_tests_IV/README.md', 'phase3/search_IV/README.md']
 BRITISH = re.compile(r'colour|licence|neighbour|labelled|labelling|afterwards|behaviour|favour|honour|centre|'
                      r'organis|recognis|summaris|minimis|maximis|optimis|analyse|stabilis|catalogue|modelling|'
                      r'travelled|whilst|amongst|programme|artefact', re.I)
 TITLES = ['Neighbourhood counting and new bounds for small three-colour Ramsey numbers']
+
+CODE = ['phase3/build_IV.py', 'phase3/make_IV.py', 'phase3/fetch_IV.sh', 'phase3/run_IV_mac.sh',
+        'phase3/search_IV/circ.c', 'phase3/search_IV/bc.c', 'phase3/search_IV/bc1.c', 'phase3/search_IV/sa.c',
+        'phase3/search_IV/er_delete.py', 'intake/subgraph/kst.c', 'intake/subgraph/kst_count.py',
+        'intake/subgraph/test_kst.py']
 
 EDITIONS = ['registration/REGISTRATION_phase1.md', 'registration/REGISTRATION_phase2.md',
             'registration/REGISTRATION_phase3.md']
@@ -41,6 +49,11 @@ for f in PROSE + EDITIONS:
     for m in PRIVATE.finditer(open(f, encoding='utf-8').read()):
         bad.append('%s: home-folder path "%s"' % (f, m.group(0)))
 
+for f in PROSE + EDITIONS:
+    if f.endswith('.md'):
+        for k, line in enumerate(open(f, encoding='utf-8').read().split('\n'), 1):
+            if line.startswith('|') and not line.rstrip().endswith('|'):
+                bad.append('%s line %d: table row does not end with |' % (f, k))
 for f in PROSE:
     t = open(f, encoding='utf-8').read()
     if '\u2014' in t:
@@ -61,7 +74,19 @@ for f in PROSE:
             continue
         bad.append('%s: "%s"' % (f, word))
 
+texts = [(f, open(f, encoding='utf-8').read()) for f in CODE]
+if '--commits' in sys.argv:
+    rng = sys.argv[sys.argv.index('--commits') + 1]
+    for c in subprocess.run(['git', 'rev-list', rng], capture_output=True, text=True, check=True).stdout.split():
+        texts.append(('commit ' + c[:7], subprocess.run(['git', 'log', '-1', '--format=%B', c], capture_output=True,
+                                                       text=True, check=True).stdout))
+for f, t in texts:
+    if '\u2014' in t:
+        bad.append('%s: em dash' % f)
+    for m in BRITISH.finditer(t):
+        bad.append('%s: "%s"' % (f, t[max(0, m.start() - 10):m.end() + 10].replace('\n', ' ')))
+
 if bad:
     print('\n'.join(bad))
     sys.exit('TEXT CHECK FAILED: %d problems' % len(bad))
-print('text check passed: %d CRLF files, %d prose files' % (len(CRLF), len(PROSE)))
+print('text check passed: %d CRLF files, %d prose files, %d code files and messages' % (len(CRLF), len(PROSE), len(texts)))

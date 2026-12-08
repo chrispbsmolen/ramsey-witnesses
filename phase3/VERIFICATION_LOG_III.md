@@ -42,5 +42,6 @@ a job runs only when he starts it.
   source and credit text from `build_III.py`. It rebuilds every witness from the sources and stops unless each is byte for
   byte the one the Mac run checked. Only that text changed in `build_III.py` after the run: pages were checked against the
   papers, credit for the five witnesses built from Van Overberghe's graph was set to his license, and the JamKR authors were
-  named. After the first fresh check the same text was corrected again (survey pages, a full description on every row,
-  the Fidytek and Graff credit). Neither the builds nor the checks read that text.
+  named. After the first fresh check the same text was corrected again: survey pages, a full description on every row,
+  the Fidytek and Graff credit, the MPR author-copy citation ("MPR, author copy
+  users.cecs.anu.edu.au/~bdm/papers/rk3j10.pdf, pp.6-7") and "1 vertex" for "1 vertices". Neither the builds nor the checks read that text.
