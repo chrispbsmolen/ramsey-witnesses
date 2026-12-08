@@ -269,6 +269,14 @@ Phase 3 extends the repository to the survey's Tables IIIa to XIII, its other tw
 - Table Va: all 144 cells VERIFIED. 142 use the constructions printed by Gerencsér and Gyárfás; Faudree, Lawrence, Parsons and Schelp; Faudree and Schelp; and Chartrand and Schuster. Two of these, R(C4,C5) and R(C4,C6), use a printed sentence just outside the range the paper states for it, and their rows say so. R(C3,C3) and R(C4,C4) use the 5-cycle coloring.
 - Table Vb: 42 cells VERIFIED (37 by Chvátal and Harary's Lemma 4, and five C4 cells from the graphs of Radziszowski and Tse, Livinsky, Lange and Radziszowski, Van Overberghe, and Boza and Radziszowski), 10 cells that are classical cells (R(C3, Kn) = R(3, n)), and 3 cells CITED. The conjectured value R(C9,K9) = 65 has its own row, and its lower bound is VERIFIED.
 
+The second group, Tables IIIa and IIIb (complete graphs against complete graphs minus one edge, 7 December 2026), has 75
+cells VERIFIED and 4 CITED, in `phase3/coverage_III.csv` and `phase3/COVERAGE_III.md`. A color avoiding K_k - e is
+checked by the repository's two clique checkers through common neighborhoods, tested against a brute-force count on
+every graph with up to 8 vertices. Witnesses come from survey item 3.1.a, constructions printed in papers, three
+standard graphs built here (K3,3, the Petersen graph and the Paley graph of order 9, whose cited papers were not read here),
+Steven Van Overberghe's graphs (GPL-3.0), the datasets of Robert Fidytek and Grzegorz Graff (CC BY 4.0), other published
+files and witnesses of the classical table, each credited on its row.
+
 A new pair of exact subgraph checkers (`intake/subgraph/`) was tested against a brute-force count on every graph with up to 8 vertices, and every published check record was made after that test, by the same sources. Every row, with its source and page, is in `phase3/coverage.csv` and `phase3/COVERAGE.md`.
 
 ## Usage
@@ -311,6 +319,8 @@ the large AlphaEvolve witnesses on a separate machine.
 | Lachlan Dauth, Neighbourhood counting and new bounds for small three-colour Ramsey numbers (preprint), ancillary data | https://github.com/Lachy-Dauth/ramsey-neighbourhood-counting (commit 5770baac746878a3a63b9720fdda97726fe02851) | MIT (code and data) | circulants.json committed unchanged in third_party/lachy-dauth/ with its LICENSE; the 277-vertex R(3,3,15) file is fetched |
 | witness graphs in the GitHub repository fritzcremer/ramsey-lower-bounds (arXiv:2610.12122) | https://github.com/fritzcremer/ramsey-lower-bounds (commit 9382a5eb8e6ec634873cea0850b133764e0eecbf) | CC BY 4.0 | not redistributed; fetched |
 | Paley graphs, the doubling of Paley graphs on 2p+2 vertices, the 5-cycle, the GF(16) coloring, the cubic-residue graph on Z_127 and the cube-coset coloring of Z_127, built by constructions/build.py | constructions/ | MIT (this repository) | committed as graph6 (color matrices for the two cube-coset colorings) |
+| Steven Van Overberghe, circulant-Ramsey graph files | https://github.com/Steven-VO/circulant-Ramsey (commit f972741192120565db444cfe88ed3c326ba35982) | GPL-3.0 (License.txt) | phase3/witnesses/III: graphs from RamseyGraphs/Jn as color matrices, and witnesses built from one, under GPL-3.0 (third_party/circulant-Ramsey/NOTICE.md) |
+| Robert Fidytek and Grzegorz Graff, datasets of coloring types (K4-e,Km-e;n) and (K4,Km-e;n) | https://doi.org/10.34808/w6ma-y715, https://doi.org/10.34808/nsea-xb70 | CC BY 4.0 (both dataset pages) | phase3/witnesses/III: three graphs as color matrices (third_party/fidytek/NOTICE.md) |
 
 Files of the other sources are identified by URL and SHA-256 in `sources/manifest.csv` and are not
 redistributed. The survey and the papers are not included.
@@ -355,7 +365,8 @@ with its date and reason, in `CORRECTIONS.md`.
 
 MIT (`LICENSE`) for this repository's own code and text. Third-party files keep their own licenses or terms, recorded
 with them: in `third_party/` the NOTICE file of each folder, in `phase2/witnesses/` the license column of
-`phase2/witnesses/manifest.csv`, in `intake/witnesses/` its `NOTICE.md`, and for third-party inputs and copies kept
+`phase2/witnesses/manifest.csv`, in `intake/witnesses/` its `NOTICE.md`, in `phase3/witnesses/III/` the NOTICE
+file in `third_party/` named on the witness's row of `phase3/coverage_III.csv`, and for third-party inputs and copies kept
 elsewhere in `phase2/` (for example `phase2/witnesses/inputs/` and the files sent by their authors in
 `phase2/scripts_as_run/`) the row or note that uses them, with its credit.
 

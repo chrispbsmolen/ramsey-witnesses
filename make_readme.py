@@ -270,7 +270,8 @@ with its date and reason, in `CORRECTIONS.md`.
 
 MIT (`LICENSE`) for this repository's own code and text. Third-party files keep their own licenses or terms, recorded
 with them: in `third_party/` the NOTICE file of each folder, in `phase2/witnesses/` the license column of
-`phase2/witnesses/manifest.csv`, in `intake/witnesses/` its `NOTICE.md`, and for third-party inputs and copies kept
+`phase2/witnesses/manifest.csv`, in `intake/witnesses/` its `NOTICE.md`, in `phase3/witnesses/III/` the NOTICE
+file in `third_party/` named on the witness's row of `phase3/coverage_III.csv`, and for third-party inputs and copies kept
 elsewhere in `phase2/` (for example `phase2/witnesses/inputs/` and the files sent by their authors in
 `phase2/scripts_as_run/`) the row or note that uses them, with its credit.
 

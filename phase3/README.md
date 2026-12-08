@@ -173,3 +173,54 @@ The five C4 colorings from the authors' graphs are made from the published sourc
 Each is then checked like any witness, for example:
 
     python3 intake/subgraph/check_subgraph_colormat.py Vb_C4_K7_n21_RaT.colormat C4/K7 OUT --extend=0:0-20:1 --extend=1:0-20:0
+
+# Second group, Tables IIIa and IIIb (7 December 2026)
+
+Tables IIIa (survey p.16) and IIIb (p.17) give R(G, H) where G and H are complete graphs K_k or complete graphs minus one edge,
+K_k - e, and not both are complete. Their files are `coverage_III.csv` and `COVERAGE_III.md` (one row per cell with a lower
+side), `witnesses/III/`, the check records `../intake/checks/2026-12-07_phase3_III_*/`, `build_III.py` (every witness, with
+its source and page), `fetch_III.sh` (the published sources it reads, each checked against its SHA-256), `make_III.py`,
+`run_III_mac.sh`, `checker_tests_III/` and `VERIFICATION_LOG_III.md`.
+
+## How a color is checked here
+
+- A color whose forbidden graph is K_k is checked by `clique.c` and `gen0`, as in Amendment 2.
+- A color whose forbidden graph is K_k - e with k >= 4 is checked by the same two programs. A graph contains K_k - e
+  exactly when two of its vertices have a K_(k-2) among their common neighbors, so for every pair of vertices with at
+  least k - 2 common neighbors, each program is asked whether those common neighbors hold a K_(k-2). The registration
+  keeps the existing clique checkers for complete graphs and complete graphs minus an edge. This way of using them was
+  tested against a brute-force count on every graph with up to 8 vertices (`checker_tests_III/`).
+- K3 - e is the path P3, and a color avoiding it is checked by `subg.c` and VF2, as for the paths of Table Va.
+- The controls are as in Tables Va and Vb, a planted copy in each color and a one-vertex-larger coloring in each color.
+  For an exact value the new vertex is joined in one color to every vertex, and the value forces a copy. For a bound it is
+  joined in color c to a K_(k-1) of color c (forbidden K_k) or to a K_(k-1) - e of color c (forbidden K_k - e), and with the
+  new vertex this is the forbidden graph.
+
+## Tables IIIa and IIIb on 7 December 2026
+
+- **75 cells VERIFIED** (70 in IIIa, 5 in IIIb; R(K3, K11 - e) is printed in both tables and has one witness).
+  - 21 cells use the coloring of survey item 3.1.a (p.16): the color avoiding K3 - e is a perfect matching, and the other
+    color is its complement.
+  - 15 cells use constructions printed in papers, built here (R(K3, K11 - e) counts once in each table). They are the
+    GF(16) cube graph and the 10-regular graph on 27 vertices (McNamara and Radziszowski), Radziszowski's Construction 1
+    and circulant on Z30, the circulants on Z41 (Wang, Wang and Yan, as given by McKay, Piwakowski and Radziszowski) and
+    Z54 (Goedgebeur and Radziszowski), the 21-vertex graph described by Radziszowski, and Exoo's two block circulants.
+  - 3 cells use standard graphs, built here, K3,3, the Petersen graph and the Paley graph of order 9. The papers the survey
+    cites for these cells (ChH2, Clan, ChH1) were not read here.
+  - 2 cells use graphs printed in papers, built here from the print. They are the graph of Figure 1 of McKay, Piwakowski
+    and Radziszowski and the graph6 string printed by Angeltveit.
+  - 26 cells use Steven Van Overberghe's graphs (GPL-3.0, `third_party/circulant-Ramsey/`). 21 use a graph directly, and 5
+    are built here from his 64-vertex graph by adding one vertex or a small witness.
+  - 3 cells use the datasets of Robert Fidytek and Grzegorz Graff (CC BY 4.0, `third_party/fidytek/`), and 1 uses a
+    graph from the supplementary page of David James, Elisha Kahan and Erik Rauer (JamKR).
+  - 4 cells follow from witnesses of the classical table by monotonicity (survey item 3.1.b), because K5 is a subgraph of
+    K6 - e and K15 of K16 - e. They use Exoo's (5,5) and (5,6) colorings, the repository's R(5,7) coloring and the R(3,15)
+    coloring of Nagda, Raghavan and Thakurta.
+- **4 cells CITED**: R(K4, K6 - e), R(K5, K4 - e), R(K6, K4 - e) and R(K3, K15 - e). No published construction or file of a
+  coloring was found for them. A search for them would need Christopher Smolen's agreement (registration, rule 3).
+- **Not stored** (registration rule 4, no license): the witnesses from MPR's Figure 1, Angeltveit's string, the JamKR graph and
+  Exoo's (5,5) and (5,6) colorings. Their rows give the address and SHA-256, and `fetch_III.sh` with `build_III.py` rebuilds
+  them.
+
+Each bound is credited to the survey's reference for it. Each construction is credited to its source with the page, and
+each file to whoever made it.
