@@ -1,0 +1,43 @@
+start Wed Dec  9 10:04:55 CST 2026
+
+[notice] A new release of pip is available: 25.0.1 -> 26.3
+[notice] To update, run: python3 -m pip install --upgrade pip
+Python 3.12.10
+networkx 3.7 pynauty 2.8.8.1
+e5a3f45d7d610de64002975391078bacc81b6d9ccd06aad002fcde7442b0133a  intake/subgraph/check_subgraph_colormat.py
+d81d17332750e98ad0f7657167a17e78743141d4a3ae568d6f35d04e3d81a03f  intake/subgraph/subg.c
+5693c1d6801850f8cd92bff49f3e7d0fe5d20ba4e88ce6ce53d1cfda7d2e3200  intake/subgraph/subg_vf2.py
+e26874e90a4cc3339466914b26a8f8ca00ff2c4f302439329c16dcd1831b3df4  intake/subgraph/patterns.py
+e01409b53457d25ffe148e67ae09c814cc2233f0a882f6c904893eaa5b667504  intake/checks/2026-12-09_kirtchakov_R6_C4_n36/convert.py
+5cef4b78446aba32e51ddfb6550c9eebbc92f07bb64020c195f21d6c9b6f6549  intake/checks/2026-12-09_kirtchakov_R6_C4_n36/canon.py
+957a8b2bea7bf54b597cc7adf16ba65edebdf4c933b6fd8d9b00673e951ffe91  intake/checks/2026-12-09_kirtchakov_R6_C4_n36/run_check.sh
+ff5918d7e213c77078ad099f81600129f8c5c42ba4904676712d80e5d0c78d49  intake/subgraph/subg
+a14a194bda778c65748b782b7151f0530d3eebcb72ef1e8321238b410223e0ec  intake/subgraph/kst
+86fa4682e9628e904c1f51daf8d53c4e33f0b6b8022e877e7ab3ab3612304b66  intake/subgraph/book
+intake/checks/2026-12-09_kirtchakov_R6_C4_n36/run_20261209_100455/K36_6col.txt: OK
+converted 36
+045a88a54a22872505e3146e0d879d38a4c6b4e1eada6c534fd3911fe3005d8a  intake/checks/2026-12-09_kirtchakov_R6_C4_n36/run_20261209_100455/R6_C4_n36_kirtchakov.colormat
+controls: --extend=0:4,6:1 --extend=1:1,10:2 --extend=2:7,8:3 --extend=3:2,14:4 --extend=4:12,17:5 --extend=5:3,5:0
+{"check": "input", "checkers": {"book binary": "86fa4682e9628e904c1f51daf8d53c4e33f0b6b8022e877e7ab3ab3612304b66", "book.c": "2c530e9970390337edb1d0381737e4e18cf14e47ce3b1a1f4f196b6ecfa5bf0b", "book_count.py": "d2456fcb66d8d19f463d386390ac104434de833564907e85eeb64189fe6286d5", "check_subgraph_colormat.py": "e5a3f45d7d610de64002975391078bacc81b6d9ccd06aad002fcde7442b0133a", "clique.c": "137a100275a4a0618412707af2ebee2b1f4fc3b0c24e49bc709b83be09369101", "gen0.c": "d82e1855554e5a43264dbd63d16494d837860ecd2d281e7d61a39873d4396614", "kst binary": "a14a194bda778c65748b782b7151f0530d3eebcb72ef1e8321238b410223e0ec", "kst.c": "74412a842f52f6dfb1b86858aa94d7d0395db52088b7c507ac99e4ca95678f82", "kst_count.py": "350eac1672f3dddaf9a5baddae0ab0e3affbeb9a7cf1ae6c24d1101b9eb53c2a", "networkx": "3.7", "patterns.py": "e26874e90a4cc3339466914b26a8f8ca00ff2c4f302439329c16dcd1831b3df4", "python": "3.12.10", "python-sat": "not installed", "sat_sub.py": "f8ba73e5ac954d45e800283dbab35310de89d4a5083b1dc455ae6d799b2c9ecf", "subg binary": "ff5918d7e213c77078ad099f81600129f8c5c42ba4904676712d80e5d0c78d49", "subg.c": "d81d17332750e98ad0f7657167a17e78743141d4a3ae568d6f35d04e3d81a03f", "subg_vf2.py": "5693c1d6801850f8cd92bff49f3e7d0fe5d20ba4e88ce6ce53d1cfda7d2e3200"}, "file": "R6_C4_n36_kirtchakov.colormat", "logged_at": "2026-12-09T10:05:04-0600", "n": 36, "patterns": ["C4", "C4", "C4", "C4", "C4", "C4"], "sha256": "045a88a54a22872505e3146e0d879d38a4c6b4e1eada6c534fd3911fe3005d8a"}
+{"check": "no_copy", "color": 0, "logged_at": "2026-12-09T10:05:05-0600", "pattern": "C4", "result": "PASS", "subg.c": {"answer": "none", "map": [], "seconds": 0.002}, "subg_vf2.py": {"answer": "none", "map": [], "seconds": 0.088}}
+{"check": "control_planted", "color": 0, "logged_at": "2026-12-09T10:05:05-0600", "pattern": "C4", "result": "PASS", "subg.c": "found", "subg_vf2.py": "found", "vertices": [30, 32, 2, 9]}
+{"check": "no_copy", "color": 1, "logged_at": "2026-12-09T10:05:05-0600", "pattern": "C4", "result": "PASS", "subg.c": {"answer": "none", "map": [], "seconds": 0.003}, "subg_vf2.py": {"answer": "none", "map": [], "seconds": 0.088}}
+{"check": "control_planted", "color": 1, "logged_at": "2026-12-09T10:05:05-0600", "pattern": "C4", "result": "PASS", "subg.c": "found", "subg_vf2.py": "found", "vertices": [11, 31, 1, 8]}
+{"check": "no_copy", "color": 2, "logged_at": "2026-12-09T10:05:05-0600", "pattern": "C4", "result": "PASS", "subg.c": {"answer": "none", "map": [], "seconds": 0.002}, "subg_vf2.py": {"answer": "none", "map": [], "seconds": 0.088}}
+{"check": "control_planted", "color": 2, "logged_at": "2026-12-09T10:05:05-0600", "pattern": "C4", "result": "PASS", "subg.c": "found", "subg_vf2.py": "found", "vertices": [21, 3, 12, 31]}
+{"check": "no_copy", "color": 3, "logged_at": "2026-12-09T10:05:05-0600", "pattern": "C4", "result": "PASS", "subg.c": {"answer": "none", "map": [], "seconds": 0.002}, "subg_vf2.py": {"answer": "none", "map": [], "seconds": 0.087}}
+{"check": "control_planted", "color": 3, "logged_at": "2026-12-09T10:05:05-0600", "pattern": "C4", "result": "PASS", "subg.c": "found", "subg_vf2.py": "found", "vertices": [15, 22, 24, 18]}
+{"check": "no_copy", "color": 4, "logged_at": "2026-12-09T10:05:05-0600", "pattern": "C4", "result": "PASS", "subg.c": {"answer": "none", "map": [], "seconds": 0.002}, "subg_vf2.py": {"answer": "none", "map": [], "seconds": 0.088}}
+{"check": "control_planted", "color": 4, "logged_at": "2026-12-09T10:05:05-0600", "pattern": "C4", "result": "PASS", "subg.c": "found", "subg_vf2.py": "found", "vertices": [13, 4, 20, 28]}
+{"check": "no_copy", "color": 5, "logged_at": "2026-12-09T10:05:06-0600", "pattern": "C4", "result": "PASS", "subg.c": {"answer": "none", "map": [], "seconds": 0.002}, "subg_vf2.py": {"answer": "none", "map": [], "seconds": 0.088}}
+{"check": "control_planted", "color": 5, "logged_at": "2026-12-09T10:05:06-0600", "pattern": "C4", "result": "PASS", "subg.c": "found", "subg_vf2.py": "found", "vertices": [7, 5, 20, 17]}
+{"check": "control_extension", "color": 0, "joined_in_color": 0, "logged_at": "2026-12-09T10:05:06-0600", "n_extended": 37, "other_color": 1, "pattern": "C4", "result": "PASS", "subg.c": "found", "subg_vf2.py": "found", "to_vertices": [4, 6]}
+{"check": "control_extension", "color": 1, "joined_in_color": 1, "logged_at": "2026-12-09T10:05:06-0600", "n_extended": 37, "other_color": 2, "pattern": "C4", "result": "PASS", "subg.c": "found", "subg_vf2.py": "found", "to_vertices": [1, 10]}
+{"check": "control_extension", "color": 2, "joined_in_color": 2, "logged_at": "2026-12-09T10:05:06-0600", "n_extended": 37, "other_color": 3, "pattern": "C4", "result": "PASS", "subg.c": "found", "subg_vf2.py": "found", "to_vertices": [7, 8]}
+{"check": "control_extension", "color": 3, "joined_in_color": 3, "logged_at": "2026-12-09T10:05:06-0600", "n_extended": 37, "other_color": 4, "pattern": "C4", "result": "PASS", "subg.c": "found", "subg_vf2.py": "found", "to_vertices": [2, 14]}
+{"check": "control_extension", "color": 4, "joined_in_color": 4, "logged_at": "2026-12-09T10:05:06-0600", "n_extended": 37, "other_color": 5, "pattern": "C4", "result": "PASS", "subg.c": "found", "subg_vf2.py": "found", "to_vertices": [12, 17]}
+{"check": "control_extension", "color": 5, "joined_in_color": 5, "logged_at": "2026-12-09T10:05:06-0600", "n_extended": 37, "other_color": 0, "pattern": "C4", "result": "PASS", "subg.c": "found", "subg_vf2.py": "found", "to_vertices": [3, 5]}
+{"check": "summary", "file": "R6_C4_n36_kirtchakov.colormat", "logged_at": "2026-12-09T10:05:06-0600", "result": "PASS", "sha256": "045a88a54a22872505e3146e0d879d38a4c6b4e1eada6c534fd3911fe3005d8a"}
+canonical hash: 7f6e2f68a3b381f152b52b4418ee26047e2b649a13e06fe1f83daf9465cfa1c8
+end Wed Dec  9 10:05:06 CST 2026
+ISSUE5 CHECK: PASS

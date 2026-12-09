@@ -13,7 +13,7 @@ columns `status_4_nov`, `label_phase2` and `label_in_phase`, with the meaning th
 | column | meaning |
 |---|---|
 | witness_id | `p1:` phase-1 ledger id, `p2:` phase-2 file name, `in:` intake id |
-| cell | the Ramsey number's parameters, sorted |
+| cell | the Ramsey number's parameters, sorted. These are clique orders, or, for a cell outside the classical table, the names of the forbidden graphs (`registration/REGISTRATION_intake.md`, Amendment 1). For example C4,C4,C4,C4,C4,C4 is R_6(C4) |
 | colors | number of colors |
 | n | vertices of the file, as recorded (blank where no record gives it) |
 | n_measured_here | vertices counted from the stored file by `make_register.py`, for phase-2 and intake rows. Blank for phase-1 rows, whose n was measured by the phase-1 run (`results/ledger.csv`), and for linked files |

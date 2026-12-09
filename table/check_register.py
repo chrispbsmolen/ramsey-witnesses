@@ -14,7 +14,10 @@ def rd(f):
 
 
 def key(s):
-    return ','.join(map(str, sorted(int(x) for x in s.split(','))))
+    parts = s.split(',')
+    if all(x.strip().isdigit() for x in parts):
+        return ','.join(map(str, sorted(int(x) for x in parts)))
+    return ','.join(sorted(x.strip() for x in parts))   # a cell of named graphs (intake Amendment 1)
 
 
 for f in ('table/register.csv', 'table/cells.csv', 'table/claims.csv', 'table/intake.csv', 'table/closed_inputs.csv',

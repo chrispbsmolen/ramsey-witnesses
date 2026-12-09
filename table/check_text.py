@@ -26,7 +26,7 @@ PROSE = ['README.md', 'CORRECTIONS.md', 'CITATION.cff', 'phase2/README.md', 'pha
          'phase3/VERIFICATION_LOG_III.md', 'phase3/checker_tests_III/README.md', 'third_party/circulant-Ramsey/NOTICE.md',
          'third_party/fidytek/NOTICE.md', 'phase3/COVERAGE_IV.md', 'phase3/VERIFICATION_LOG_IV.md',
          'phase3/checker_tests_IV/README.md', 'phase3/search_IV/README.md', 'phase3/COVERAGE_VI_X.md',
-         'phase3/VERIFICATION_LOG_VI_X.md', 'phase3/checker_tests_VI_X/README.md', 'phase3/search_VI_X/ATTEMPTS.md', 'phase3/sources.csv',
+         'phase3/VERIFICATION_LOG_VI_X.md', 'phase3/checker_tests_VI_X/README.md', 'phase3/search_VI_X/ATTEMPTS.md', 'phase3/sources.csv', 'third_party/apache-2.0/NOTICE.md',
          'third_party/ramsey-books-wheels/NOTICE.md', 'third_party/wesley-book-ramsey/NOTICE.md',
          'third_party/google-research/NOTICE.md', 'third_party/lachy-dauth/NOTICE.md']
 BRITISH = re.compile(r'colour|licence|neighbour|labelled|labelling|afterwards|behaviour|favour|honour|centre|'
@@ -39,7 +39,8 @@ CODE = ['phase3/build_IV.py', 'phase3/make_IV.py', 'phase3/fetch_IV.sh', 'phase3
         'phase3/search_IV/er_delete.py', 'intake/subgraph/kst.c', 'intake/subgraph/kst_count.py',
         'intake/subgraph/test_kst.py', 'phase3/build_VI_X.py', 'phase3/graphs_VI_X.py', 'phase3/make_VI_X.py',
         'phase3/fetch_VI_X.sh', 'phase3/run_VI_X_mac.sh', 'phase3/search_VI_X/circ_search.py',
-        'phase3/search_VI_X/sat_search.py', 'phase3/search_VI_X/run_searches.sh', 'intake/subgraph/book.c', 'intake/subgraph/book_count.py',
+        'phase3/search_VI_X/sat_search.py', 'phase3/search_VI_X/run_searches.sh', 'intake/checks/2026-12-09_kirtchakov_R6_C4_n36/convert.py',
+        'intake/checks/2026-12-09_kirtchakov_R6_C4_n36/canon.py', 'intake/checks/2026-12-09_kirtchakov_R6_C4_n36/run_check.sh', 'intake/subgraph/book.c', 'intake/subgraph/book_count.py',
         'intake/subgraph/sat_sub.py', 'intake/subgraph/test_book.py', 'intake/subgraph/test_sat.py',
         'intake/subgraph/patterns.py', 'intake/subgraph/check_subgraph_colormat.py', 'intake/subgraph/run_mac.sh']
 

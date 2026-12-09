@@ -12,7 +12,10 @@ import verify_ramsey as V
 
 
 def key(s):
-    return ','.join(map(str, sorted(int(x) for x in s.split(','))))
+    parts = s.split(',')
+    if all(x.strip().isdigit() for x in parts):
+        return ','.join(map(str, sorted(int(x) for x in parts)))
+    return ','.join(sorted(x.strip() for x in parts))   # a cell of named graphs (intake Amendment 1)
 
 
 def rd(f):
@@ -73,8 +76,18 @@ RUN_DATE = {'cloud': '2026-11-03', 'cloud_constructions': '2026-11-03', 'repo': 
 reg = []
 
 
+# Cells outside the classical table that intake rows name (registration/REGISTRATION_intake.md, Amendment 1), with the
+# survey's lower bound and its reference: DS1 rev. 18, Table XIII p.62 (k = 6, m = 4: 34 and 38) and the list on p.63
+# ("34 <= R6(C4) <= 38 [Ex22] [Boza8]").
+OTHER_CELLS = {'C4,C4,C4,C4,C4,C4': dict(survey_lower='34', lower_ref='Ex22', survey_table_of_lower='XIII', status='')}
+
+
+def survey_cell(cell):
+    return cov1.get(cell) or OTHER_CELLS.get(cell)
+
+
 def survey_lower(cell):
-    c = cov1.get(cell)
+    c = survey_cell(cell)
     return int(c['survey_lower']) if c and c['survey_lower'] else None
 
 
@@ -85,7 +98,7 @@ def add(r):
     out['colors'] = str(len(out['cell'].split(',')))
     if out['n']:
         out['bound_from_witness'] = str(int(out['n']) + 1)
-    c = cov1.get(out['cell'])
+    c = survey_cell(out['cell'])
     out['bound_credit'] = c['lower_ref'] if c else ''
     lo = survey_lower(out['cell'])
     if not out['survey_basis'] and out['bound_from_witness'] and lo is not None and out['checks'] in WITNESS_CHECKS:
@@ -210,7 +223,7 @@ for r in reg:
 cells = []
 allcells = list(cov1) + sorted({r['cell'] for r in reg} - set(cov1))
 for k in allcells:
-    c = cov1.get(k, {})
+    c = survey_cell(k) or {}
     lo = survey_lower(k)
     ws = [r for r in by[k] if is_witness(r)]
     best = max(ws, key=lambda r: (int(r['n']), r['checks'].startswith('two'), [-ord(x) for x in r['entered_on']]),
