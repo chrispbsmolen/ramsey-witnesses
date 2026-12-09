@@ -120,3 +120,15 @@ Note, 8 Dec 2026 16:09: names in these tables also cover complete graphs (W4 = K
 printed); as for B1, any forbidden graph that is complete stays with clique.c and gen0 (Amendment 2), whatever its name.
 A book is recognized by its edges, so B2 = K4 - e goes to the book programs. This applies the amendment and does not
 change it.
+
+## Amendment 5 (9 Dec 2026)
+In Tables XII and XIII, a color whose forbidden graph is a cycle C_m with m >= 4 is checked by subg.c and by the SAT
+encoding sat_sub.py, in place of VF2, as Amendment 4 does for Tables VI to X; C3 is complete and stays with clique.c and
+gen0 (Amendment 2). For an odd cycle C_m (m >= 5) in a color that is bipartite, two bipartiteness tests, bipartite.c
+(breadth-first) and bipartite.py (depth-first), each with its own reader of the color matrix, are the two checkers for
+that color, since an odd cycle cannot occur in a bipartite graph; if both find the color not bipartite, subg.c and
+sat_sub.py check it, and if they disagree the run stops (kill criterion 1). Planted copies and one-vertex-larger
+controls run in every color as before. Both bipartiteness tests are checked against brute force on every graph up to 8
+vertices before any witness is checked. The reason is that VF2 did not finish one color of a 48-vertex witness in 160 seconds, and
+subg.c did not finish the 7-cycle search in the top color of the 96-vertex witness in 170 seconds, while these methods
+answer in seconds.

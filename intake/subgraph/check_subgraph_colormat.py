@@ -1,7 +1,7 @@
 """Check a phase 3 witness: color c of the coloring contains no copy of pattern c.
 
 usage: python3 intake/subgraph/check_subgraph_colormat.py FILE PATTERN0/PATTERN1/... OUTDIR [--extend=C:A-B:D]
-       [--tables-VI-X]
+       [--tables-VI-X | --tables-XII-XIII]
 
 FILE: n lines of n digits (gzip allowed), digit = color of edge ij, colors numbered from 0 in the
 order of the patterns; the diagonal is ignored (same format as intake/check_colormat.py).
@@ -21,6 +21,9 @@ For every color two independent exact checkers run on the whole color graph (no 
                         included): book.c in C and book_count.py in Python, each with its own reader: an
                         edge with at least n common neighbors. Any other pattern that is not complete:
                         subg.c and sat_sub.py (a SAT encoding solved by CaDiCaL) in place of VF2.
+  with --tables-XII-XIII (registration, Amendment 5), cycles by subg.c and sat_sub.py in place of VF2; an odd cycle
+                        C_m (m >= 5) in a color that both bipartite.c and bipartite.py find bipartite has no copy,
+                        and those two tests are the two checkers for that color.
 Both must report "none". Controls: in every color whose pattern has at most n vertices, a copy of
 the pattern planted on random vertices must be found by both (a pattern with more than n vertices
 cannot be planted, and cannot occur, in a coloring of K_n). Every result is appended to OUTDIR/checks.jsonl.
@@ -132,10 +135,12 @@ def checker_ids():
         return hashlib.sha256(open(path, "rb").read()).hexdigest() if os.path.exists(path) else None
     import networkx
     ids = {name: h(os.path.join(HERE, name)) for name in ("check_subgraph_colormat.py", "subg.c", "subg_vf2.py", "patterns.py",
-                                                      "kst.c", "kst_count.py", "book.c", "book_count.py", "sat_sub.py")}
+                                                      "kst.c", "kst_count.py", "book.c", "book_count.py", "sat_sub.py",
+                                                      "bipartite.c", "bipartite.py")}
     ids["subg binary"] = h(os.path.join(HERE, "subg"))
     ids["kst binary"] = h(os.path.join(HERE, "kst"))
     ids["book binary"] = h(os.path.join(HERE, "book"))
+    ids["bipartite binary"] = h(os.path.join(HERE, "bipartite"))
     try:
         import pysat
         ids["python-sat"] = pysat.__version__
@@ -248,7 +253,45 @@ def run_pattern(bindir, rows, color, nm, pfile, path):
     st = complete_bipartite_sides(nm)
     if st:
         return run_kst_pair(rows, color, *st)
+    if TABLES_XII_XIII and odd_cycle_length(nm):
+        res = run_bipartite_pair(path, color)
+        if res is not None:
+            return res
     return run_both(pfile, path, color)
+
+
+# --tables-XII-XIII (registration, Amendment 5) checks cycles by subg.c and sat_sub.py in place of VF2, as Amendment 4;
+# for an odd cycle C_m (m >= 5) in a color that is bipartite, two bipartiteness tests replace subg.c and sat_sub.py,
+# since an odd cycle cannot occur in a bipartite graph. C3 is complete and stays with clique.c and gen0.
+TABLES_XII_XIII = False
+
+
+def odd_cycle_length(nm):
+    m = re.fullmatch(r"C(\d+)", nm.replace(" ", ""))
+    if not m:
+        return None
+    k = int(m.group(1))
+    return k if k >= 5 and k % 2 == 1 else None
+
+
+def run_bipartite_pair(path, color):
+    """bipartite.c (breadth-first) and bipartite.py (depth-first), each with its own reader of the color matrix.
+    If both say BIPARTITE there is no odd cycle, and both answer none. If both say NOT_BIPARTITE, None is returned
+    (the caller runs subg.c and sat_sub.py). Any disagreement stops the run (kill criterion 1)."""
+    out = {}
+    for tool, cmd in (("bipartite.c", [os.path.join(HERE, "bipartite"), path, str(color)]),
+                      ("bipartite.py", [sys.executable, os.path.join(HERE, "bipartite.py"), path, str(color)])):
+        t0 = time.time()
+        r = subprocess.run(cmd, capture_output=True, text=True)
+        if r.returncode != 0:
+            raise SystemExit(tool + " failed: " + r.stderr)
+        out[tool] = (r.stdout.strip(), round(time.time() - t0, 3))
+    answers = {v[0] for v in out.values()}
+    if answers == {"BIPARTITE"}:
+        return {t: ("none", ["BIPARTITE"], v[1]) for t, v in out.items()}
+    if answers == {"NOT_BIPARTITE"}:
+        return None
+    raise SystemExit(f"STOP: the bipartiteness tests disagree on color {color}: {out}")
 
 
 # --tables-VI-X: the rules of Amendment 4 for Tables VI to X: sat_sub.py in place of VF2, and books (by their edges,
@@ -273,9 +316,14 @@ def run_both(pfile, mfile, color):
 
 def main():
     global SECOND
+    global TABLES_XII_XIII
     if "--tables-VI-X" in sys.argv:
         SECOND = "sat_sub.py"
         sys.argv.remove("--tables-VI-X")
+    if "--tables-XII-XIII" in sys.argv:
+        SECOND = "sat_sub.py"
+        TABLES_XII_XIII = True
+        sys.argv.remove("--tables-XII-XIII")
     src, names, outdir = sys.argv[1], sys.argv[2], sys.argv[3]
     pats = [x for x in names.split("/") if x]
     for nm in pats:

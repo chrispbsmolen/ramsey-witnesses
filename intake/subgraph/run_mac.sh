@@ -4,7 +4,8 @@
 # Builds geng (nauty 2.8.8, from the bundled pynauty 2.8.8.1 source) and subg,
 # then runs: patterns self-test; test_small for n = 1..7; test_known; test_small
 # for n = 8 split over CORES processes; test_kme (K_k-e by the clique checkers); test_kst (K_s,t by kst.c and
-# kst_count.py); test_book and test_sat (books and the SAT checker, Amendment 4); merge. Output in ./out_<time>/
+# kst_count.py); test_book and test_sat (books and the SAT checker, Amendment 4); test_bipartite (bipartite.c and
+# bipartite.py, Amendment 5); merge. Output in ./out_<time>/
 set -euo pipefail
 cd "$(dirname "$0")"
 CORES=${1:-12}
@@ -14,7 +15,7 @@ exec > >(tee "$OUT/run.log") 2>&1
 echo "start $(date)"
 
 echo "== sha256 of inputs"
-shasum -a 256 subg.c subg_vf2.py patterns.py test_small.py test_known.py merge_chunks.py test_kme.py test_kst.py kst.c kst_count.py test_book.py book.c book_count.py test_sat.py sat_sub.py check_subgraph_colormat.py ../../clique.c ../../phase2/scripts_as_run/build_round2/checker/gen0.c pynauty-2.8.8.1.tar.gz
+shasum -a 256 subg.c subg_vf2.py patterns.py test_small.py test_known.py merge_chunks.py test_kme.py test_kst.py kst.c kst_count.py test_book.py book.c book_count.py test_sat.py sat_sub.py test_bipartite.py bipartite.c bipartite.py check_subgraph_colormat.py ../../clique.c ../../phase2/scripts_as_run/build_round2/checker/gen0.c pynauty-2.8.8.1.tar.gz
 
 echo "== python environment"
 python3 -m venv .venv
@@ -30,6 +31,7 @@ cp build/pynauty-2.8.8.1/src/nauty2_8_8/geng ./geng
 cc -O2 -Wall -o subg subg.c
 cc -O2 -Wall -o kst kst.c
 cc -O2 -Wall -o book book.c
+cc -O2 -Wall -o bipartite bipartite.c
 echo "geng counts n=1..8 (expect 1 2 4 11 34 156 1044 12346):"
 for n in 1 2 3 4 5 6 7 8; do ./geng -q $n | wc -l | tr -d ' \n'; echo -n " "; done; echo
 
@@ -79,6 +81,10 @@ for i in $(seq 0 $((CORES - 1))); do
 done
 for p in "${tpids[@]}"; do wait "$p" || fail=1; done
 for i in $(seq 0 $((CORES - 1))); do echo "sat chunk $i: $(tail -1 "$OUT/sat_chunk$i.log")"; done
+
+echo "== bipartite.c and bipartite.py against brute force, every graph on 1 to 8 vertices (Amendment 5)"
+python3 test_bipartite.py ./geng "$OUT/bipartite" 8 > "$OUT/bipartite.log" 2>&1 || fail=1
+tail -3 "$OUT/bipartite.log"
 
 echo "== results"
 tail -1 "$OUT/small_1to7.log"
