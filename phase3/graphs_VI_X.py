@@ -147,7 +147,7 @@ def paley(p, k=1):
 
 
 def two_block_cayley(F, D11, D12, D22):
-    """Wesley arXiv:2410.03625v2 p.6: Gamma_G(D11, D12, D22) on V1 + V2 (two copies of the group G): x, y in V1 adjacent
+    """Wesley arXiv:2410.03625v2 p.7: Gamma_G(D11, D12, D22) on V1 + V2 (two copies of the group G): x, y in V1 adjacent
     when y - x in D11, x, y in V2 when y - x in D22, x in V1 and y in V2 when y - x in D12. Vertex (b, x) is b*|G| + i."""
     els, ad, mu, z = F
     m = len(els)
@@ -240,7 +240,7 @@ def polarity_minus_absolute(q):
     return from_pairs(len(pts), lambda i, j: dot(pts[i], pts[j]) == 0)
 
 
-def zhao_wang_f(n):
+def zhao_wei_f(n):
     """ZhaoW arXiv:2211.02338v2 p.6 Prop. 3.3, read as follows. The 2-coloring of K5 with red C5 (i ~ i+1) and blue
     pentagram; vertex 0 is kept, vertices 1 and 4 become red K_n, vertices 2 and 3 become blue K_n; every edge between
     parts takes the color of the K5 edge between their vertices. The two red K_n are then blue-joined (1, 4 are

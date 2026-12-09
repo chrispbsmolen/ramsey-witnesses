@@ -1,4 +1,4 @@
-command: python3 phase3/search_VI_X/sat_search.py B4 C4 10 
+command: python3 phase3/search_VI_X/sat_search.py B4 C4 10
 clauses 5625 variables 2430
 lazy rounds 1
 FOUND B4 C4 10
