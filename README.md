@@ -27,7 +27,9 @@ browser.
 3. To check a graph6 or colormat file yourself (Python 3 with numpy, and a C compiler):
    `python3 verify_ramsey.py g6 FILE k,l` for a graph, or `python3 verify_ramsey.py colormat FILE k1,k2,...` for a
    coloring. `verify_ramsey.py` lists the other formats it reads at its top, and `phase2/check_phase2.py` also reads
-   the `.lengths.gz` files.
+   the `.lengths.gz` files. `verify_ramsey.py` checks cliques only; a witness whose forbidden graphs are not all
+   complete (the phase-3 tables, and intake rows such as R_6(C4)) is checked with
+   `intake/subgraph/check_subgraph_colormat.py`, as `intake/subgraph/README.md` describes.
 
 The current table comes first. The dated sections after it are kept, with their dates added to the headings: the results of 4 November 2026
 (phase 1), and phase 2 (7 to 21 November 2026), which added witnesses, checks and notes for the 105 cells that had no
@@ -337,8 +339,10 @@ the large AlphaEvolve witnesses on a separate machine.
 | Lachlan Dauth, Neighbourhood counting and new bounds for small three-colour Ramsey numbers (preprint), ancillary data | https://github.com/Lachy-Dauth/ramsey-neighbourhood-counting (commit 5770baac746878a3a63b9720fdda97726fe02851) | MIT (code and data) | circulants.json committed unchanged in third_party/lachy-dauth/ with its LICENSE; the 277-vertex R(3,3,15) file is fetched |
 | witness graphs in the GitHub repository fritzcremer/ramsey-lower-bounds (arXiv:2610.12122) | https://github.com/fritzcremer/ramsey-lower-bounds (commit 9382a5eb8e6ec634873cea0850b133764e0eecbf) | CC BY 4.0 | not redistributed; fetched |
 | Paley graphs, the doubling of Paley graphs on 2p+2 vertices, the 5-cycle, the GF(16) coloring, the cubic-residue graph on Z_127 and the cube-coset coloring of Z_127, built by constructions/build.py | constructions/ | MIT (this repository) | committed as graph6 (color matrices for the two cube-coset colorings) |
-| Steven Van Overberghe, circulant-Ramsey graph files | https://github.com/Steven-VO/circulant-Ramsey (commit f972741192120565db444cfe88ed3c326ba35982) | GPL-3.0 (License.txt) | phase3/witnesses/III and IV: graphs from RamseyGraphs/Jn and RamseyGraphs/Bipartite as color matrices, and witnesses built from one, under GPL-3.0 (third_party/circulant-Ramsey/NOTICE.md) |
+| Steven Van Overberghe, circulant-Ramsey graph files | https://github.com/Steven-VO/circulant-Ramsey (commit f972741192120565db444cfe88ed3c326ba35982) | GPL-3.0 (License.txt) | phase3/witnesses/III, IV and VI_X: graphs from RamseyGraphs/Jn, Bipartite, Wheels and Books as color matrices, and witnesses built from one, under GPL-3.0 (third_party/circulant-Ramsey/NOTICE.md) |
 | Robert Fidytek and Grzegorz Graff, datasets of coloring types (K4-e,Km-e;n) and (K4,Km-e;n) | https://doi.org/10.34808/w6ma-y715, https://doi.org/10.34808/nsea-xb70 | CC BY 4.0 (both dataset pages) | phase3/witnesses/III: three graphs as color matrices (third_party/fidytek/NOTICE.md) |
+| William J. Wesley, Lower Bounds for Book Ramsey Numbers, arXiv:2410.03625v2 | https://arxiv.org/abs/2410.03625v2 | CC BY 4.0 (the arXiv page) | phase3/witnesses/VI_X: three adjacency matrices of Appendix A as color matrices, and graphs built here from its Appendix A and Theorem 2 (third_party/wesley-book-ramsey/NOTICE.md) |
+| Gweneth McKinley, ramsey-books-wheels | https://github.com/gwen-mckinley/ramsey-books-wheels (commit a4809717b5d3c0083292c72e83fdbfbb22092d15) | CC BY 4.0 (LICENSE.md) | phase3/witnesses/VI_X: the R(B3,B7) graph as a color matrix (third_party/ramsey-books-wheels/NOTICE.md) |
 
 Files of the other sources are identified by URL and SHA-256 in `sources/manifest.csv`, or, for the phase 3 sources
 that are fetched and not stored, in `phase3/fetch_*.sh` and `phase3/build_*.py`, and are not redistributed. The survey and the papers are not included.

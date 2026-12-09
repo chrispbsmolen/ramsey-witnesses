@@ -26,7 +26,7 @@ PROSE = ['README.md', 'CORRECTIONS.md', 'CITATION.cff', 'phase2/README.md', 'pha
          'phase3/VERIFICATION_LOG_III.md', 'phase3/checker_tests_III/README.md', 'third_party/circulant-Ramsey/NOTICE.md',
          'third_party/fidytek/NOTICE.md', 'phase3/COVERAGE_IV.md', 'phase3/VERIFICATION_LOG_IV.md',
          'phase3/checker_tests_IV/README.md', 'phase3/search_IV/README.md', 'phase3/COVERAGE_VI_X.md',
-         'phase3/VERIFICATION_LOG_VI_X.md', 'phase3/checker_tests_VI_X/README.md', 'phase3/search_VI_X/ATTEMPTS.md',
+         'phase3/VERIFICATION_LOG_VI_X.md', 'phase3/checker_tests_VI_X/README.md', 'phase3/search_VI_X/ATTEMPTS.md', 'phase3/sources.csv',
          'third_party/ramsey-books-wheels/NOTICE.md', 'third_party/wesley-book-ramsey/NOTICE.md',
          'third_party/google-research/NOTICE.md', 'third_party/lachy-dauth/NOTICE.md']
 BRITISH = re.compile(r'colour|licence|neighbour|labelled|labelling|afterwards|behaviour|favour|honour|centre|'

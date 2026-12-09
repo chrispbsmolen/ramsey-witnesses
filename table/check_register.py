@@ -22,6 +22,12 @@ for f in ('table/register.csv', 'table/cells.csv', 'table/claims.csv', 'table/in
     b = open(f, 'rb').read()
     assert b.count(b'\n') == b.count(b'\r\n'), f + ' is not CRLF'
 
+# the closed records keep the SHA-256 pinned in table/closed_inputs.csv (make_register.py refuses to run otherwise;
+# this check is here too so that the push checks catch a changed closed record, which they did not on 7 and 8 Dec 2026)
+import hashlib
+for p in rd('table/closed_inputs.csv'):
+    assert hashlib.sha256(open(p['path'], 'rb').read()).hexdigest() == p['sha256'], 'closed input changed: ' + p['path']
+
 reg = rd('table/register.csv')
 cells = {c['cell']: c for c in rd('table/cells.csv')}
 ids = collections.Counter(r['witness_id'] for r in reg)
