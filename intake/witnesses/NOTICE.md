@@ -157,3 +157,15 @@ SOFTWARE.
 - Source: Fred Rowley's (3,7,7;673) coloring, `intake/witnesses/R3_7_7_n673_rowley.colormat.gz`
 - License: MIT (this repository)
 - How it was built and what was checked: `intake/checks/2026-11-28_built_R8_8_8_n6533/CHECKS.md`. Its row is pending
+
+## R6_C4_n36_kirtchakov.colormat
+
+- Creator: Daniel Kirtchakov
+- Source: Zenodo record https://doi.org/10.5281/zenodo.24992468 (version 1.0, created 9 December 2026), file
+  `K36_6col.txt` (SHA-256 c08a0724e727d8b7376b5a7cf184a0d71d42741245d6071ce2611b59427a69d4)
+- License: Apache License 2.0, as the record and its `README.md` state. The text of the license is in
+  `third_party/apache-2.0/LICENSE-2.0.txt`, as published at https://www.apache.org/licenses/LICENSE-2.0.txt. The record
+  has no copyright line and no NOTICE file.
+- Changed: written in this repository's color matrix form by
+  `intake/checks/2026-12-09_kirtchakov_R6_C4_n36/convert.py`. The two comment lines and the line "36 6" are dropped,
+  the spaces between entries are removed, and the diagonal "-" is written as 0. The colors of all edges are unchanged.
