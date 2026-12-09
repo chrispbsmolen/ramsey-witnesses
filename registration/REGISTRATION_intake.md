@@ -71,3 +71,11 @@ dated snapshot beside the old one, which is kept. The current view says which re
 This replaces the line "No maintenance obligation" of the phase-1 registration. The repository is maintained by
 Christopher Smolen. Each change to the current view is released under a git tag. If maintenance stops, the last
 tagged release stays as the dated snapshot.
+
+## Amendment 1 (9 Dec 2026)
+Adopted 9 Dec 2026, before any witness under it was checked on the Mac (a trial
+run in a workspace came first).
+A witness for a cell whose forbidden graphs are not all complete is checked the way phase 3 checks it
+(`registration/REGISTRATION_phase3.md`, "Verification protocol", with its Amendments 2 to 4). Two independent exact
+checkers run on every color, and every color gets a planted copy and a one-vertex-larger control. `verify_ramsey.py`
+checks cliques only and is not run on those colors. Everything else in this registration is unchanged.
