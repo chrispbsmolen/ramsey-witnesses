@@ -1,7 +1,7 @@
 # Registration: Ramsey phase 3, witnesses for the survey's other two-color and cycle tables (approved 5 Dec 2026)
 
-Drafted 5 Dec 2026 before any computation. [edited] Approved by Christopher Smolen 5 Dec 2026 18:39 (approval line
-below).
+Drafted 5 Dec 2026 [edited] before any computation. [edited] Approved by Christopher
+5 Dec 2026 18:39 (approval line below).
 
 ## Why
 Christopher Smolen decided on 5 Dec 2026 (18:15 to 18:23) to extend the repository to the survey's other two-color and
@@ -99,18 +99,18 @@ Christopher chooses.
 Approved by Christopher Smolen, 5 Dec 2026 18:39 Chicago. [edited]
 
 ## Amendment 1 (6 Dec 2026)
-The usage monitor on Christopher Smolen's computer, and the start check that read it, were retired by him on
-6 Dec 2026 12:39 [edited]. A job for that computer is now handed to him as one Terminal command with its cores,
-expected memory and time, and runs only when he starts it. The rule that every such job needs his OK is unchanged.
+Decided by Christopher Smolen, 6 Dec 2026 12:39 [edited]. The usage monitor [edited] and the start check [edited] are
+retired. A Mac job is handed to Christopher as one Terminal command with cores, expected memory and time, and runs only
+when he starts it. The rule that every Mac job needs his OK is unchanged. [edited]
 
 ## Amendment 2 (7 Dec 2026)
 Approved by Christopher Smolen, 7 Dec 2026 00:23 Chicago: the amendment is the first sentence below, the text he
 approved; the reason after it was recorded with it. [edited]
 In a color whose forbidden graph is complete, the no-copy check and its controls use the two existing exact clique checkers (clique.c and gen0) in place of subg.c and VF2; the
-other color still uses subg.c and VF2. Reason: a general subgraph search for a complete graph in a dense color does not
+other color still uses subg.c and VF2. [edited] Reason: a general subgraph search for a complete graph in a dense color does not
 finish in practice (6 Dec, one K11 color on 39 vertices: subg.c stopped after 2 minutes and VF2 after 5 minutes without
 an answer), while clique.c and gen0 are exact, independent, each with its own reader, and already check every classical
-cell. This applies to the 42 Table Vb rows checked so far, whose complete-graph colors were checked this way.
+cell. This applies to the 42 Table Vb rows checked so far, whose complete-graph colors were checked this way. [edited]
 
 ## Amendment 3 (7 Dec 2026)
 Approved by Christopher Smolen, 7 Dec 2026 20:57 Chicago; the proposal he approved is removed, and the paragraph below,

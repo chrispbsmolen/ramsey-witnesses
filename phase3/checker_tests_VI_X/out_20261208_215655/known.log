@@ -1,0 +1,11 @@
+R(K3,K3)=6: order 6 (156 graphs), every graph arrows: c=True vf2=True PASS
+R(K3,K3)=6: order 5 (34 graphs), some graph avoids both: c=True vf2=True PASS
+R(C4,C4)=6: order 6 (156 graphs), every graph arrows: c=True vf2=True PASS
+R(C4,C4)=6: order 5 (34 graphs), some graph avoids both: c=True vf2=True PASS
+R(K3,C4)=7: order 7 (1044 graphs), every graph arrows: c=True vf2=True PASS
+R(K3,C4)=7: order 6 (156 graphs), some graph avoids both: c=True vf2=True PASS
+R(K3,K4-e)=7: order 7 (1044 graphs), every graph arrows: c=True vf2=True PASS
+R(K3,K4-e)=7: order 6 (156 graphs), some graph avoids both: c=True vf2=True PASS
+R(C5,C5)=9: order 9 (274668 graphs), every graph arrows: c=True vf2=True PASS
+R(C5,C5)=9: order 8 (12346 graphs), some graph avoids both: c=True vf2=True PASS
+KNOWN VALUES: PASS

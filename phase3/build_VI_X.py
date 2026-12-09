@@ -5,12 +5,13 @@ Usage: python3 phase3/build_VI_X.py SRC OUT [--only=ID;ID] [--part=i/k] [--no-ch
 
 SRC holds the sources that phase3/fetch_VI_X.sh fetches: three arXiv papers and two repositories (Van Overberghe's
 circulant-Ramsey and McKinley's ramsey-books-wheels). Each file is checked against its SHA-256 pinned below before
-use. OUT receives witnesses/<id>.colormat, checks/<id>/ and VI_X_build.csv. Color 0 avoids G (the row of the table),
+use. OUT receives witnesses/<id>.colormat, checks/<id>/ and VI_X_build.csv (VI_X_build_part<i>of<k>.csv with
+--part=i/k). Color 0 avoids G (the row of the table),
 color 1 avoids H (the column). Wheels: W_n = K1 + C_(n-1) has n vertices. Books: B_n = K2 + nK1 has n + 2 vertices.
-Fans: F_n = K1 + nK2 has 2n + 1 vertices. Every witness is checked by intake/subgraph/check_subgraph_colormat.py with
---tables-VI-X (registration, Amendment 4).
+Fans: F_n = K1 + nK2 has 2n + 1 vertices. Unless --no-check is given, every witness is checked by
+intake/subgraph/check_subgraph_colormat.py with --tables-VI-X (registration, Amendment 4).
 
-Each route names its source and page. "built here" means the coloring was made here, from a published construction
+Each route names its source, and its page where the source has one. "built here" means the coloring was made here, from a published construction
 where the route names one. A route whose graph comes from a file names the file and its license; such witnesses are
 stored with the license notice in third_party/. "found here by computer search" means the coloring was found by the programs in
 phase3/search_VI_X/ (phase3/search_VI_X/run_searches.sh): the colorings found by sat_search.py are stored in
@@ -268,6 +269,9 @@ def build_rows(src):
     out = []
 
     def row(table, G, H, rows, construction, source, credit=HERE_C, stored=True):
+        # the survey's references for the cell are in survey_ref (make_VI_X.py); the source names the table page, the
+        # items and the papers used, without bracketed references
+        source = re.sub(r" ?\[[^\]]*\]", "", source)
         out.append(dict(table=table, G=G, H=H, n=len(rows), rows=rows, construction=construction, source=source,
                         file_credit=credit, stored=stored))
 
@@ -294,7 +298,7 @@ def build_rows(src):
 
     def circ(table, G, H, n, D):
         row(table, G, H, colormat(gr.circulant(n, D), 0),
-            f"circulant coloring on Z_{n}: color 0 joins i, j when j - i = +-d, d in {{{', '.join(map(str, D))}}}; "
+            f"circulant coloring on Z_{n}, where color 0 joins i, j when j - i = +-d, d in {{{', '.join(map(str, D))}}}; "
             "found here by exhaustive search over circulant colorings (phase3/search_VI_X/circ_search.py, log "
             f"phase3/search_VI_X/logs/circ_search_{cid_of(table, G, H, n)}.txt)", S + f" Table {table} p.{PAGE[table]}; witness found here", SEARCH_C)
 
@@ -310,11 +314,11 @@ def build_rows(src):
     for G, m, a in (("W4", 4, 3), ("W4", 5, 4), ("W4", 6, 5), ("W4", 7, 6), ("W4", 8, 7),
                     ("W6", 4, 3), ("W6", 5, 4), ("W6", 6, 5), ("W6", 7, 6), ("W6", 8, 7),
                     ("W8", 6, 5), ("W8", 7, 6), ("W8", 8, 7), ("W10", 6, 5), ("W10", 7, 6)):
-        cliques("VI", G, f"C{m}", 3, a, 1, S + " Table VI p.30; item 5.18.a p.53 [ChH2]: R(G,H) >= (chi(G)-1)(c(H)-1)+1 "
+        cliques("VI", G, f"C{m}", 3, a, 1, S + " Table VI p.30; item 5.18.a p.53 [ChH2], R(G,H) >= (chi(G)-1)(c(H)-1)+1 "
                 "(an even wheel has chromatic number 4)")
     named("VI", "W5", "C3", gr.blowup(gr.cycle(5), 2), 1,
           "C5[2K1] (C5 with each vertex replaced by two nonadjacent twins; triangle-free) in the C3 color (color 1); "
-          "its complement in the W5 color", S + " Table VI p.30 [Clan]; construction built here, not taken from [Clan]")
+          "its complement in the W5 color", S + " Table VI p.30 [Clan]; construction built here, not taken from the cited paper, which was not read here")
     for G, m, a in (("W5", 5, 4), ("W5", 6, 5), ("W5", 7, 6), ("W5", 8, 7), ("W7", 6, 5)):
         cliques("VI", G, f"C{m}", 2, a, 1, S + " Table VI p.30; item 5.18.a p.53 [ChH2] (an odd wheel has chromatic "
                 "number 3)")
@@ -323,14 +327,14 @@ def build_rows(src):
         cliques("VI", G, f"C{m}", 2, a, 0, S + f" Table VI p.30; 2K{a} has no W{a + 1} or larger wheel, and {bip}")
     named("VI", "W7", "C4", gr.cycle(8), 1,
           "the cycle C8 (no C4) in the C4 color (color 1); its complement is 5-regular, so it has no vertex of degree "
-          "6 and no W7", S + " Table VI p.30 [Tse1]; item (c) p.21: R(C4,W_(n+1)) = R(C4,K1,n)")
+          "6 and no W7", S + " Table VI p.30 [Tse1]; item 3.3.1(c) p.21, R(C4,W_(n+1)) = R(C4,K1,n) for n >= 6")
     named("VI", "W8", "C4", gr.petersen(), 1,
           "the Petersen graph (girth 5) in the C4 color (color 1); its complement is 6-regular, so it has no W8",
-          S + " Table VI p.30 [Tse1]; item (c) p.21")
+          S + " Table VI p.30 [Tse1]; item 3.3.1(c) p.21")
     named("VI", "W10", "C4", gr.polarity_minus_absolute(3), 1,
           "the polarity graph ER_3 of PG(2,3) minus one absolute point (no C4; 12 vertices, max degree 4) in the C4 "
           "color (color 1); its complement has min degree 7 and max degree 8, so no vertex of degree 9 and no W10",
-          S + " Table VI p.30 [Tse1]; item (c) p.21; polarity graph [Par3] built here")
+          S + " Table VI p.30 [Tse1]; item 3.3.1(c) p.21; polarity graph [Par3] built here")
 
     # ----- Table VII: books B_n against cycles C_m -----
     for G, m, a in (("B2", 4, 3), ("B2", 5, 4), ("B2", 6, 5), ("B2", 7, 6), ("B2", 8, 7), ("B2", 9, 8),
@@ -366,7 +370,7 @@ def build_rows(src):
           "color", S + " Table VIII p.35 [GG]; R(K3,K4) = 9")
     named("VIII", "W3", "W5", gr.blowup(gr.cycle(5), 2), 0,
           "C5[2K1] (triangle-free) in the W3 color (color 0); its complement in the W5 color",
-          S + " Table VIII p.35 [Clan]; construction built here, not taken from [Clan]")
+          S + " Table VIII p.35 [Clan]; construction built here, not taken from the cited paper, which was not read here")
     for H, a in (("W6", 5), ("W7", 6), ("W8", 7), ("W9", 8), ("W10", 9)):
         cliques("VIII", "W3", H, 2, a, 1, S + f" Table VIII p.35 [BuE3]; K_({a},{a}) has no triangle")
     named("VIII", "W4", "W4", gr.paley(17), 0, "the Paley graph P17 (no K4 = W4, self-complementary) in color 0, its "
@@ -390,9 +394,9 @@ def build_rows(src):
     for n in range(2, 12):
         cliques("IXa", "B1", f"B{n}", 2, n + 1, 1, S + f" Table IXa p.36 [RoS1]; K_({n + 1},{n + 1}) has no "
                 "triangle")
-    srg_rows = (("B2", "B2", gr.paley(3, 2), 0, "the Paley graph P9 = srg(9,4,1,2)", " Table IXa p.36 [ChH1]"),
-                ("B3", "B3", gr.paley(13), 0, "the Paley graph P13 = srg(13,6,2,3)", " Table IXa p.36 [RoS1]"),
-                ("B4", "B4", gr.paley(17), 0, "the Paley graph P17 = srg(17,8,3,4)", " Table IXa p.36 [RoS1]"),
+    srg_rows = (("B2", "B2", gr.paley(3, 2), 0, "the Paley graph P9 = srg(9,4,1,2)", " Table IXa p.36; item 5.3.g"),
+                ("B3", "B3", gr.paley(13), 0, "the Paley graph P13 = srg(13,6,2,3)", " Table IXa p.36; item 5.3.g"),
+                ("B4", "B4", gr.paley(17), 0, "the Paley graph P17 = srg(17,8,3,4)", " Table IXa p.36; item 5.3.g"),
                 ("B6", "B6", gr.paley(5, 2), 0, "the Paley graph P25 = srg(25,12,5,6)", " Table IXa p.36; item 5.3.g"),
                 ("B7", "B7", gr.paley(29), 0, "the Paley graph P29 = srg(29,14,6,7)", " Table IXa p.36; item 5.3.g"),
                 ("B9", "B9", gr.paley(37), 0, "the Paley graph P37 = srg(37,18,8,9)", " Table IXa p.36; item 5.3.g"),
@@ -485,8 +489,8 @@ def build_rows(src):
                              ("F2", "F2", 4, "[Bu4]"), ("F2", "F3", 6, "[LinLi1]"), ("F2", "F4", 8, "[LinLi1]")):
         cliques("X", G, H, 2, a, 1, S + f" Table X p.41 {src_ref}; K_({a},{a}) has no triangle, so no F1 or F2, and "
                 f"2K{a} has no F_n with 2n + 1 > {a}")
-    named("X", "F3", "F3", gr.zhao_wang_f(3), 0,
-          "Zhao and Wei's construction with n = 3 (13 vertices): from C5 (red) and its complement (blue) on K5, vertex "
+    named("X", "F3", "F3", gr.zhao_wei_f(3), 0,
+          "Zhao and Wei's construction with n = 3 (13 vertices). From C5 (red) and its complement (blue) on K5, vertex "
           "0 kept, vertices 1 and 4 replaced by red K3, vertices 2 and 3 by blue K3, edges between parts colored as "
           "in K5; red is color 0", S + f" Table X p.41 [ZhaoW]; {ZHAOW} p.6 Prop. 3.3")
     return out

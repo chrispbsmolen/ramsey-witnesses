@@ -58,6 +58,9 @@ a job runs only when he starts it.
   306 one-vertex-larger controls found. `make_IV.py` rebuilt every witness byte for byte from `build_IV.py` and the run's
   sources.
 - **8 Dec, after the published run.** Only comments in `build_IV.py` changed: a reference to a private working file was
-  removed, and the docstring now says which search colorings are stored and how the sources reach SRC. Its SHA-256 so
-  differs from the one in the run's log. `make_IV.py` was run again on the same build and sources
-  and rebuilt every witness byte for byte.
+  removed, and the docstring now says which search colorings are stored and how the sources reach SRC, and its Usage line
+  separates the --only list with ";" as the code does. So its SHA-256 differs from the one in the run's log. `make_IV.py`
+  was run again on the same build and sources and rebuilt every witness byte for byte.
+- **8 Dec, with the Table VI to X push.** The docstring of `build_IV.py` was made exact in four places (the part file
+  names, --no-check, the House of Graphs files copied only from CACHE/hog, pages named where a source has them). Only
+  that comment changed.

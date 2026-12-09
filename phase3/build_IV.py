@@ -2,13 +2,14 @@
 
 Usage: python3 phase3/build_IV.py SRC OUT [--only=ID;ID] [--part=i/k] [--no-check]
 
-SRC holds the sources: the two papers and Van Overberghe's repository, which phase3/fetch_IV.sh fetches, and the House
-of Graphs files downloaded by hand, which it copies. Each file is checked against its SHA-256 pinned below before use.
-OUT receives witnesses/<id>.colormat, checks/<id>/ and IV_build.csv. Color 0 avoids G (the row of the table), color 1
-avoids H (the column); in Table IVa G is C4 and H is the star K1,n. Every witness is checked by
+SRC holds the sources. phase3/fetch_IV.sh fetches the two papers and Van Overberghe's repository, and copies the House
+of Graphs files downloaded by hand when its CACHE folder has them in CACHE/hog. Each file is checked against its
+SHA-256 pinned below before use. OUT receives witnesses/<id>.colormat, checks/<id>/ and IV_build.csv
+(IV_build_part<i>of<k>.csv with --part=i/k). Color 0 avoids G (the row of the table), color 1 avoids H (the column); in
+Table IVa G is C4 and H is the star K1,n. Unless --no-check is given, every witness is checked by
 intake/subgraph/check_subgraph_colormat.py.
 
-Each route names its source and page. "built here" means the coloring was made here from a published
+Each route names its source, and its page where the source has one. "built here" means the coloring was made here from a published
 construction. "found here by computer search" means the coloring was found by the programs in phase3/search_IV/:
 the colorings found by sa.c are stored in phase3/search_IV/found/, and the others are written below as their
 parameters and rebuilt from them. Either way the bound stays credited to the survey's reference.

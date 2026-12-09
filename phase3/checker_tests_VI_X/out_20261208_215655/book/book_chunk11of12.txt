@@ -1,0 +1,5 @@
+n=5: 2 hosts done
+n=6: 13 hosts done
+n=7: 87 hosts done
+n=8: 1028 hosts done
+TOTAL host-pattern pairs 5650, with a copy 2104, disagreements 0: PASS

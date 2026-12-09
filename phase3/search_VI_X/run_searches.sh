@@ -9,7 +9,7 @@ set -euo pipefail
 D=phase3/search_VI_X
 sat() {   # sat TABLE G H N [options]
   local id="$1_$2_$3_n$4"
-  { echo "command: python3 $D/sat_search.py $2 $3 $4 ${*:5}"; python3 "$D/sat_search.py" "$2" "$3" "$4" "${@:5}"; } > "$D/logs/$id.txt"
+  { echo "command: python3 $D/sat_search.py $(echo "${*:2}")"; python3 "$D/sat_search.py" "$2" "$3" "$4" "${@:5}"; } > "$D/logs/$id.txt"
   if grep -q '^FOUND' "$D/logs/$id.txt"; then sed -n '/^FOUND/,$p' "$D/logs/$id.txt" | tail -n +2 > "$D/found/$id.colormat"; fi
   echo "$id: $(grep -m1 '^FOUND\|^NONE' "$D/logs/$id.txt")"
 }

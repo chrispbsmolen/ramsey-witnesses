@@ -270,7 +270,7 @@ records `../intake/checks/2026-12-08_phase3_IV*/`, `build_IV.py` (every witness,
   - 56 were found here by computer search, as Christopher Smolen decided on 7 December 2026 for the cells where no
     published construction or file was available here (for R(C4, K1,27), Wang's construction is known only through
     its mention by Wu, Sun and Radziszowski and was not read). They are circulant and 2-block circulant colorings
-    (one with an extra vertex) found by exhaustive search, one deletion from ER_5, and colorings found by simulated
+    (one with an extra vertex) found by exhaustive search, one coloring made by deleting points of ER_5, and colorings found by simulated
     annealing (`search_IV/README.md`). Each is credited
     "found here by computer search", and the bound stays credited to the survey's reference.
 - **3 cells CITED**: R(C4, K1,41), R(K2,10, K2,4) and R(K2,11, K2,5). No published construction or file was available
@@ -282,3 +282,45 @@ records `../intake/checks/2026-12-08_phase3_IV*/`, `build_IV.py` (every witness,
 
 Each bound is credited to the survey's reference for it. Each construction is credited to its source with the page, and
 each file to whoever made it.
+
+## Tables VI, VII, VIII, IXa, IXb and X on 8 December 2026
+
+- **204 cells VERIFIED** (38 in VI, 72 in VII, 32 in VIII, 50 in IXa, 4 in IXb, 8 in X).
+  - 109 use disjoint cliques against the complete multipartite graph, as in survey item 5.18.a (Chvátal and Harary) or
+    the theorem the row cites.
+  - 11 use small standard graphs built here, namely C5, the Wagner graph C8(1,4), C5 with each vertex doubled, the cycle C8,
+    the Petersen graph, the polarity graph ER_3 minus one absolute point, and Zhao and Wei's construction for R(F3,F3)
+    (arXiv:2211.02338v2, Prop. 3.3).
+  - 10 use the constructions of Lin and Peng (arXiv:1909.13533v3, pp.7-8), built here.
+  - 18 use strongly regular graphs built here, namely Paley graphs of orders 9 to 41, the Kneser graphs K(6,2) and K(7,2), the
+    rook graph K4 x K4, the Schlafli graph, the lines of PG(3,2), the Latin square graph L3(6), and for IXb the
+    symplectic graphs Sp(6,2) and Sp(8,2) and the quadric graphs O^-(8,2) and O^+(8,2) (survey items 5.3.k and 5.3.l).
+  - 12 use William J. Wesley's paper (arXiv:2410.03625v2, CC BY 4.0, `third_party/wesley-book-ramsey/`), namely the 2-block
+    circulants of its Appendix A and the 2-block Cayley graph on GF(9) of its Theorem 2, built here, and three adjacency matrices it prints.
+  - 15 use Steven Van Overberghe's files in `RamseyGraphs/Wheels` and `RamseyGraphs/Books` (GPL-3.0,
+    `third_party/circulant-Ramsey/`), and 1 uses Gweneth McKinley's file for R(B3,B7) (CC BY 4.0,
+    `third_party/ramsey-books-wheels/`).
+  - 28 were found here by computer search, as Christopher Smolen decided on 8 December 2026 for the cells where no
+    published construction or file was available here, and for VII B10/C4 and IXa B4/B9, whose cited constructions were
+    not read here. Four are circulant colorings found by exhaustive search, and 24 were found by a SAT search
+    (`search_VI_X/`, what was tried in `search_VI_X/ATTEMPTS.md`). Each is credited "found here by computer search", and
+    the bound stays credited to the survey's reference.
+- **8 cells CITED**, all in Table IXb. The strongly regular graphs on 45, 99, 143, 195, 209, 225, 243 and 280 vertices
+  were not built here from a source read here (Christopher Smolen, 8 December 2026). Their rows give the parameters.
+- Reference slots printed "..." get the reference of the row's general formula (registration, decision 6), and
+  abbreviations are expanded as the survey's notes and captions expand them. `survey_ref_from` on each row says which.
+
+## How a color is checked here
+
+- A color whose forbidden graph is a book B_n with n >= 2 (B2 = K4 - e included) is checked by `book.c` (C) and
+  `book_count.py` (Python), as in Amendment 4 of the registration. Each reads the color matrix itself and decides
+  whether some edge of the color has n common neighbors in it, which is exactly when the color contains B_n.
+- A color whose forbidden graph is a wheel, a fan or a cycle is checked by `subg.c` and by `sat_sub.py`, a SAT encoding of
+  subgraph search solved by CaDiCaL, in place of VF2, which did not finish on the larger patterns of these tables.
+- A complete forbidden graph, under any name (B1 = W3 = F1 = K3, W4 = K4), is checked by `clique.c` and `gen0`.
+- The new programs were tested against a brute-force count on every graph with up to 8 vertices (`checker_tests_VI_X/`).
+- The controls are as before, a planted copy in each color and a one-vertex-larger coloring in each color. For an exact
+  value the new vertex is joined in one color to every vertex. For a bound it is joined in color c to the vertices that
+  complete a copy. A copy of the pattern minus one vertex is found in color c, and the new vertex is joined to the
+  images of that vertex's neighbors (for a book, to the two ends of an edge with n - 1 common neighbors). Every color of
+  every witness has this control.

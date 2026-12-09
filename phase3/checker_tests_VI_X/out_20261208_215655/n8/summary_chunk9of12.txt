@@ -1,0 +1,2 @@
+n=8 chunk 9/12: 1029 of 12346 hosts x 94 patterns, disagreements 0, 358s
+TOTAL pairs 96726, disagreements 0: PASS

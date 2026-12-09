@@ -16,7 +16,8 @@ CRLF = ['phase2/coverage.csv', 'phase2/witnesses/manifest.csv', 'phase2/checks/l
         'phase2/scripts_as_run/INDEX.csv', 'phase2/above_survey.csv', 'sources/manifest.csv', 'survey/search_notes.csv',
         'results/coverage.csv', 'table/register.csv', 'table/cells.csv', 'table/claims.csv', 'table/intake.csv',
         'table/closed_inputs.csv', 'table/phase2_entered.csv', 'phase3/coverage.csv',
-        'phase3/cells_V.csv', 'phase3/cells_DS1rev18_tables_III_XIII.csv', 'phase3/coverage_III.csv', 'phase3/coverage_IV.csv']
+        'phase3/cells_V.csv', 'phase3/cells_DS1rev18_tables_III_XIII.csv', 'phase3/coverage_III.csv', 'phase3/coverage_IV.csv',
+        'phase3/coverage_VI_X.csv']
 PROSE = ['README.md', 'CORRECTIONS.md', 'CITATION.cff', 'phase2/README.md', 'phase2/NOTES.md', 'phase2/COVERAGE.md',
          'phase2/CHECKS.md', 'table/COLUMNS.md', 'table/CURRENT.md', 'registration/EDITS.md',
          'registration/REGISTRATION_intake.md', 'intake/witnesses/NOTICE.md', '.github/ISSUE_TEMPLATE/offer_a_witness.md',
@@ -24,7 +25,10 @@ PROSE = ['README.md', 'CORRECTIONS.md', 'CITATION.cff', 'phase2/README.md', 'pha
          'intake/subgraph/README.md', 'phase3/checker_tests/README.md', 'phase3/COVERAGE_III.md',
          'phase3/VERIFICATION_LOG_III.md', 'phase3/checker_tests_III/README.md', 'third_party/circulant-Ramsey/NOTICE.md',
          'third_party/fidytek/NOTICE.md', 'phase3/COVERAGE_IV.md', 'phase3/VERIFICATION_LOG_IV.md',
-         'phase3/checker_tests_IV/README.md', 'phase3/search_IV/README.md']
+         'phase3/checker_tests_IV/README.md', 'phase3/search_IV/README.md', 'phase3/COVERAGE_VI_X.md',
+         'phase3/VERIFICATION_LOG_VI_X.md', 'phase3/checker_tests_VI_X/README.md', 'phase3/search_VI_X/ATTEMPTS.md',
+         'third_party/ramsey-books-wheels/NOTICE.md', 'third_party/wesley-book-ramsey/NOTICE.md',
+         'third_party/google-research/NOTICE.md', 'third_party/lachy-dauth/NOTICE.md']
 BRITISH = re.compile(r'colour|licence|neighbour|labelled|labelling|afterwards|behaviour|favour|honour|centre|'
                      r'organis|recognis|summaris|minimis|maximis|optimis|analyse|stabilis|catalogue|modelling|'
                      r'travelled|whilst|amongst|programme|artefact', re.I)
@@ -35,7 +39,7 @@ CODE = ['phase3/build_IV.py', 'phase3/make_IV.py', 'phase3/fetch_IV.sh', 'phase3
         'phase3/search_IV/er_delete.py', 'intake/subgraph/kst.c', 'intake/subgraph/kst_count.py',
         'intake/subgraph/test_kst.py', 'phase3/build_VI_X.py', 'phase3/graphs_VI_X.py', 'phase3/make_VI_X.py',
         'phase3/fetch_VI_X.sh', 'phase3/run_VI_X_mac.sh', 'phase3/search_VI_X/circ_search.py',
-        'phase3/search_VI_X/sat_search.py', 'intake/subgraph/book.c', 'intake/subgraph/book_count.py',
+        'phase3/search_VI_X/sat_search.py', 'phase3/search_VI_X/run_searches.sh', 'intake/subgraph/book.c', 'intake/subgraph/book_count.py',
         'intake/subgraph/sat_sub.py', 'intake/subgraph/test_book.py', 'intake/subgraph/test_sat.py',
         'intake/subgraph/patterns.py', 'intake/subgraph/check_subgraph_colormat.py', 'intake/subgraph/run_mac.sh']
 
@@ -44,6 +48,12 @@ EDITIONS = ['registration/REGISTRATION_phase1.md', 'registration/REGISTRATION_ph
 PRIVATE = re.compile(r'~/')
 
 bad = []
+# every phase-3 Markdown file and top-level table, and every NOTICE in third_party/, must be in a list above, so that a
+# new file is never left unchecked (a check found one missing on 8 Dec 2026)
+import glob
+for f in sorted(glob.glob('phase3/**/*.md', recursive=True) + glob.glob('phase3/*.csv') + glob.glob('third_party/*/NOTICE.md')):
+    if f not in CRLF + PROSE and f not in EDITIONS:
+        bad.append('%s: in no list of this script' % f)
 for f in CRLF:
     b = open(f, 'rb').read()
     if b.count(b'\n') != b.count(b'\r\n'):

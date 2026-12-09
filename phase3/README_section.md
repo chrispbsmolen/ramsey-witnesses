@@ -23,3 +23,12 @@ Amendment 3), tested against a brute-force count on every graph with up to 8 ver
 Radziszowski and by Wu, Sun and Radziszowski, standard graphs and polarity graphs built here, symmetric Hadamard
 matrices, Steven Van Overberghe's graphs (GPL-3.0), six House of Graphs graphs (not stored) and, for 56 cells for which no
 published construction or file was available here, computer searches (`phase3/search_IV/`), each credited on its row.
+
+The fourth group, Tables VI, VII, VIII, IXa, IXb and X (wheels and books against cycles, wheels against wheels, books
+against books and fans against fans, 8 December 2026), has 204 cells VERIFIED and 8 CITED, in
+`phase3/coverage_VI_X.csv` and `phase3/COVERAGE_VI_X.md`. A color avoiding a book is checked by two new counting programs,
+and a color avoiding a wheel, a fan or a cycle by `subg.c` and a SAT encoding (registration, Amendment 4), all tested
+against a brute-force count on every graph with up to 8 vertices. Witnesses come from disjoint cliques (survey item
+5.18.a), constructions of Lin and Peng, Zhao and Wei and William J. Wesley (CC BY 4.0), strongly regular graphs built
+here, Steven Van Overberghe's graphs (GPL-3.0), a graph of Gweneth McKinley (CC BY 4.0) and, for 28 cells, computer
+searches (`phase3/search_VI_X/`), each credited on its row.

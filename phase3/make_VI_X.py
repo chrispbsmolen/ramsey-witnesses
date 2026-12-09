@@ -29,13 +29,25 @@ TABLES = ("VI", "VII", "VIII", "IXa", "IXb", "X")
 PAGES = {"VI": "Table VI, p.30", "VII": "Table VII, p.31", "VIII": "Table VIII, p.35", "IXa": "Table IXa, p.36",
          "IXb": "Table IXb, p.36", "X": "Table X, p.41"}
 
-# abbreviations printed in the tables, expanded as in the survey (transcription notes)
-ABBR = {"Fal7": "FRS7", "Fal9": "FRS9", "Cal": "ChaRSPS", "Sal1": "ShaXBP", "Sal2": "ShaXB", "Sh1+": "ShaXBP",
-        "Ch1": "ChenCMN", "Ch2": "ChenCNZ", "Z1": "ZhaBC6", "Z2": "ZhaZZ"}
-CAPTION = {  # the letters W, V, L of Tables VIII and IXa, from their captions
-    "VIII": {"W": "We1", "V": "VO, VO1", "L": "LidP"},
-    "IXa": {"W": "We1, We2", "V": "VO, VO1", "L": "LidP, LidMPV"},
-}
+
+
+def expansions(note):
+    """The abbreviations a transcription note expands, as {code: reference}: "Fal9 = FRS9", "Ch1 abbreviates ChenCMN",
+    and the caption letters "W/V/L = [We1, We2]/[VO, VO1]/[LidP, LidMPV]" (or "[VO],[VO1]")."""
+    out = {}
+    for m in re.finditer(r"(\S+) (?:=|abbreviates) ([A-Za-z0-9]+)\b", note):
+        if "/" not in m.group(1):
+            out[m.group(1)] = m.group(2)
+    m = re.search(r"W/V/L = (\S.*?) \(caption\)", note)
+    if m:
+        parts = re.split(r"\]/\[", m.group(1).strip("[]"))
+        if len(parts) != 3:
+            raise SystemExit("STOP: caption expansion not read: " + note)
+        for code, part in zip("WVL", parts):
+            out[code] = ", ".join(x.strip() for x in re.split(r"\],\[|,", part))
+    return out
+
+
 # reference slots printed "..." (or blank): the row's general formula (registration, decision 6), and cells with no
 # reference printed
 SLOT = {
@@ -56,18 +68,13 @@ for _m in range(7, 12):
 for _m in range(9, 12):
     SLOT[("VII", "B3", f"C{_m}")] = ("FRS9", "slot printed '...' or blank, the row's formula 2m-1 (item 4.4.h)")
 
-NOT_BUILT = "the strongly regular graph was not built here from a source read here; CITED for now (Christopher " \
-            "Smolen, 8 Dec 2026)"
-CITED = {
-    ("IXb", "B11", "B11"): "srg(45,22,10,11), Mathon's conference graph: " + NOT_BUILT,
-    ("IXb", "B23", "B26"): "srg(99,48,22,24), the complement of the block graph of a Steiner system S(2,5,45): " + NOT_BUILT,
-    ("IXb", "B34", "B37"): "srg(143,70,33,35), from a quasisymmetric 2-(78,36,30) design: " + NOT_BUILT,
-    ("IXb", "B47", "B50"): "srg(195,96,46,48), from the block graph of a Steiner system S(2,7,91): " + NOT_BUILT,
-    ("IXb", "B46", "B58"): "srg(209,100,45,50): " + NOT_BUILT,
-    ("IXb", "B56", "B56"): "srg(225,112,55,56): " + NOT_BUILT,
-    ("IXb", "B38", "B82"): "srg(243,110,37,60), the Delsarte graph of a ternary [55,5] code: " + NOT_BUILT,
-    ("IXb", "B69", "B71"): "srg(280,135,70,60), the J2 graph: " + NOT_BUILT,
-}
+NOT_BUILT = ("no strongly regular graph with these parameters was built here from a source read here, so the cell is "
+             "CITED for now (Christopher Smolen, 8 Dec 2026)")
+CITED = {(t, g, h): f"srg{p}, " + NOT_BUILT for t, g, h, p in (
+    ("IXb", "B11", "B11", (45, 22, 10, 11)), ("IXb", "B23", "B26", (99, 48, 22, 24)),
+    ("IXb", "B34", "B37", (143, 70, 33, 35)), ("IXb", "B47", "B50", (195, 96, 46, 48)),
+    ("IXb", "B46", "B58", (209, 100, 45, 50)), ("IXb", "B56", "B56", (225, 112, 55, 56)),
+    ("IXb", "B38", "B82", (243, 110, 37, 60)), ("IXb", "B69", "B71", (280, 135, 70, 60)))}
 
 
 def survey_cells():
@@ -88,16 +95,15 @@ def survey_cells():
         elif r["table"] == "IXb":
             ref, how = "NiRo3", "the table's caption (strongly regular graphs, items 5.3.k and 5.3.l)"
         else:
-            parts = []
-            for p in r["refs"].split(";"):
-                if p in CAPTION.get(r["table"], {}):
-                    parts.append(CAPTION[r["table"]][p])
-                else:
-                    parts.append(ABBR.get(p, p))
-            ref = "; ".join(parts)
-            expanded = any(p in ABBR or p in CAPTION.get(r["table"], {}) for p in r["refs"].split(";"))
+            exp = expansions(r["note"])
+            codes = r["refs"].split(";")
+            for c in codes:
+                if len(c) == 1 and c not in exp:   # the caption letters W, V and L
+                    raise SystemExit(f"STOP: {key}: reference {c} is an abbreviation the note does not expand")
+            ref = "; ".join(exp.get(c, c) for c in codes)
             how = "the cell's reference as printed" + (f" ({r['refs'].replace(';', '-')}, expanded as in the "
-                                                     "survey's note or caption)" if expanded else "")
+                                                     "survey's note or caption)" if any(c in exp for c in codes)
+                                                     else "")
         if not ref and key not in SLOT:
             raise SystemExit(f"STOP: no reference for {key}")
         out.append(dict(table=r["table"], G=r["G"], H=r["H"], value=lower, kind=r["kind"], ref=ref,

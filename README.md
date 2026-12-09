@@ -288,6 +288,15 @@ Radziszowski and by Wu, Sun and Radziszowski, standard graphs and polarity graph
 matrices, Steven Van Overberghe's graphs (GPL-3.0), six House of Graphs graphs (not stored) and, for 56 cells for which no
 published construction or file was available here, computer searches (`phase3/search_IV/`), each credited on its row.
 
+The fourth group, Tables VI, VII, VIII, IXa, IXb and X (wheels and books against cycles, wheels against wheels, books
+against books and fans against fans, 8 December 2026), has 204 cells VERIFIED and 8 CITED, in
+`phase3/coverage_VI_X.csv` and `phase3/COVERAGE_VI_X.md`. A color avoiding a book is checked by two new counting programs,
+and a color avoiding a wheel, a fan or a cycle by `subg.c` and a SAT encoding (registration, Amendment 4), all tested
+against a brute-force count on every graph with up to 8 vertices. Witnesses come from disjoint cliques (survey item
+5.18.a), constructions of Lin and Peng, Zhao and Wei and William J. Wesley (CC BY 4.0), strongly regular graphs built
+here, Steven Van Overberghe's graphs (GPL-3.0), a graph of Gweneth McKinley (CC BY 4.0) and, for 28 cells, computer
+searches (`phase3/search_VI_X/`), each credited on its row.
+
 ## Usage
 
 Python 3 with numpy and networkx (`requirements.txt`), a C compiler (`clique.c` is compiled on first use) and,
@@ -374,10 +383,12 @@ with its date and reason, in `CORRECTIONS.md`.
 
 MIT (`LICENSE`) for this repository's own code and text. Third-party files keep their own licenses or terms, recorded
 with them: in `third_party/` the NOTICE file of each folder, in `phase2/witnesses/` the license column of
-`phase2/witnesses/manifest.csv`, in `intake/witnesses/` its `NOTICE.md`, in `phase3/witnesses/III/` and
-`phase3/witnesses/IV/` the NOTICE file in `third_party/` of the witness's source (`circulant-Ramsey` for Van Overberghe's
-graphs, `fidytek` for the Fidytek and Graff datasets, `google-research` for the converted R(3,15) witness), the source
-being named on the witness's row of `phase3/coverage_III.csv` or `phase3/coverage_IV.csv`, and for third-party inputs and copies kept
+`phase2/witnesses/manifest.csv`, in `intake/witnesses/` its `NOTICE.md`, in `phase3/witnesses/III/`,
+`phase3/witnesses/IV/` and `phase3/witnesses/VI_X/` the NOTICE file in `third_party/` of the witness's source
+(`circulant-Ramsey` for Van Overberghe's graphs, `fidytek` for the Fidytek and Graff datasets, `google-research` for the
+converted R(3,15) witness, `ramsey-books-wheels` for McKinley's graph, `wesley-book-ramsey` for Wesley's graphs), the
+source being named on the witness's row of `phase3/coverage_III.csv`, `phase3/coverage_IV.csv` or
+`phase3/coverage_VI_X.csv`, and for third-party inputs and copies kept
 elsewhere in `phase2/` (for example `phase2/witnesses/inputs/` and the files sent by their authors in
 `phase2/scripts_as_run/`) the row or note that uses them, with its credit.
 
