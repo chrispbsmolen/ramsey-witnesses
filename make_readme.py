@@ -6,7 +6,8 @@ ROOT = os.path.dirname(os.path.abspath(__file__)); os.chdir(ROOT)
 S = json.load(open('results/summary.json'))
 led = {r['id']: r for r in csv.DictReader(open('results/ledger.csv'))}
 cov = list(csv.DictReader(open('results/coverage.csv')))
-src = list(csv.DictReader(open('sources/sources.csv')))
+src = list(csv.DictReader(open('sources/sources.csv')))   # the closed phase-1 list (table/closed_inputs.csv)
+src3 = list(csv.DictReader(open('phase3/sources.csv')))   # the phase-3 sources whose files are stored or used
 rd = lambda f: open(f).read().strip() if os.path.exists(f) else '(not run)'
 fmt = lambda x: '{:,}'.format(int(x))
 R = lambda p: 'R(%s)' % p
@@ -37,7 +38,7 @@ def us(t):
     for x, y in AM: t = re.sub(r'(?<![A-Za-z/_.])' + x, y, t)
     return t
 TITLED = ('Neighbourhood counting',)
-src_rows = '\n'.join('| %s | %s | %s | %s |' % (s['name'] if any(t in s['name'] for t in TITLED) else us(s['name']), s['where'], us(s['license found']), us(s['here'])) for s in src)
+src_rows = '\n'.join('| %s | %s | %s | %s |' % (s['name'] if any(t in s['name'] for t in TITLED) else us(s['name']), s['where'], us(s['license found']), us(s['here'])) for s in src + src3)
 by_src = '\n'.join('| %s | %s |' % (k, ', '.join('%s %s' % (kk, vv) for kk, vv in sorted(v.items()))) for k, v in S['ledger_by_source'].items())
 part_rows = '\n'.join('| %s | %s | %s | %s |' % (R(x['parameters']), fmt(x['survey_lower']), fmt(x['claimed']), x['check']) for x in S['partial'])
 with open('table/cells.csv', newline='') as h:
@@ -100,7 +101,9 @@ browser.
 3. To check a graph6 or colormat file yourself (Python 3 with numpy, and a C compiler):
    `python3 verify_ramsey.py g6 FILE k,l` for a graph, or `python3 verify_ramsey.py colormat FILE k1,k2,...` for a
    coloring. `verify_ramsey.py` lists the other formats it reads at its top, and `phase2/check_phase2.py` also reads
-   the `.lengths.gz` files.
+   the `.lengths.gz` files. `verify_ramsey.py` checks cliques only; a witness whose forbidden graphs are not all
+   complete (the phase-3 tables, and intake rows such as R_6(C4)) is checked with
+   `intake/subgraph/check_subgraph_colormat.py`, as `intake/subgraph/README.md` describes.
 
 The current table comes first. The dated sections after it are kept, with their dates added to the headings: the results of 4 November 2026
 (phase 1), and phase 2 (7 to 21 November 2026), which added witnesses, checks and notes for the 105 cells that had no
