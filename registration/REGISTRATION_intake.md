@@ -73,3 +73,11 @@ Christopher Smolen. Each change to the current view is released under a git tag.
 tagged release stays as the dated snapshot.
 
 Approval: Christopher, with his OK of the push that first publishes this file.
+
+## Amendment 1 (9 Dec 2026)
+Approved by Christopher Smolen, 9 Dec 2026 09:57 Chicago, before any witness under it was checked on the Mac (a trial
+run in a workspace came first).
+A witness for a cell whose forbidden graphs are not all complete is checked the way phase 3 checks it
+(`registration/REGISTRATION_phase3.md`, "Verification protocol", with its Amendments 2 to 4). Two independent exact
+checkers run on every color, and every color gets a planted copy and a one-vertex-larger control. `verify_ramsey.py`
+checks cliques only and is not run on those colors. Everything else in this registration is unchanged.
