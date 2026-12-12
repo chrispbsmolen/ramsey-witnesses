@@ -142,7 +142,7 @@ def main():
             continue
         if c["table"] == "XIII" and (k, m) == (6, 4):
             rows.append(dict(base, label="SAME AS INTAKE CELL", **empty,
-                             notes="no file for the survey's 34 [Ex22] was found here; table/cells.csv row "
+                             notes="the construction behind the survey's 34 [Ex22] was not looked up here; table/cells.csv row "
                                    "\"C4,C4,C4,C4,C4,C4\" holds a checked witness on 36 vertices (R6(C4) >= 37, "
                                    "intake 2026-12-09, GitHub issue #5)"))
             continue
@@ -176,7 +176,7 @@ def main():
     from collections import Counter
     cnt = Counter((r["table"], r["label"]) for r in rows)
     with open(os.path.join(HERE, "COVERAGE_XII_XIII.md"), "w", encoding="utf-8") as f:
-        f.write("# Phase 3 coverage, Tables XII and XIII (9 December 2026)\n\n")
+        f.write("# Phase 3 coverage, Tables XII and XIII (9 to 12 December 2026)\n\n")
         f.write("Every cell of the survey's Tables XII and XIII (DS1 rev. 18, pp.61-62) with a lower side, and the three "
                 "values printed in Table XII's general-results column. General formulas are not cells. Cells that are "
                 "rows elsewhere point there and are not counted twice. The full rows, with sources and pages, are in "

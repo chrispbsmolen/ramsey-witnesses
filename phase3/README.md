@@ -8,7 +8,8 @@ coloring of the edges of K_n in two colors, with no copy of G in the first color
 (a copy is a subgraph, not necessarily induced). Phase 3 builds and checks these colorings in the order set in
 `registration/REGISTRATION_phase3.md`. Each group of tables is published on its own. The first group is Tables Va
 (paths and cycles) and Vb (cycles against complete graphs), described from here to the second group's section. The
-second group, Tables IIIa and IIIb, and the third, Tables IVa, IVb and IVc, have their own sections and files below.
+second group, Tables IIIa and IIIb, the third, Tables IVa, IVb and IVc, the fourth, Tables VI to X, and the fifth,
+Tables XII and XIII, have their own sections and files below.
 
 ## What is here (first group)
 
@@ -324,3 +325,62 @@ each file to whoever made it.
   complete a copy. A copy of the pattern minus one vertex is found in color c, and the new vertex is joined to the
   images of that vertex's neighbors (for a book, to the two ends of an edge with n - 1 common neighbors). Every color of
   every witness has this control.
+
+# Fifth group, Tables XII and XIII (9 to 12 December 2026)
+
+Table XII (survey p.61) gives R(Cm, Cn, Ck) in three colors, and Table XIII (p.62) gives Rk(Cm) for k colors. Their files
+are `coverage_XII_XIII.csv` and `COVERAGE_XII_XIII.md` (one row per cell), `witnesses/XII_XIII/`, the check records
+`../intake/checks/2026-12-09_phase3_XII*/` and `../intake/checks/2026-12-09_phase3_XIII*/`, `build_XII_XIII.py` (every
+witness, with its source and page), `controls_XII_XIII.py`, `search_XII_XIII/` (the computer searches), `make_XII_XIII.py`,
+`run_XII_XIII_mac.sh`, `checker_tests_XII_XIII/` and `VERIFICATION_LOG_XII_XIII.md`.
+
+## Tables XII and XIII
+
+- **Table XII, 34 cells VERIFIED**, that is the table's 32 cells and the three values R(C4,C4,Ck), k = 8, 9, 10, printed in
+  its general-results column, less R(C3,C3,C3), which is a classical cell.
+  - 20 use small constructions built here and checked here. 9 blow up K4, 8 put two cliques with added vertices side
+    by side, and 3 blow up the pentagon coloring of K5. They are not taken from the cited papers. Tse3, LidP and We3
+    print no colorings for these cells, and no open copy of SunYWLX was found. Rao's thesis prints a coloring of K12
+    found by computer for (C3,C4,C5) (p.31); it was checked here and is cited on that row but not stored, since the
+    thesis carries no license. Each row describes its coloring.
+  - 2 use the coloring printed by Yang and Rowlinson (JCMCC 11, Table 4, p.216, CC BY 4.0,
+    `third_party/yang-rowlinson-jcmcc-11/`) for (C5,C5,C5) and by Faudree, Schelten and Schiermeyer (Discussiones
+    Mathematicae Graph Theory 23, Example 1, p.142) for (C5,C5,C5) and (C7,C7,C7), built here.
+  - 6 use the colorings printed in Figures 2.1, 2.2 and 2.3 of Sun, Yang, Lin and Zheng (Ars Combinatoria 84, pp.3-11,
+    CC BY 4.0, `third_party/sun-ars-combinatoria-84/`), transcribed here.
+  - 1 (R(C6,C6,C6)) uses Lemma 2 of Sun, Yang, Jiang, Lin and Shi (Ars Combinatoria 84, pp.333-343, CC BY 4.0), the
+    coloring of K11 of their Figure 3, built here.
+  - 1 (R(C8,C8,C8)) uses Theorem 2 of Dzido, Nowik and Szuca (Electronic Journal of Combinatorics 12, #N13), built here.
+  - 1 (R(C3,C3,C4)) uses the coloring of K16 in the proof of Theorem 1 of Exoo and Reynolds (Discrete Mathematics 71,
+    p.122), built here.
+  - 1 (R(C4,C4,C4)) uses the coloring of Lazebnik and Woldar (Journal of Combinatorial Theory B 79, Theorem 1, p.175)
+    with q = 3. The survey credits the cell to BiaS, which was not read here, and in item 6.3.2.b credits the bound
+    k^2 + 2 for odd prime powers k to Lazebnik and Woldar.
+  - 2 were found here by a SAT search (`search_XII_XIII/`), for the
+    cells (C3,C4,C4) and (C4,C6,C6). No open copy of Schu was found, and Tse3 says that its colorings are available from
+    the author. Each is credited "found here by computer search", and the bound stays credited to the survey's
+    reference.
+- **Table XIII, 12 cells VERIFIED.** 6 (C5 and C7 for k = 4, 5, 6) use the doubling construction behind the lower bound
+  that the survey's item 6.3.2.l states and credits to Bondy and Erdos (built here; their paper states the bound on
+  p.53 without describing a construction), 4 (C6 and C8 for k = 4, 5) use
+  Lemmas 1 and 2 of Sun, Yang, Jiang, Lin and Shi, 1 (C4 for k = 4) uses the coloring of Theorem 4 of Lazebnik and
+  Mubayi (Advances in Applied Mathematics 28, pp.547-549) with q = 4, and 1 (C4 for k = 5) uses Lazebnik and Woldar's
+  coloring with q = 5. The largest witness has 192 vertices.
+- **11 cells are rows elsewhere** and are not counted twice. R(C3,C3,C3) and the four C3 cells of Table XIII are the
+  classical cells Rk(3) of `table/cells.csv`. The five k = 3 cells of Table XIII are the diagonal cells of Table XII.
+  R6(C4) is the cell `C4,C4,C4,C4,C4,C4` of `table/cells.csv`, entered by intake on 9 December 2026 with a witness on 36
+  vertices; the construction behind the survey's 34 [Ex22] was not looked up here.
+- Table XIII prints no references. Its rows take them from item 6.3.2.a (pp.62-63) and, where that item points there,
+  from items 6.3.2.e, 6.3.2.f and 6.3.2.l. `survey_ref_from` on each row says which.
+
+## How a color is checked here (Tables XII and XIII)
+
+- A color avoiding C3 is checked by `clique.c` and `gen0`. A color avoiding a cycle other
+  than C3 is checked by `subg.c` and `sat_sub.py`. For an odd cycle in a color that is bipartite, `bipartite.c` and
+  `bipartite.py` are the two checkers (registration, Amendment 5), since an odd cycle cannot occur in a bipartite graph;
+  in a trial, the 7-cycle search of `subg.c` had no answer after 170 s on the top color of the 96-vertex witness. Both
+  programs were tested against a brute-force reference on every graph with up to 8 vertices
+  (`checker_tests_XII_XIII/`).
+- Planted copies are found in every color, as for the other tables. In the one-vertex-larger control the new vertex is
+  joined in color c to the two ends of a path on m - 1 vertices of color c, which closes a cycle of length m
+  (`controls_XII_XIII.py`).

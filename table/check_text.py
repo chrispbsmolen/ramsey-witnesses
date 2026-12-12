@@ -17,7 +17,7 @@ CRLF = ['phase2/coverage.csv', 'phase2/witnesses/manifest.csv', 'phase2/checks/l
         'results/coverage.csv', 'table/register.csv', 'table/cells.csv', 'table/claims.csv', 'table/intake.csv',
         'table/closed_inputs.csv', 'table/phase2_entered.csv', 'phase3/coverage.csv',
         'phase3/cells_V.csv', 'phase3/cells_DS1rev18_tables_III_XIII.csv', 'phase3/coverage_III.csv', 'phase3/coverage_IV.csv',
-        'phase3/coverage_VI_X.csv']
+        'phase3/coverage_VI_X.csv', 'phase3/coverage_XII_XIII.csv']
 PROSE = ['README.md', 'CORRECTIONS.md', 'CITATION.cff', 'phase2/README.md', 'phase2/NOTES.md', 'phase2/COVERAGE.md',
          'phase2/CHECKS.md', 'table/COLUMNS.md', 'table/CURRENT.md', 'registration/README.md',
          'registration/REGISTRATION_intake.md', 'intake/witnesses/NOTICE.md', '.github/ISSUE_TEMPLATE/offer_a_witness.md',
@@ -28,7 +28,10 @@ PROSE = ['README.md', 'CORRECTIONS.md', 'CITATION.cff', 'phase2/README.md', 'pha
          'phase3/checker_tests_IV/README.md', 'phase3/search_IV/README.md', 'phase3/COVERAGE_VI_X.md',
          'phase3/VERIFICATION_LOG_VI_X.md', 'phase3/checker_tests_VI_X/README.md', 'phase3/search_VI_X/ATTEMPTS.md', 'phase3/sources.csv', 'third_party/apache-2.0/NOTICE.md',
          'third_party/ramsey-books-wheels/NOTICE.md', 'third_party/wesley-book-ramsey/NOTICE.md',
-         'third_party/google-research/NOTICE.md', 'third_party/lachy-dauth/NOTICE.md']
+         'third_party/google-research/NOTICE.md', 'third_party/lachy-dauth/NOTICE.md', 'phase3/COVERAGE_XII_XIII.md',
+         'phase3/VERIFICATION_LOG_XII_XIII.md', 'phase3/checker_tests_XII_XIII/README.md', 'phase3/search_XII_XIII/README.md',
+         'third_party/sun-ars-combinatoria-84/NOTICE.md',
+         'third_party/yang-rowlinson-jcmcc-11/NOTICE.md']
 BRITISH = re.compile(r'colour|licence|neighbour|labelled|labelling|afterwards|behaviour|favour|honour|centre|'
                      r'organis|recognis|summaris|minimis|maximis|optimis|analyse|stabilis|catalogue|modelling|'
                      r'travelled|whilst|amongst|programme|artefact', re.I)
@@ -42,7 +45,10 @@ CODE = ['phase3/build_IV.py', 'phase3/make_IV.py', 'phase3/fetch_IV.sh', 'phase3
         'phase3/search_VI_X/sat_search.py', 'phase3/search_VI_X/run_searches.sh', 'intake/checks/2026-12-09_kirtchakov_R6_C4_n36/convert.py',
         'intake/checks/2026-12-09_kirtchakov_R6_C4_n36/canon.py', 'intake/checks/2026-12-09_kirtchakov_R6_C4_n36/run_check.sh', 'intake/subgraph/book.c', 'intake/subgraph/book_count.py',
         'intake/subgraph/sat_sub.py', 'intake/subgraph/test_book.py', 'intake/subgraph/test_sat.py',
-        'intake/subgraph/patterns.py', 'intake/subgraph/check_subgraph_colormat.py', 'intake/subgraph/run_mac.sh']
+        'intake/subgraph/patterns.py', 'intake/subgraph/check_subgraph_colormat.py', 'intake/subgraph/run_mac.sh',
+        'intake/subgraph/bipartite.c', 'intake/subgraph/bipartite.py', 'intake/subgraph/test_bipartite.py',
+        'phase3/build_XII_XIII.py', 'phase3/controls_XII_XIII.py', 'phase3/make_XII_XIII.py', 'phase3/run_XII_XIII_mac.sh',
+        'phase3/search_XII_XIII/search_sat.py']
 
 EDITIONS = ['registration/REGISTRATION_phase1.md', 'registration/REGISTRATION_phase2.md',
             'registration/REGISTRATION_phase3.md']

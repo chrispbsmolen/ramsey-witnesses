@@ -1,0 +1,10 @@
+n=1: 1 graphs, 1 bipartite, all agree so far: True
+n=2: 2 graphs, 2 bipartite, all agree so far: True
+n=3: 4 graphs, 3 bipartite, all agree so far: True
+n=4: 11 graphs, 7 bipartite, all agree so far: True
+n=5: 34 graphs, 13 bipartite, all agree so far: True
+n=6: 156 graphs, 35 bipartite, all agree so far: True
+n=7: 1044 graphs, 88 bipartite, all agree so far: True
+n=8: 12346 graphs, 303 bipartite, all agree so far: True
+graphs 13598, failures 0
+TEST bipartite: PASS

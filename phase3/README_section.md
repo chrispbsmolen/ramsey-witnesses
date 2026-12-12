@@ -32,3 +32,16 @@ against a brute-force count on every graph with up to 8 vertices. Witnesses come
 5.18.a), constructions of Lin and Peng, Zhao and Wei and William J. Wesley (CC BY 4.0), strongly regular graphs built
 here, Steven Van Overberghe's graphs (GPL-3.0), a graph of Gweneth McKinley (CC BY 4.0) and, for 28 cells, computer
 searches (`phase3/search_VI_X/`), each credited on its row.
+
+The fifth group, Tables XII and XIII (three-color cycle numbers R(Cm,Cn,Ck) and multicolor cycle numbers Rk(Cm), 9 to
+12 December 2026), has 46 cells VERIFIED, in `phase3/coverage_XII_XIII.csv` and `phase3/COVERAGE_XII_XIII.md`. Eleven
+more cells of these tables are rows elsewhere and are not counted twice. The C3 cells are the classical cells Rk(3), the
+k = 3 cells of Table XIII are the diagonal cells of Table XII, and R6(C4) is the cell entered by intake. A color
+avoiding C3 is checked by `clique.c` and `gen0`. A color avoiding a longer cycle is checked
+by `subg.c` and the SAT encoding, and an odd cycle in a bipartite color by two bipartiteness tests (registration,
+Amendment 5). These last four programs were tested against a brute-force count on every graph with up to 8 vertices.
+Witnesses come from the colorings printed by Sun, Yang, Lin and Zheng and the construction of Sun, Yang, Jiang, Lin and
+Shi (both CC BY 4.0), the coloring printed by Yang and Rowlinson (CC BY 4.0), the example of Faudree, Schelten and Schiermeyer,
+the constructions of Dzido, Nowik and Szuca, of Exoo and Reynolds, of Lazebnik and Woldar and of Lazebnik and Mubayi,
+the doubling construction behind the survey's item 6.3.2.l, blow-ups of small colorings, two copies of a clique with
+added vertices and, for 2 cells, computer searches (`phase3/search_XII_XIII/`), each credited on its row.

@@ -300,6 +300,19 @@ against a brute-force count on every graph with up to 8 vertices. Witnesses come
 here, Steven Van Overberghe's graphs (GPL-3.0), a graph of Gweneth McKinley (CC BY 4.0) and, for 28 cells, computer
 searches (`phase3/search_VI_X/`), each credited on its row.
 
+The fifth group, Tables XII and XIII (three-color cycle numbers R(Cm,Cn,Ck) and multicolor cycle numbers Rk(Cm), 9 to
+12 December 2026), has 46 cells VERIFIED, in `phase3/coverage_XII_XIII.csv` and `phase3/COVERAGE_XII_XIII.md`. Eleven
+more cells of these tables are rows elsewhere and are not counted twice. The C3 cells are the classical cells Rk(3), the
+k = 3 cells of Table XIII are the diagonal cells of Table XII, and R6(C4) is the cell entered by intake. A color
+avoiding C3 is checked by `clique.c` and `gen0`. A color avoiding a longer cycle is checked
+by `subg.c` and the SAT encoding, and an odd cycle in a bipartite color by two bipartiteness tests (registration,
+Amendment 5). These last four programs were tested against a brute-force count on every graph with up to 8 vertices.
+Witnesses come from the colorings printed by Sun, Yang, Lin and Zheng and the construction of Sun, Yang, Jiang, Lin and
+Shi (both CC BY 4.0), the coloring printed by Yang and Rowlinson (CC BY 4.0), the example of Faudree, Schelten and Schiermeyer,
+the constructions of Dzido, Nowik and Szuca, of Exoo and Reynolds, of Lazebnik and Woldar and of Lazebnik and Mubayi,
+the doubling construction behind the survey's item 6.3.2.l, blow-ups of small colorings, two copies of a clique with
+added vertices and, for 2 cells, computer searches (`phase3/search_XII_XIII/`), each credited on its row.
+
 ## Usage
 
 Python 3 with numpy and networkx (`requirements.txt`), a C compiler (`clique.c` is compiled on first use) and,
@@ -344,9 +357,13 @@ the large AlphaEvolve witnesses on a separate machine.
 | Robert Fidytek and Grzegorz Graff, datasets of coloring types (K4-e,Km-e;n) and (K4,Km-e;n) | https://doi.org/10.34808/w6ma-y715, https://doi.org/10.34808/nsea-xb70 | CC BY 4.0 (both dataset pages) | phase3/witnesses/III: three graphs as color matrices (third_party/fidytek/NOTICE.md) |
 | William J. Wesley, Lower Bounds for Book Ramsey Numbers, arXiv:2410.03625v2 | https://arxiv.org/abs/2410.03625v2 | CC BY 4.0 (the arXiv page) | phase3/witnesses/VI_X: three adjacency matrices of Appendix A as color matrices, and graphs built here from its Appendix A and Theorem 2 (third_party/wesley-book-ramsey/NOTICE.md) |
 | Gweneth McKinley, ramsey-books-wheels | https://github.com/gwen-mckinley/ramsey-books-wheels (commit a4809717b5d3c0083292c72e83fdbfbb22092d15) | CC BY 4.0 (LICENSE.md) | phase3/witnesses/VI_X: the R(B3,B7) graph as a color matrix (third_party/ramsey-books-wheels/NOTICE.md) |
+| Sun Yongqi, Yang Yuansheng, Lin Xiaohui, Zheng Wenping, On the Three Color Ramsey Numbers R(Cm,C4,C4), Ars Combin. 84 (2007) 3-11 | https://combinatorialpress.com/ars-articles/volume-084-ars-articles/on-the-three-color-ramsey-numbers-r-c_m-c_4-c_4/ | CC BY 4.0 (the article page) | phase3/witnesses/XII_XIII: the colorings of Figures 2.1, 2.2 and 2.3 transcribed as color matrices (third_party/sun-ars-combinatoria-84/NOTICE.md) |
+| Sun Yongqi, Yang Yuansheng, Jiang Baoqi, Lin Xiaohui, Shi Lei, On Multicolor Ramsey Numbers for Even Cycles in Graphs, Ars Combin. 84 (2007) 333-343 | https://combinatorialpress.com/ars-articles/volume-084-ars-articles/on-multicolor-ramsey-numbers-for-even-cycles-in-graphs/ | CC BY 4.0 (the article page) | phase3/witnesses/XII_XIII: colorings built here from its Lemmas 1 and 2 (third_party/sun-ars-combinatoria-84/NOTICE.md) |
+| Yang Yuansheng, Peter Rowlinson, On The Third Ramsey Numbers of Graphs with Five Edges, J. Combin. Math. Combin. Comput. 11 (1992) 213-222 | https://combinatorialpress.com/jcmcc-articles/volume-011/on-the-third-ramsey-numbers-of-graphs-with-five-edges/ | CC BY 4.0 (the article page) | phase3/witnesses/XII_XIII: the coloring of its Table 4, k = 2, built here (third_party/yang-rowlinson-jcmcc-11/NOTICE.md) |
 
 Files of the other sources are identified by URL and SHA-256 in `sources/manifest.csv`, or, for the phase 3 sources
-that are fetched and not stored, in `phase3/fetch_*.sh` and `phase3/build_*.py`, and are not redistributed. The survey and the papers are not included.
+that are fetched and not stored, in `phase3/fetch_*.sh` and `phase3/build_*.py`, or, for the sources read for Tables XII
+and XIII, in `phase3/VERIFICATION_LOG_XII_XIII.md`, and are not redistributed. The survey and the papers are not included.
 
 The phase-2 witness files are listed with their source, page or table, license or credit in
 `phase2/witnesses/manifest.csv` and `phase2/coverage.csv`. They use the constructions and data of:
@@ -389,11 +406,13 @@ with its date and reason, in `CORRECTIONS.md`.
 MIT (`LICENSE`) for this repository's own code and text. Third-party files keep their own licenses or terms, recorded
 with them: in `third_party/` the NOTICE file of each folder, in `phase2/witnesses/` the license column of
 `phase2/witnesses/manifest.csv`, in `intake/witnesses/` its `NOTICE.md`, in `phase3/witnesses/III/`,
-`phase3/witnesses/IV/` and `phase3/witnesses/VI_X/` the NOTICE file in `third_party/` of the witness's source
-(`circulant-Ramsey` for Van Overberghe's graphs, `fidytek` for the Fidytek and Graff datasets, `google-research` for the
-converted R(3,15) witness, `ramsey-books-wheels` for McKinley's graph, `wesley-book-ramsey` for Wesley's graphs), the
-source being named on the witness's row of `phase3/coverage_III.csv`, `phase3/coverage_IV.csv` or
-`phase3/coverage_VI_X.csv`, and for third-party inputs and copies kept
+`phase3/witnesses/IV/`, `phase3/witnesses/VI_X/` and `phase3/witnesses/XII_XIII/` the NOTICE file in `third_party/` of
+the witness's source (`circulant-Ramsey` for Van Overberghe's graphs, `fidytek` for the Fidytek and Graff datasets,
+`google-research` for the converted R(3,15) witness, `ramsey-books-wheels` for McKinley's graph, `wesley-book-ramsey` for
+Wesley's graphs, `sun-ars-combinatoria-84` for the colorings from the two papers of Sun and coauthors,
+`yang-rowlinson-jcmcc-11` for the coloring from Yang and Rowlinson), the source being
+named on the witness's row of `phase3/coverage_III.csv`, `phase3/coverage_IV.csv`, `phase3/coverage_VI_X.csv` or
+`phase3/coverage_XII_XIII.csv`, and for third-party inputs and copies kept
 elsewhere in `phase2/` (for example `phase2/witnesses/inputs/` and the files sent by their authors in
 `phase2/scripts_as_run/`) the row or note that uses them, with its credit.
 

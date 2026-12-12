@@ -231,7 +231,8 @@ the large AlphaEvolve witnesses on a separate machine.
 {src_rows}
 
 Files of the other sources are identified by URL and SHA-256 in `sources/manifest.csv`, or, for the phase 3 sources
-that are fetched and not stored, in `phase3/fetch_*.sh` and `phase3/build_*.py`, and are not redistributed. The survey and the papers are not included.
+that are fetched and not stored, in `phase3/fetch_*.sh` and `phase3/build_*.py`, or, for the sources read for Tables XII
+and XIII, in `phase3/VERIFICATION_LOG_XII_XIII.md`, and are not redistributed. The survey and the papers are not included.
 
 The phase-2 witness files are listed with their source, page or table, license or credit in
 `phase2/witnesses/manifest.csv` and `phase2/coverage.csv`. They use the constructions and data of:
@@ -274,11 +275,13 @@ with its date and reason, in `CORRECTIONS.md`.
 MIT (`LICENSE`) for this repository's own code and text. Third-party files keep their own licenses or terms, recorded
 with them: in `third_party/` the NOTICE file of each folder, in `phase2/witnesses/` the license column of
 `phase2/witnesses/manifest.csv`, in `intake/witnesses/` its `NOTICE.md`, in `phase3/witnesses/III/`,
-`phase3/witnesses/IV/` and `phase3/witnesses/VI_X/` the NOTICE file in `third_party/` of the witness's source
-(`circulant-Ramsey` for Van Overberghe's graphs, `fidytek` for the Fidytek and Graff datasets, `google-research` for the
-converted R(3,15) witness, `ramsey-books-wheels` for McKinley's graph, `wesley-book-ramsey` for Wesley's graphs), the
-source being named on the witness's row of `phase3/coverage_III.csv`, `phase3/coverage_IV.csv` or
-`phase3/coverage_VI_X.csv`, and for third-party inputs and copies kept
+`phase3/witnesses/IV/`, `phase3/witnesses/VI_X/` and `phase3/witnesses/XII_XIII/` the NOTICE file in `third_party/` of
+the witness's source (`circulant-Ramsey` for Van Overberghe's graphs, `fidytek` for the Fidytek and Graff datasets,
+`google-research` for the converted R(3,15) witness, `ramsey-books-wheels` for McKinley's graph, `wesley-book-ramsey` for
+Wesley's graphs, `sun-ars-combinatoria-84` for the colorings from the two papers of Sun and coauthors,
+`yang-rowlinson-jcmcc-11` for the coloring from Yang and Rowlinson), the source being
+named on the witness's row of `phase3/coverage_III.csv`, `phase3/coverage_IV.csv`, `phase3/coverage_VI_X.csv` or
+`phase3/coverage_XII_XIII.csv`, and for third-party inputs and copies kept
 elsewhere in `phase2/` (for example `phase2/witnesses/inputs/` and the files sent by their authors in
 `phase2/scripts_as_run/`) the row or note that uses them, with its credit.
 

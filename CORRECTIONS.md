@@ -3,6 +3,13 @@
 One entry per change: date, what changed, why, and who asked (with their agreement to be named). Requests go to a
 GitHub issue or to chrispbsmolen@gmail.com.
 
+## 12 December 2026
+
+- `intake/checks/2026-12-09_kirtchakov_R6_C4_n36/canon.py`, published with the update of 9 December 2026 (tag
+  table-2026-12-09), says in its docstring that its function `canonical_hash` was "copied from there unchanged" from
+  `intake/check_colormat.py`. The code of the function is the same, line for line, but the copy leaves out that
+  function's docstring. The file is part of a check record and is kept as it was. Found by an independent audit.
+
 ## 9 December 2026
 
 - `sources/sources.csv` is a closed phase-1 record, pinned by SHA-256 in `table/closed_inputs.csv`. The update of
