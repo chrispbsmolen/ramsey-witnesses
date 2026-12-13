@@ -48,6 +48,84 @@ tcur = open('table/CURRENT.md').read()
 tabove = tcur.split("## Checked witnesses above the survey's table\n\n")[1].split('\n\n')[0]
 with open('table/intake.csv', newline='') as h:
     tint = collections.Counter(r['decision'] for r in csv.DictReader(h))
+
+# Summary by table of the survey. SURVEY_TABLES is the list of the survey's tables (revision 18), in its order.
+# The classical cells are counted from table/cells.csv (column survey_tables, as written there), the other tables
+# from the column label of the five phase3/coverage*.csv files.
+SURVEY_TABLES = ['Ia', 'Ib', 'IIa', 'IIb', 'IIc', 'IIIa', 'IIIb', 'IVa', 'IVb', 'IVc', 'Va', 'Vb', 'VI', 'VII', 'VIII',
+                 'IXa', 'IXb', 'X', 'XIa', 'XIb', 'XII', 'XIII']
+T_STATUS = ['survey value: witness checked by two checkers', 'survey value: witness checked by one checker',
+            'survey value: no checked witness', 'no survey value']
+T_ORDER = ['Ia', 'IIa', 'IIa/Ia', 'IIb', 'IIc', 'IIc/Ia', 'XIa', 'XIb', 'XIII', 'text', '']
+assert set(c['survey_tables'] for c in tcells) == set(T_ORDER) and set(c['status_now'] for c in tcells) == set(T_STATUS)
+sum1 = ['| `survey_tables` | cells | witness checked by two independent checkers | witness checked by one checker '
+        '| no witness checked here | no survey value |', '|---|---|---|---|---|---|']
+for t in T_ORDER:
+    here = [c for c in tcells if c['survey_tables'] == t]
+    sum1.append('| %s | %d | %s |' % (t or '(blank)', len(here),
+                                      ' | '.join(str(sum(1 for c in here if c['status_now'] == s)) for s in T_STATUS)))
+sum1.append('| all | %d | %s |' % (len(tcells), ' | '.join(str(tcount[s]) for s in T_STATUS)))
+P3_FILES = ['phase3/coverage_III.csv', 'phase3/coverage_IV.csv', 'phase3/coverage.csv', 'phase3/coverage_VI_X.csv',
+            'phase3/coverage_XII_XIII.csv']
+P3_LABELS = ['VERIFIED', 'CITED', 'CONJECTURE']
+p3 = []
+for f in P3_FILES:
+    with open(f, newline='') as h:
+        p3 += [dict(r, file=f) for r in csv.DictReader(h)]
+assert all(r['label'] in P3_LABELS or r['label'].startswith('SAME AS ') for r in p3)
+p3_tables = [t for t in SURVEY_TABLES if any(r['table'] == t for r in p3)]
+assert set(r['table'] for r in p3) == set(p3_tables) and p3_tables == SURVEY_TABLES[5:18] + ['XII', 'XIII']
+# every table of the survey except Ib has rows in table/cells.csv, in the phase-3 files, or in both
+t_named = set(x for c in tcells for x in c['survey_tables'].split('/')) - {'', 'text'}
+assert t_named | set(p3_tables) == set(SURVEY_TABLES) - {'Ib'}
+# rows of the second table that point to a row counted elsewhere
+cell_keys = set(c['cell'] for c in tcells)
+n_first = n_xii = 0
+for r in p3:
+    if r['label'] in ('SAME AS CLASSICAL CELL', 'SAME AS INTAKE CELL'):
+        m = re.search(r'table/cells\.csv row "([^"]+)"', r['notes'])
+        assert m and m.group(1) in cell_keys, r
+        n_first += 1
+    elif r['label'] == 'SAME AS TABLE XII CELL':
+        assert r['table'] == 'XIII' and any(x['table'] == 'XII' and x['cycles'] == r['cycles'] for x in p3), r
+        n_xii += 1
+    else:
+        assert not r['label'].startswith('SAME AS '), r
+# The rows of the phase-3 files are compared with the transcription of the survey's entries. Every entry with a
+# lower side (an exact value or a lower bound) has a row, and no entry with an upper bound only and no formula has one.
+with open('phase3/cells_DS1rev18_tables_III_XIII.csv', newline='') as h:
+    tr = list(csv.DictReader(h))
+assert set(r['kind'] for r in tr) == {'exact', 'bounds', 'formula'} and set(r['table'] for r in tr) == set(p3_tables)
+def tr_key(r):
+    if r['table'] == 'XIII':
+        m = re.match(r'(\d+) colors, (C\d+)$', r['G'])
+        return (r['table'], ','.join([m.group(2)] * int(m.group(1))))
+    if r['table'] == 'XII':
+        return (r['table'], r['G'])
+    return (r['table'], r['G'] + ',' + r['H'])
+def p3_key(r):
+    return (r['table'], r['cycles'] if r.get('cycles') else r['G'] + ',' + r['H'])
+tr_lower = [r for r in tr if r['kind'] == 'exact' or (r['kind'] == 'bounds' and r['lower'].strip())]
+tr_upper = [r for r in tr if r['kind'] == 'bounds' and not r['lower'].strip()]
+tr_formula = [r for r in tr if r['kind'] == 'formula']
+assert all(r['upper'].strip() for r in tr_upper)
+assert len(set(tr_key(r) for r in tr_lower)) == len(tr_lower)
+assert set(tr_key(r) for r in tr_lower) == set(p3_key(r) for r in p3)
+assert not (set(tr_key(r) for r in tr_upper + tr_formula) & set(p3_key(r) for r in p3))
+n_lower, n_upper, n_formula = len(tr_lower), len(tr_upper), len(tr_formula)
+def p3row(name, rows, files):
+    return '| %s | %d | %s | %d | %s |' % (
+        name, len(rows), ' | '.join(str(sum(1 for r in rows if r['label'] == l)) for l in P3_LABELS),
+        sum(1 for r in rows if r['label'].startswith('SAME AS ')), files)
+sum3 = ['| survey table | rows | VERIFIED | CITED | CONJECTURE | a label that begins SAME AS | file |',
+        '|---|---|---|---|---|---|---|']
+for t in p3_tables:
+    rows = [r for r in p3 if r['table'] == t]
+    files = sorted(set(r['file'] for r in rows))
+    assert len(files) == 1
+    sum3.append(p3row(t, rows, '`%s`' % files[0]))
+sum3.append(p3row('all', p3, ''))
+
 current = '\n'.join([
     '## Current table', '',
     '`table/` holds one table of record: the phase-1 results of 4 November 2026, phase 2',
@@ -57,13 +135,24 @@ current = '\n'.join([
     'each is entered when its file has been fetched at a fixed address and checked here. It is',
     'written by `table/make_register.py` and checked by',
     '`table/check_register.py`, and its columns are described in `table/COLUMNS.md`. Each row says exactly what was',
-    'checked and how. The word VERIFIED is used only with the meaning a registration gives it (`registration/`): in the',
-    'dated sections below, and in the columns of the table that copy a phase label unchanged.', '',
+    'checked and how. The word VERIFIED is used only with the meaning a registration gives it (`registration/`). It',
+    'stands in the dated sections below, in the count of phase-3 labels in this section, and in the columns of the',
+    'table that copy a phase label unchanged.', '',
     '| survey value (revision 18) | cells |', '|---|---|',
     '| witness checked by two independent checkers | %d |' % tcount['survey value: witness checked by two checkers'],
     '| witness checked by one checker | %d |' % tcount['survey value: witness checked by one checker'],
     '| no witness checked here | %d |' % tcount['survey value: no checked witness'],
     '| no survey value | %d |' % tcount['no survey value'], '',
+    'The survey (revision 18) numbers its tables ' + ', '.join(SURVEY_TABLES[:12]) + ',',
+    ', '.join(SURVEY_TABLES[12:-1]) + ' and ' + SURVEY_TABLES[-1] + '.',
+    'Table Ib gives upper bounds and is not counted below. Every other table has rows in `table/cells.csv` or in the',
+    'five `phase3/coverage*.csv` files, counted in the two tables below. The first counts the %d cells above by the' % len(tcells),
+    'column `survey_tables` of `table/cells.csv`, as written there. The second counts the rows of the five',
+    '`phase3/coverage*.csv` files (Tables IIIa to X, XII and XIII, phase 3, described below) by their column `label`.',
+    'The two tables are not to be added. In the second, the %d rows labeled SAME AS CLASSICAL CELL or SAME AS INTAKE' % n_first,
+    'CELL each point to a row of `table/cells.csv`, and the %d labeled SAME AS TABLE XII CELL each point to a row of' % n_xii,
+    'Table XII.', '',
+    '\n'.join(sum1), '', '\n'.join(sum3), '',
     "Checked witnesses that give more than the survey's table:", '', tabove, '',
     'Intake: %d accepted, %d pending, %d recorded as claims with no file checked here'
     % (tint['accepted'], tint['pending'], tint['noted']) + ' (`table/CURRENT.md`). To offer a witness, open a GitHub issue',
@@ -93,7 +182,10 @@ browser.
 1. Find the Ramsey number in `table/register.csv`, which has one row for every witness file listed here: the number
    (column `cell`), the bound it gives, the file or its address, and who made it. GitHub shows it as a table you can search.
    `table/CURRENT.md` and the current table below summarize where each number stands, and `table/cells.csv` has one
-   row for each lower bound in the survey.
+   row for each number it covers. The five `phase3/coverage*.csv` files, described under Phase 3 below, have rows for
+   the survey's Tables IIIa to X, XII and XIII. By the transcription in `phase3/cells_DS1rev18_tables_III_XIII.csv`,
+   each of the {n_lower} entries of those tables that have a lower side (an exact value or a lower bound) has a row in
+   them. The {n_upper} entries with an upper bound only and the {n_formula} formulas have no row in them.
 2. Open the file named in the row's `file` column. Most are graph6 (`.g6`, a graph) or `.colormat` (n lines of n
    digits, the digit in row i, column j being the color of edge ij); `.gz` files are gzip-compressed. The
    `.lengths.gz` files and the other formats are described in `phase2/README.md` (File formats) and at the top of

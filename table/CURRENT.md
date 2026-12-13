@@ -2,6 +2,8 @@
 
 Written by `table/make_register.py` from `table/register.csv` and `table/cells.csv`. The columns are described in `table/COLUMNS.md`, and the rules for new witnesses in `registration/REGISTRATION_intake.md`. Survey: revision 18 (24 April 2026).
 
+The five `phase3/coverage*.csv` files (the survey's Tables IIIa to X, XII and XIII) are not read for this page. One cell of Table XIII, R(C4,C4,C4,C4,C4,C4), is a cell of `table/cells.csv` and is on this page. The section "Current table" of `README.md` counts the rows of those five files, table by table.
+
 ## Checked witnesses above the survey's table
 
 | number | survey [ref] | bound from the witness | file credit | origin | checks | survey basis | entered |

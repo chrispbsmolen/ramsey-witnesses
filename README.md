@@ -19,7 +19,10 @@ browser.
 1. Find the Ramsey number in `table/register.csv`, which has one row for every witness file listed here: the number
    (column `cell`), the bound it gives, the file or its address, and who made it. GitHub shows it as a table you can search.
    `table/CURRENT.md` and the current table below summarize where each number stands, and `table/cells.csv` has one
-   row for each lower bound in the survey.
+   row for each number it covers. The five `phase3/coverage*.csv` files, described under Phase 3 below, have rows for
+   the survey's Tables IIIa to X, XII and XIII. By the transcription in `phase3/cells_DS1rev18_tables_III_XIII.csv`,
+   each of the 703 entries of those tables that have a lower side (an exact value or a lower bound) has a row in
+   them. The 45 entries with an upper bound only and the 41 formulas have no row in them.
 2. Open the file named in the row's `file` column. Most are graph6 (`.g6`, a graph) or `.colormat` (n lines of n
    digits, the digit in row i, column j being the color of edge ij); `.gz` files are gzip-compressed. The
    `.lengths.gz` files and the other formats are described in `phase2/README.md` (File formats) and at the top of
@@ -46,8 +49,9 @@ third-party files and claims that phase 2 recorded only in its notes, search rec
 each is entered when its file has been fetched at a fixed address and checked here. It is
 written by `table/make_register.py` and checked by
 `table/check_register.py`, and its columns are described in `table/COLUMNS.md`. Each row says exactly what was
-checked and how. The word VERIFIED is used only with the meaning a registration gives it (`registration/`): in the
-dated sections below, and in the columns of the table that copy a phase label unchanged.
+checked and how. The word VERIFIED is used only with the meaning a registration gives it (`registration/`). It
+stands in the dated sections below, in the count of phase-3 labels in this section, and in the columns of the
+table that copy a phase label unchanged.
 
 | survey value (revision 18) | cells |
 |---|---|
@@ -55,6 +59,50 @@ dated sections below, and in the columns of the table that copy a phase label un
 | witness checked by one checker | 69 |
 | no witness checked here | 30 |
 | no survey value | 4 |
+
+The survey (revision 18) numbers its tables Ia, Ib, IIa, IIb, IIc, IIIa, IIIb, IVa, IVb, IVc, Va, Vb,
+VI, VII, VIII, IXa, IXb, X, XIa, XIb, XII and XIII.
+Table Ib gives upper bounds and is not counted below. Every other table has rows in `table/cells.csv` or in the
+five `phase3/coverage*.csv` files, counted in the two tables below. The first counts the 209 cells above by the
+column `survey_tables` of `table/cells.csv`, as written there. The second counts the rows of the five
+`phase3/coverage*.csv` files (Tables IIIa to X, XII and XIII, phase 3, described below) by their column `label`.
+The two tables are not to be added. In the second, the 16 rows labeled SAME AS CLASSICAL CELL or SAME AS INTAKE
+CELL each point to a row of `table/cells.csv`, and the 5 labeled SAME AS TABLE XII CELL each point to a row of
+Table XII.
+
+| `survey_tables` | cells | witness checked by two independent checkers | witness checked by one checker | no witness checked here | no survey value |
+|---|---|---|---|---|---|
+| Ia | 61 | 17 | 40 | 1 | 3 |
+| IIa | 39 | 27 | 7 | 5 | 0 |
+| IIa/Ia | 4 | 3 | 1 | 0 | 0 |
+| IIb | 26 | 1 | 8 | 17 | 0 |
+| IIc | 8 | 5 | 0 | 3 | 0 |
+| IIc/Ia | 5 | 4 | 0 | 1 | 0 |
+| XIa | 26 | 23 | 2 | 1 | 0 |
+| XIb | 22 | 11 | 11 | 0 | 0 |
+| XIII | 1 | 1 | 0 | 0 | 0 |
+| text | 16 | 14 | 0 | 2 | 0 |
+| (blank) | 1 | 0 | 0 | 0 | 1 |
+| all | 209 | 106 | 69 | 30 | 4 |
+
+| survey table | rows | VERIFIED | CITED | CONJECTURE | a label that begins SAME AS | file |
+|---|---|---|---|---|---|---|
+| IIIa | 73 | 70 | 3 | 0 | 0 | `phase3/coverage_III.csv` |
+| IIIb | 6 | 5 | 1 | 0 | 0 | `phase3/coverage_III.csv` |
+| IVa | 40 | 39 | 1 | 0 | 0 | `phase3/coverage_IV.csv` |
+| IVb | 71 | 71 | 0 | 0 | 0 | `phase3/coverage_IV.csv` |
+| IVc | 45 | 43 | 2 | 0 | 0 | `phase3/coverage_IV.csv` |
+| Va | 144 | 144 | 0 | 0 | 0 | `phase3/coverage.csv` |
+| Vb | 56 | 42 | 3 | 1 | 10 | `phase3/coverage.csv` |
+| VI | 38 | 38 | 0 | 0 | 0 | `phase3/coverage_VI_X.csv` |
+| VII | 72 | 72 | 0 | 0 | 0 | `phase3/coverage_VI_X.csv` |
+| VIII | 32 | 32 | 0 | 0 | 0 | `phase3/coverage_VI_X.csv` |
+| IXa | 50 | 50 | 0 | 0 | 0 | `phase3/coverage_VI_X.csv` |
+| IXb | 12 | 4 | 8 | 0 | 0 | `phase3/coverage_VI_X.csv` |
+| X | 8 | 8 | 0 | 0 | 0 | `phase3/coverage_VI_X.csv` |
+| XII | 35 | 34 | 0 | 0 | 1 | `phase3/coverage_XII_XIII.csv` |
+| XIII | 22 | 12 | 0 | 0 | 10 | `phase3/coverage_XII_XIII.csv` |
+| all | 704 | 664 | 18 | 1 | 21 |  |
 
 Checked witnesses that give more than the survey's table:
 

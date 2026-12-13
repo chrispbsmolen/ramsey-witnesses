@@ -24,6 +24,11 @@ GitHub issue or to chrispbsmolen@gmail.com.
   cell". They do not. In `table/cells.csv` the column `best_checks` reads `one checker, every color` for 71 of the 209
   cells and is empty for 30. The words were taken out in the same change.
 - No witness, check record, table value or credit was changed, and no rule for obtaining or checking a witness.
+- `README.md` said, in step 1 of "How to use this", that `table/cells.csv` has one row for each lower bound in the
+  survey. `table/cells.csv` has 209 rows, and by the transcription `phase3/cells_DS1rev18_tables_III_XIII.csv` the
+  survey's Tables IIIa to X, XII and XIII have 703 entries with a lower side. The sentence now says that
+  `table/cells.csv` has one row for each number it covers, and step 1 goes on to say that each of those 703 entries
+  has a row in the five `phase3/coverage*.csv` files. Found in a check of the README on this date.
 
 The entries that follow under this date come from an audit of the repository's statements, made on 11 December 2026,
 and from the checks of these entries. These entries leave records, logs, registrations and commit messages as they
