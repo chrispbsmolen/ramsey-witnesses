@@ -19,3 +19,6 @@ and to B2.
 None of the three phase registrations is a preregistration in the sense of a public, time-stamped record made before
 the work. The phase-1 and phase-2 pages were first made public with the release tagged table-2026-11-22. The phase-3
 page was first made public with the release tagged table-2026-12-06.
+
+The wording of these pages was revised on 13 Dec 2026 (`CORRECTIONS.md`). No rule for obtaining or checking a witness
+was changed.

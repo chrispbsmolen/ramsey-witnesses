@@ -3,6 +3,28 @@
 One entry per change: date, what changed, why, and who asked (with their agreement to be named). Requests go to a
 GitHub issue or to chrispbsmolen@gmail.com.
 
+## 13 December 2026
+
+- The history of this repository was rewritten on this date. The rewritten history then replaced the earlier one,
+  and the ten tags and the branch `phase2-2026-11-12` point into it. Commit identifiers cited in the repository are
+  those of the new history, and where a file records the SHA-256 of a changed file it records the new value. Where
+  the repository names a commit for a run, a push or a release, it now names that commit's counterpart in the new
+  history, and the dates given are unchanged. Copies made before the replacement hold the earlier history.
+- The reason is that earlier versions carried notes about how the work was organized, such as who agreed to, decided
+  or ran a step, and marks about text that had been left out. These notes are not part of the table or of its rules.
+  They were taken out of every version.
+- In all, 37 files, four commit messages and one tag message were changed. `registration/EDITS.md` became
+  `registration/README.md`, which keeps the statement of what kind of record the registration pages are. The phase 1
+  and 2 registration pages now use American spelling. Amendment 1 of the phase 3 registration, on how long-running
+  checks are started, is now a two-sentence summary. The entry of 9 December 2026 on this page about marks in the
+  phase 3 registration was taken out with the marks. Among the 37 files are seven programs under `phase3/` and two
+  scripts under `phase2/scripts_as_run/`, changed only in comments, docstrings and the text of one note that
+  `phase3/make_VI_X.py` writes. They differ in those places from the versions that were run.
+- Amendment 2 of `registration/REGISTRATION_phase3.md` said that `clique.c` and `gen0` "already check every classical
+  cell". They do not. In `table/cells.csv` the column `best_checks` reads `one checker, every color` for 71 of the 209
+  cells and is empty for 30. The words were taken out in the same change.
+- No witness, check record, table value or credit was changed, and no rule for obtaining or checking a witness.
+
 ## 12 December 2026
 
 - `intake/checks/2026-12-09_kirtchakov_R6_C4_n36/canon.py`, published with the update of 9 December 2026 (tag
