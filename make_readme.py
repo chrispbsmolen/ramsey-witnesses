@@ -97,7 +97,8 @@ browser.
 2. Open the file named in the row's `file` column. Most are graph6 (`.g6`, a graph) or `.colormat` (n lines of n
    digits, the digit in row i, column j being the color of edge ij); `.gz` files are gzip-compressed. The
    `.lengths.gz` files and the other formats are described in `phase2/README.md` (File formats) and at the top of
-   `verify_ramsey.py`. Each witness entered since 21 November 2026 has its check record in `intake/checks/<id>/`.
+   `verify_ramsey.py`. The `check_record` column names each witness's check record. For the witnesses entered since
+   21 November 2026 it is a folder `intake/checks/<id>/`, except R(3,3,16), whose record is in `phase2/CHECKS.md`.
 3. To check a graph6 or colormat file yourself (Python 3 with numpy, and a C compiler):
    `python3 verify_ramsey.py g6 FILE k,l` for a graph, or `python3 verify_ramsey.py colormat FILE k1,k2,...` for a
    coloring. `verify_ramsey.py` lists the other formats it reads at its top, and `phase2/check_phase2.py` also reads

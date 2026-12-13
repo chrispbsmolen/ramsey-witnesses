@@ -25,6 +25,71 @@ GitHub issue or to chrispbsmolen@gmail.com.
   cells and is empty for 30. The words were taken out in the same change.
 - No witness, check record, table value or credit was changed, and no rule for obtaining or checking a witness.
 
+The entries that follow under this date come from an audit of the repository's statements, made on 11 December 2026,
+and from the checks of these entries. These entries leave records, logs, registrations and commit messages as they
+were, and correct pages that describe the repository.
+
+- Rows of `table/register.csv` and `table/cells.csv` cite Xu, Xie, Exoo and Radziszowski, Electron. J. Combin. 11
+  (2004) #R35, with wrong page numbers. "Cor. 5 p.15", also written "Cor. 5, p.15", stands in the rows for R(9,9,9),
+  R(8,8,9) and R(3,5,7). Corollary 5 is on page 16. "Thm 7 pp.10-11" stands in the rows for R(9,9,9) and R(3,4,8). Theorem 7 is on page 11
+  and its proof ends on page 12. "Cor. 3 p.11" stands in the rows for R(9,9,9), R(3,5,7), R(3,3,3,10) and R(3,3,3,11).
+  Corollary 3 is on page 12. "Thm 1 [Giraud] p.5 and Cor. 1 p.5" stands in the row of `table/register.csv` for the
+  witness `p2:R4x4_n633.lengths.gz` and in the R(4,4,4,4) row of `table/cells.csv`. Theorem 1 and Corollary 1 are on
+  page 6. These rows are carried from `phase2/coverage.csv`. Wrong page numbers from this list also stand in other
+  files under `phase2/` and in a copy of one phase 2 script under
+  `intake/checks/2026-11-29_built_R3_3_3_7_n258/build/`.
+- The message of commit 06fcde3 (4 December 2026) says that Fred Rowley's coloring for R(3,10,10) was checked by
+  "clique.c --sym and gen0 on the vertex-0 neighborhoods". The check record
+  `intake/checks/2026-11-28_rowley_R3_10_10_n2480/checks.jsonl` shows `clique --sym` run on each whole color graph
+  (2,480 vertices) and gen0 run on the vertex-0 neighborhoods.
+- `registration/REGISTRATION_intake.md` lists the notices that CC BY 4.0, section 3(a), requires, and the list is
+  incomplete. It leaves out item 3(a)(1)(C), which requires one to "indicate the Licensed Material is licensed under this
+  Public License" and to include the license text or a link to it. It gives item 3(a)(1)(B) as a note if the file
+  was modified, without that item's second half, on keeping an indication of earlier modifications
+  (creativecommons.org/licenses/by/4.0/legalcode.en, read 13 December 2026).
+- `registration/REGISTRATION_intake.md` says that the logs and the scripts as run are stored under
+  `intake/checks/<id>/`. The folder `intake/checks/2026-11-28_built_R8_8_8_n6533/` holds the scripts of the build
+  (`build/build888.py`, `build/aut.py`, `build/nb.py`) and `build/build.jsonl`. Its `CHECKS.md` quotes the output
+  lines of the checks of colors 0 and 1, and the outputs themselves are not stored. The row's decision is pending
+  and stays pending.
+- `phase3/coverage.csv` and `phase3/COVERAGE.md`, row Vb C4 K9, cite "Radziszowski and Tse, JCMCC 42 (2002), p.9".
+  Page 9 is a page of the authors' copy of the paper. In the journal the paper is on pages 195 to 207 (the survey's
+  reference [RaT]).
+- `phase3/VERIFICATION_LOG.md` (6 December) says of the self-test of `intake/subgraph/patterns.py` that "every family
+  agrees with networkx's generators", and the message of commit 403428c (7 December 2026) says it "checks each family
+  against networkx's generators". The self-test compares each family with a reference graph made in the test. For
+  Kk, Ck, Pk, Km,n, Wk, Q3 and Bk the reference is a networkx generator's graph. For Fk, Kk-e, Kk-tP2 and tG it is put
+  together from the definition. `intake/subgraph/README.md` said the same as the log and now says what the test does.
+  The docstring of `patterns.py` also says the self-test checks every family against vertex and edge counts. It
+  asserts those counts for Bk and Fk only.
+- `phase3/VERIFICATION_LOG.md` says that of the 144 Table Va rows "140 are the form printed for their case". By the
+  rows' own notes the count is 139. Besides R(C4,C5) and R(C4,C6), the row R(C3,P3) carries a note. The proof of
+  Theorem 1 of Faudree, Lawrence, Parsons and Schelp (Discrete Math. 10 (1974), p.273) takes the case (3,3) from
+  their Proposition 2, and the row uses the graph named in that proof. `README.md` and `phase3/README.md` said "Two"
+  and now name the three rows.
+- `phase3/VERIFICATION_LOG_VI_X.md` says the strongly regular graphs built here "were each confirmed to have the
+  parameters their names say before use", and the docstring of `phase3/graphs_VI_X.py` says `srg_params()` is used
+  to confirm this. `phase3/build_VI_X.py` does not compare the parameters with the name. Seventeen rows are built
+  from a strongly regular graph whose parameters srg(v,k,l,m) the row names, 13 in Table IXa and 4 in Table IXb. For
+  the 13 the build computes the parameters of the graph and of its complement and writes the complement's into the
+  row. For the 4 it computes none. Computed for this entry from the 17 stored witness files, each graph has the
+  parameters its row names. Some other rows are built from strongly regular graphs and name no parameters. One is
+  R(W4,W4) in Table VIII, built from the Paley graph of order 17, whose witness file is byte for byte that of the
+  Table IXa row R(B4,B4).
+- `README.md` said that each witness entered since 21 November 2026 has its check record in `intake/checks/<id>/`.
+  The record of R(3,3,16), entered on 21 November 2026, is in `phase2/CHECKS.md`. The sentence now points to the
+  `check_record` column and names the exception.
+- `intake/witnesses/NOTICE.md` opened with "Each file here is a third-party file", though its next paragraph names
+  two files built here. The sentence now says so.
+- `phase3/README.md` said that the checkers for a complete forbidden graph are `clique.c` and `gen0.c`, "as for the
+  classical cells". Not every classical cell is checked by two checkers (see the item above on Amendment 2). The
+  quoted words are removed. The same words remain in the docstring of `intake/subgraph/check_subgraph_colormat.py`,
+  a program, which is left as it was.
+- `README.md` and `phase3/README_section.md` put "(CC BY 4.0)" after the names of Lin and Peng, Zhao and Wei and
+  William J. Wesley. Of the three, `phase3/sources.csv` has a row only for Wesley's paper, with that license. The
+  words are removed from the sentence. The README's table of sources has a column `license found`, filled for each
+  source it lists.
+
 ## 12 December 2026
 
 - `intake/checks/2026-12-09_kirtchakov_R6_C4_n36/canon.py`, published with the update of 9 December 2026 (tag

@@ -1,7 +1,7 @@
 # Third-party files in intake/witnesses
 
-Each file here is a third-party file, stored under its license or with its author's written permission. For each: the
-creator, the source, the license, and what was changed.
+Each file here is a third-party file, stored under its license or with its author's written permission, except the two
+files named in the next paragraph. For each: the creator, the source, the license, and what was changed.
 
 The files R3_3_3_7_n258.colormat.gz and R8_8_8_n6533.colormat.gz were built here (MIT, this repository) from files
 already in the repository. Their entries below say how.

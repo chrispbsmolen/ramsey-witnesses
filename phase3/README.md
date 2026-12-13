@@ -36,8 +36,8 @@ Two independent exact checkers look at every color of every witness, and no symm
 - When the forbidden graph is not complete, the checkers are `intake/subgraph/subg.c`, a backtracking subgraph
   search in C written here, and `intake/subgraph/subg_vf2.py`, networkx's VF2 matcher. Each reads the witness file
   itself, with its own reader.
-- When the forbidden graph is complete, the checkers are the repository's `clique.c` and `gen0.c`, as for the
-  classical cells. The graph is taken as complete by its edges, not its name, so C3 (which is K3) counts. The wrapper
+- When the forbidden graph is complete, the checkers are the repository's `clique.c` and `gen0.c`. The graph is
+  taken as complete by its edges, not its name, so C3 (which is K3) counts. The wrapper
   `check_subgraph_colormat.py` writes that color as a 0/1 matrix, and each of the two programs reads that matrix with
   its own reader. The registration first named subg.c and VF2 for every color; Amendment 2 (7 December) sets the
   clique checkers for a complete forbidden graph, because a general subgraph search for K_m in a dense color does not
@@ -100,8 +100,10 @@ checked again here.
     - Faudree, Lawrence, Parsons and Schelp (1974) pp.273-275, Theorems 1 to 4, for a path against a cycle.
     - Faudree and Schelp (1974) pp.320, 328 and 329, Corollaries 1, 3 and 4, for two cycles.
     - Chartrand and Schuster (1971) p.996, Theorem 2, for C4 against a longer cycle (C6 to C10).
-  - Each row uses the form its paper prints for that case (`paper_form` in `build_V.py`). Two rows use a printed
-    sentence just outside the range the paper states for it, and their notes say so: R(C4,C5) and R(C4,C6).
+  - Each row uses a form its paper prints (`paper_form` in `build_V.py`). Three rows carry a note. R(C4,C5) and
+    R(C4,C6) use a printed sentence just outside the range the paper states for it. R(C3,P3) uses the graph named in
+    the proof of Theorem 1 of Faudree, Lawrence, Parsons and Schelp, a proof that takes the case (3,3) from their
+    Proposition 2.
   - The two smallest cells use the 5-cycle coloring: R(C3,C3) and R(C4,C4).
 - **Table Vb, 55 cells.**
   - **VERIFIED, 42 cells.**

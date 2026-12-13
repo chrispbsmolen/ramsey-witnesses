@@ -23,7 +23,8 @@ browser.
 2. Open the file named in the row's `file` column. Most are graph6 (`.g6`, a graph) or `.colormat` (n lines of n
    digits, the digit in row i, column j being the color of edge ij); `.gz` files are gzip-compressed. The
    `.lengths.gz` files and the other formats are described in `phase2/README.md` (File formats) and at the top of
-   `verify_ramsey.py`. Each witness entered since 21 November 2026 has its check record in `intake/checks/<id>/`.
+   `verify_ramsey.py`. The `check_record` column names each witness's check record. For the witnesses entered since
+   21 November 2026 it is a folder `intake/checks/<id>/`, except R(3,3,16), whose record is in `phase2/CHECKS.md`.
 3. To check a graph6 or colormat file yourself (Python 3 with numpy, and a C compiler):
    `python3 verify_ramsey.py g6 FILE k,l` for a graph, or `python3 verify_ramsey.py colormat FILE k1,k2,...` for a
    coloring. `verify_ramsey.py` lists the other formats it reads at its top, and `phase2/check_phase2.py` also reads
@@ -269,7 +270,7 @@ No row is PARTIAL.
 
 Phase 3 extends the repository to the survey's Tables IIIa to XIII, its other two-color tables and its cycle tables, for graphs that are not complete (paths, cycles, wheels, books, fans, complete bipartite graphs and others), following `registration/REGISTRATION_phase3.md`. Each group of tables is published on its own. The first group, Tables Va (paths and cycles) and Vb (cycles against complete graphs), is in `phase3/`:
 
-- Table Va: all 144 cells VERIFIED. 142 use the constructions printed by Gerencsér and Gyárfás; Faudree, Lawrence, Parsons and Schelp; Faudree and Schelp; and Chartrand and Schuster. Two of these, R(C4,C5) and R(C4,C6), use a printed sentence just outside the range the paper states for it, and their rows say so. R(C3,C3) and R(C4,C4) use the 5-cycle coloring.
+- Table Va: all 144 cells VERIFIED. 142 use the constructions printed by Gerencsér and Gyárfás; Faudree, Lawrence, Parsons and Schelp; Faudree and Schelp; and Chartrand and Schuster. Three of these rows carry a note. R(C4,C5) and R(C4,C6) use a printed sentence just outside the range the paper states for it. R(C3,P3) uses the graph named in the proof of Theorem 1 of Faudree, Lawrence, Parsons and Schelp, a proof that takes the case (3,3) from their Proposition 2. R(C3,C3) and R(C4,C4) use the 5-cycle coloring.
 - Table Vb: 42 cells VERIFIED (37 by Chvátal and Harary's Lemma 4, and five C4 cells from the graphs of Radziszowski and Tse, Livinsky, Lange and Radziszowski, Van Overberghe, and Boza and Radziszowski), 10 cells that are classical cells (R(C3, Kn) = R(3, n)), and 3 cells CITED. The conjectured value R(C9,K9) = 65 has its own row, and its lower bound is VERIFIED.
 
 A new pair of exact subgraph checkers (`intake/subgraph/`) was tested against a brute-force count on every graph with up to 8 vertices, and every published check record was made after that test, by the same sources. Every row, with its source and page, is in `phase3/coverage.csv` and `phase3/COVERAGE.md`.
@@ -296,7 +297,7 @@ against books and fans against fans, 8 December 2026), has 204 cells VERIFIED an
 `phase3/coverage_VI_X.csv` and `phase3/COVERAGE_VI_X.md`. A color avoiding a book is checked by two new counting programs,
 and a color avoiding a wheel, a fan or a cycle by `subg.c` and a SAT encoding (registration, Amendment 4), all tested
 against a brute-force count on every graph with up to 8 vertices. Witnesses come from disjoint cliques (survey item
-5.18.a), constructions of Lin and Peng, Zhao and Wei and William J. Wesley (CC BY 4.0), strongly regular graphs built
+5.18.a), constructions of Lin and Peng, Zhao and Wei and William J. Wesley, strongly regular graphs built
 here, Steven Van Overberghe's graphs (GPL-3.0), a graph of Gweneth McKinley (CC BY 4.0) and, for 28 cells, computer
 searches (`phase3/search_VI_X/`), each credited on its row.
 
