@@ -3,6 +3,15 @@
 One entry per change: date, what changed, why, and who asked (with their agreement to be named). Requests go to a
 GitHub issue or to chrispbsmolen@gmail.com.
 
+## 14 December 2026
+
+- In `phase3/coverage.csv`, the 20 rows of Table Va with G = P_s and H = C_r, r even and s <= r, take their
+  construction from Faudree, Lawrence, Parsons and Schelp, Discrete Math. 10 (1974), p.274, Theorem 3, and quote it
+  as "The graph K_{r-1} u K_{[s/2]-1} shows R(C_r, P_s) > r + [s/2] - 2". The page prints the last bracket as
+  [½s], so the quotation should end "r + [½s] - 2". The value and the graph are the same. The same words
+  stand in `phase3/make_phase3.py`, which wrote the file. The file and the program are left as they were. Found when
+  each quotation in the five `phase3/coverage*.csv` files was compared by program with a typed copy of the cited page.
+
 ## 13 December 2026
 
 - The history of this repository was rewritten on this date. The rewritten history then replaced the earlier one,
