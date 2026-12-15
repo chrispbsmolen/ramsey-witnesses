@@ -11,6 +11,14 @@ bounds) searches for a clique of the forbidden size. `selftest.py` checks the so
 graphs and on planted cliques and corrupted witnesses; `crosscheck.py` rechecks some witnesses with networkx, which
 shares no solver code with `clique.c`.
 
+## Edition of 14 December 2026
+
+This edition, tagged `table-2026-12-14`, has rows for every table of revision 18 of the survey that gives lower
+bounds. Table Ib gives upper bounds only and has none. Each row of `table/cells.csv` and of the five
+`phase3/coverage*.csv` files says whether a witness for it was checked here and how, and the current table below
+counts the rows of each kind. New bounds and corrections are added in later editions, each tagged with its date. To offer
+a witness or report an error, open a GitHub issue or write to chrispbsmolen@gmail.com.
+
 ## How to use this
 
 Nothing needs installing to read the table: it is on this page, and every file can be viewed or downloaded from the
