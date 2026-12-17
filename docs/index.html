@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ramsey lower bounds</title>
+<meta name="description" content="Lower bounds from Radziszowski's survey Small Ramsey Numbers, each with whether a witness for it was checked here and how, a lookup by Ramsey number, and the history of each edition.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&family=Big+Shoulders+Display:wght@800&family=Inter+Tight:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#111418);--ink:light-dark(#16181d,#e8eaee);--mute:light-dark(#5c616b,#9ca2ad);--rl:light-dark(#dcdfe4,#2b3039);--teal:light-dark(#1f5fa8,#4a8be0);--on:#fff;--k1:light-dark(#1f5fa8,#4a8be0);--k2:light-dark(#7650b8,#a184e0);--k3:light-dark(#e9b52e,#d6a42a);--k4:light-dark(#c3c7cd,#5a606a);--k5:light-dark(#c4402a,#f07a62);--k0:light-dark(#eff0f3,#1e232b);--soft:light-dark(#f5f6f8,#181c22)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+a{color:var(--teal)}pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}html{scroll-padding-top:72px}
+h1,h2,h3{font-family:'Libre Caslon Text',Georgia,serif;font-weight:400;line-height:1.1;margin:0}
+.w{max-width:1240px;margin:0 auto;padding:0 20px}
+[hidden]{display:none!important}
+.nodata #f,.nodata #exw,.nodata #hits,.nodata [data-at],.nodata nav.pick,.nodata .tsel,.nodata #key{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+:root{--band:#26282d;--soft2:#d9dbe0;--btn:#fff;--btnt:#26282d;--edb:light-dark(#f1f2f4,#1b1d21);--edt:light-dark(#26282d,#d9dbe0)}
+.top{background:var(--band);color:#fff}.pv{font-size:14px;color:var(--soft2);padding-block:10px;display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center}.pv a{color:inherit}
+.hero{padding-block:clamp(30px,6vw,64px) clamp(26px,4vw,44px);display:grid;gap:16px}
+.hero h1{font:800 clamp(44px,8vw,88px)/.95 'Big Shoulders Display','Inter Tight',sans-serif;text-transform:uppercase;letter-spacing:.01em;margin:0}.hero .comp{margin:-6px 0 0;font-size:clamp(17px,2vw,21px);color:#fff}.hero .comp a{color:#fff;text-underline-offset:3px}.hero h1 em{font-style:italic;font-synthesis:style;margin-left:-.14em}
+.hero p{margin:0;color:var(--soft2)}
+.look{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+#q{flex:1 1 260px;font:500 clamp(20px,3vw,28px)/1.2 'Inter Tight',Inter,sans-serif;padding:16px 18px;border:0;border-radius:6px;background:#fff;color:#10201c;min-height:60px}
+.look button{font:600 18px Inter,sans-serif;padding:0 26px;border:0;border-radius:6px;background:var(--btn);color:var(--btnt);min-height:60px;cursor:pointer}
+#q:focus-visible,.look button:focus-visible,.ex button:focus-visible,.hit:focus-visible,.links a:focus-visible{outline:3px solid var(--soft2);outline-offset:2px}
+.ex{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:15px;color:var(--soft2)}
+.ex button{font:inherit;background:transparent;border:1px solid rgba(255,255,255,.45);color:#fff;border-radius:999px;padding:6px 14px;min-height:40px;cursor:pointer}
+.hits{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:15px;color:var(--soft2)}
+.hit{font:inherit;font-size:14px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.3);color:#fff;border-radius:6px;padding:6px 10px;min-height:40px;cursor:pointer;display:flex;align-items:center;gap:8px}
+.hit i{width:12px;height:12px;border-radius:2px;display:inline-block;box-shadow:0 0 0 1px rgba(255,255,255,.5)}.hit span{color:var(--soft2)}
+.links{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:14px}.links a{color:#fff}
+
+</style>
+<div class="top">
+<div class="w hero"><h1>Ramsey <em>lower bounds</em></h1>
+<p class="comp">For upper bounds, see Radziszowski's survey <a href="https://doi.org/10.37236/21"><i>Small Ramsey Numbers</i></a></p>
+<form id="f" class="look" role="search"><label for="q" style="position:absolute;left:-9999px">Ramsey number</label><input id="q" autocomplete="off" spellcheck="false" placeholder="R(5,15)"><button>Look up</button></form>
+<div class="ex" id="exw">Try <span id="exs"></span></div>
+<div id="hits" class="hits" aria-live="polite"></div>
+<div class="links"><a href="#" data-at="blob/table/cells.csv">table/cells.csv</a><a href="#" data-at="blob/table/register.csv">table/register.csv</a><a href="#" data-at="tree/phase3">phase3/coverage files</a><a href="#" data-at="blob/CITATION.cff">CITATION.cff</a><a href="https://github.com/chrispbsmolen/ramsey-witnesses">Repository</a></div></div></div>
+<style>
+.lay{display:block;padding-block:24px 48px}
+nav.pick{display:grid;border:1px solid var(--rl);border-radius:12px;margin-bottom:26px;overflow:hidden}
+.pg{display:grid;grid-template-columns:12em minmax(0,1fr);border-top:1px solid var(--rl)}.pg:first-child{border-top:0}
+.pg>span i{font-style:normal}.pg>span sub{font-size:.75em;vertical-align:sub;line-height:0}.pg>span{font-size:14px;color:var(--mute);padding:10px 14px;border-right:1px solid var(--rl);display:flex;align-items:center;background:var(--soft)}
+.pg>div{display:flex;flex-wrap:wrap;gap:6px;padding:8px 12px}
+.pg button{font:inherit;font-size:14px;min-width:3.4em;padding:6px 14px;min-height:36px;border:1px solid var(--rl);border-radius:999px;background:var(--bg);color:var(--ink);cursor:pointer}
+.pg button:hover{border-color:var(--ink)}.pg button[aria-current=true]{background:#26282d;border-color:#26282d;color:#fff;font-weight:600}
+.tsel{display:none}
+@media(max-width:899px){nav.pick{display:none}.tsel{display:grid;gap:4px;font-size:14px;color:var(--mute);margin-bottom:18px}.tsel select{font:500 16px Inter,sans-serif;padding:10px 12px;border:1px solid var(--ink);border-radius:6px;background:var(--bg);color:var(--ink);min-height:48px}}
+nav.pick button:focus-visible,.cell:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+.key{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;color:var(--mute);margin:10px 0 22px;padding:0;list-style:none}
+.key li{display:flex;align-items:center;gap:7px}.key i{width:16px;height:16px;display:inline-block;border-radius:4px}
+.th h2{font-size:clamp(28px,4vw,40px)}.th p{margin:6px 0 0;color:var(--mute)}
+.grp{display:grid;grid-template-columns:6.5em minmax(0,1fr);gap:10px;padding:12px 0;border-top:1px solid var(--rl);align-items:start}
+.grp>b{font-family:'Libre Caslon Text',Georgia,serif;font-weight:400;font-size:16px;padding-top:6px}
+.cells{display:flex;flex-wrap:wrap;gap:5px}
+.cell{font:inherit;cursor:pointer;width:62px;height:62px;padding:5px 6px;border-radius:6px;border:0;text-align:left;display:grid;align-content:space-between;overflow:hidden;line-height:1.2}
+.cell small{font-size:12px;opacity:.9;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.cell strong.lg{font-size:12px}.cell strong.xl{font-size:11px}.cell strong{font-size:15px;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+.cell em{font-style:normal;font-size:11.5px;font-weight:600;white-space:nowrap}
+.l1{background:var(--k1);color:#fff}.l2{background:var(--k2);color:#fff}.l3{background:var(--k3);color:#2a2000}.l4{background:var(--k4);color:var(--ink)}
+.l5{background:var(--bg);color:var(--k5);box-shadow:inset 0 0 0 2px var(--k5)}.l0,.l6{background:var(--k0);color:var(--mute)}
+.key i{box-sizing:border-box}
+.cell[aria-expanded=true]{outline:3px solid var(--ink);outline-offset:2px}
+.rec{grid-column:1/-1;border:1px solid var(--rl);border-radius:12px;padding:18px 20px;margin:6px 0 8px;background:var(--soft)}
+.rec h3{font-size:26px;margin-bottom:10px}
+.rec dl{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr);gap:6px 16px;margin:0;font-size:15px}
+.rec dt{color:var(--mute)}.rec dd{margin:0;overflow-wrap:anywhere}
+@media(max-width:600px){.rec dl{grid-template-columns:1fr}.rec dd{margin-bottom:8px}.grp{grid-template-columns:1fr}}
+.cmdh{margin:16px 0 4px;font-size:14px;color:var(--mute)}.cmd{margin:0;background:var(--bg);border:1px solid var(--rl);padding:10px 12px;font-size:14px;border-radius:8px}
+.close{float:right;font:inherit;font-size:14px;background:none;border:1px solid var(--rl);color:var(--ink);padding:6px 14px;min-height:36px;cursor:pointer;border-radius:999px}
+#st{color:var(--mute)}
+.list{border-collapse:collapse;width:100%;font-size:15px}
+.list th{text-align:left;font-weight:500;color:var(--mute);font-size:13px;border-bottom:1px solid var(--ink);padding:6px 10px 6px 0}
+.list td{border-bottom:1px solid var(--rl);padding:5px 10px 5px 0;vertical-align:middle}
+.list .cell{height:36px;align-content:center}.list td.nm{font-family:'Libre Caslon Text',Georgia,serif;white-space:nowrap}
+.list td.st{color:var(--mute);font-size:14px}.list td.hb{font-weight:600;color:var(--k1);font-variant-numeric:tabular-nums}
+@media(max-width:600px){.list .st{display:none}}
+</style>
+<style>
+.ed{background:var(--edb);color:var(--edt);font-size:15px;border-bottom:1px solid var(--rl)}.ed .w{padding-block:10px;display:flex;flex-wrap:wrap;gap:4px 16px;align-items:baseline}
+.ed b{font-weight:600}.ed button{font:inherit;font-weight:600;background:none;border:0;color:inherit;text-decoration:underline;cursor:pointer;padding:4px 0;min-height:32px}
+.edv h3{font:400 24px 'Libre Caslon Text',Georgia,serif;margin:0}
+.edn{border-top:1px solid var(--rl);padding:16px 0 18px;display:grid;gap:8px}
+.edn .meta{color:var(--mute);font-size:14px}.edn ul{margin:0;padding-left:1.1em;display:grid;gap:4px;font-size:15px}
+.edn button.lk{font:inherit;background:none;border:0;padding:0;color:var(--k1);text-decoration:underline;cursor:pointer}
+.hist{margin-top:14px;padding-top:12px;border-top:1px solid var(--rl)}.hist h4{margin:0 0 6px;font-size:14px;color:var(--mute);font-weight:500}
+.hist ul{margin:0;padding-left:1.1em;font-size:15px;display:grid;gap:3px}
+</style>
+<div class="ed"><div class="w" id="ed">Loading the editions.</div></div>
+<main class="w lay"><nav class="pick" id="tabs" aria-label="Survey tables"></nav><label class="tsel">Table<select id="tsel"></select></label>
+<section><div class="th" id="th"><h2>Table Ia</h2><p id="st">Loading the table.</p></div>
+<ul class="key" id="key"></ul><div id="body"></div></section></main>
+<style>footer{border-top:1px solid var(--rl);color:var(--mute);font-size:14px}footer p{margin:0 0 6px}footer .w{padding-block:22px 40px}</style>
+<footer><div class="w" id="foot"><p>Rows for every table of Radziszowski's survey <a href="https://doi.org/10.37236/21"><i>Small Ramsey Numbers</i></a> (Electron. J. Combin. DS1, revision 18, 24 April 2026) that gives lower bounds, and for some bounds given in its text, each with whether a witness for it was checked here and how.</p><p>Built from tag <span id="tagname">loading</span> of <a href="https://github.com/chrispbsmolen/ramsey-witnesses">github.com/chrispbsmolen/ramsey-witnesses</a>. Every row comes from table/cells.csv and the phase3/coverage files. To submit a lower bound or report an error, open a GitHub issue on the repository.</p></div></footer>
+<script src="common.js"></script>
+<script>{
+const $ = i => document.getElementById(i), e = RW.esc;
+let D, H = null, cur = 'Ia', open = null;
+const lv = r => { const l = RW.K[r.k].lv; return l === 6 ? 0 : l; }, lvc = r => 'l' + lv(r);
+const KEY = [[1, 'Two checkers'], [2, 'Two checkers and a cited theorem'], [3, 'One checker'], [4, 'CITED or CONJECTURE'], [5, 'No checked witness for the survey value'], [0, 'Same as another row, or no survey value']];
+const GROUPS = [['2. Classical', 'Section 2. Classical Two-Color Ramsey Numbers', ['Ia', 'IIa', 'IIb', 'IIc']], ['3. K<sub>n</sub> \u2212 e, K<sub>3</sub>, K<sub>m,n</sub>', 'Section 3. Two Colors: Kn \u2212 e, K3, Km,n', ['IIIa', 'IIIb', 'IVa', 'IVb', 'IVc']], ['4. Cycles', 'Section 4. Two Colors: Numbers Involving Cycles', ['Va', 'Vb', 'VI', 'VII']], ['5. General graphs', 'Section 5. General Graph Ramsey Numbers in Two Colors', ['VIII', 'IXa', 'IXb', 'X']], ['6. Multicolor', 'Section 6. Multicolor Ramsey Numbers', ['XIa', 'XIb', 'XII', 'XIII', 'text']]];
+const where = t => t === '' || t === 'other' ? ['Ia'] : t === 'IIa/Ia' ? ['IIa', 'Ia'] : [t.split('/')[0]];
+const home = r => where(r.t)[0], inT = (r, t) => where(r.t).includes(t);
+const short = t => t === 'text' ? 'Survey text' : t === 'other' ? 'Not in a table' : t;
+const tables = () => RW.order.filter(t => D.rows.some(r => inT(r, t)));
+const keyHtml = rs => KEY.filter(([l]) => rs.some(r => lv(r) === l)).map(([l, t]) => '<li><i class="l' + l + '"></i>' + t + ' (' + rs.filter(r => lv(r) === l).length + ')</li>').join('');
+function draw() {
+  $('tabs').innerHTML = GROUPS.map(([g, full, ts]) => '<div class="pg"><span title="' + full + '"><i>' + g + '</i></span><div>' + ts.filter(t => D.rows.some(r => inT(r, t))).map(t => '<button data-t="' + e(t) + '" aria-current="' + (t === cur) + '" title="' + e(RW.tname(t)) + ', ' + (n => n + (n === 1 ? ' row' : ' rows'))(D.rows.filter(r => inT(r, t)).length) + '">' + e(short(t)) + '</button>').join('') + '</div></div>').join('');
+  $('tsel').innerHTML = (H ? '<option value="changes">What changed</option>' : '') + GROUPS.map(([g, full, ts]) => '<optgroup label="' + full + '">' + ts.filter(t => D.rows.some(r => inT(r, t))).map(t => '<option value="' + e(t) + '">' + e(RW.tname(t)) + ' (' + D.rows.filter(r => inT(r, t)).length + ')</option>').join('') + '</optgroup>').join(''); $('tsel').value = cur;
+  if (cur === 'changes') { edView(); return; }
+  const rs = D.rows.filter(r => inT(r, cur)), g = new Map();
+  const diag = rs.every(r => r.p.every(x => x === r.p[0]));
+  rs.forEach(r => { const h = diag ? r.p.length + ' colors' : r.p.length > 1 ? 'R(' + r.p.slice(0, -1).join(', ') + ', ·)' : r.n; if (!g.has(h)) g.set(h, []); g.get(h).push(r); });
+  for (const l of g.values()) if (l.every(r => /^\d+$/.test(r.p[r.p.length - 1]))) l.sort((x, y) => x.p[x.p.length - 1] - y.p[y.p.length - 1]);
+  if (!diag && rs.every(r => r.p.slice(0, -1).every(x => /^\d+$/.test(x)))) { const o = [...g].sort((x, y) => { const a = x[1][0].p, b = y[1][0].p; for (let i = 0; i < a.length - 1; i++) if (a[i] !== b[i]) return a[i] - b[i]; return 0; }); g.clear(); o.forEach(([h, l]) => g.set(h, l)); }
+  const nat = v => v.replace(/\d+/g, d => d.padStart(6, '0'));
+  if (diag) for (const l of g.values()) l.sort((x, y) => nat(x.p[0]) < nat(y.p[0]) ? -1 : nat(x.p[0]) > nat(y.p[0]) ? 1 : 0);
+  if (diag) { const o = [...g].sort((x, y) => x[1][0].p.length - y[1][0].p.length); g.clear(); o.forEach(([h, l]) => g.set(h, l)); }
+  const single = [...g.values()].filter(l => l.length === 1).length, list = !diag && single > g.size / 2;
+  $('th').innerHTML = '<h2>' + e(RW.tname(cur)) + '</h2><p>' + rs.length + (rs.length === 1 ? ' row. ' : ' rows. ') + (list ? 'Each row gives the survey\'s number where there is one (its lower bound where it gives a range), colored by its status here as the key shows, and the bound from the witness where there is one, with ↑ when it is larger.' : 'Each cell shows ' + (diag ? (rs.every(r => /^\d+$/.test(r.p[0])) ? 'k' : 'the graph') : 'the last parameter') + ' and the survey\'s number (its lower bound where it gives a range), and ↑ a larger bound checked here.') + '</p>';
+  $('key').innerHTML = keyHtml(rs);
+  if (list) {
+    $('body').innerHTML = '<table class="list"><thead><tr><th>Number</th><th>Survey</th><th>Bound from the witness</th><th class="st">Status here</th></tr></thead><tbody>' +
+      (rs.every(r => r.p.every(x => /^\d+$/.test(x))) ? [...rs].sort((x, y) => { if (x.p.length !== y.p.length) return x.p.length - y.p.length; for (let i = 0; i < x.p.length; i++) if (x.p[i] !== y.p[i]) return x.p[i] - y.p[i]; return 0; }) : rs).map(r => '<tr><td class="nm">' + e(r.n) + '</td><td>' + cell(r, false) + '</td><td class="hb">' + (r.b ? (r.up ? '↑ ' : '') + e(r.b) : '') + '</td><td class="st">' + e(r.lab) + '</td></tr>' + (r.i === open ? '<tr><td colspan="4">' + recHtml(r) + '</td></tr>' : '')).join('') + '</tbody></table>';
+    return;
+  }
+  $('body').innerHTML = [...g].map(([h, list]) => '<div class="grp"><b>' + e(h) + '</b><div class="cells">' + list.map(r => cell(r, true, diag ? r.p[0] : r.p[r.p.length - 1])).join('') +
+    '</div>' + (list.some(r => r.i === open) ? recHtml(D.rows[open]) : '') + '</div>').join('');
+}
+const cell = (r, here, lab) => '<button class="cell ' + lvc(r) + '" data-i="' + r.i + '" aria-expanded="' + (open === r.i) + '" title="' + e(r.n + ': ' + r.lab) + '" aria-label="' + e(r.n + ', survey ' + (r.sv || 'none') + ', ' + r.lab) + '">' + (lab !== undefined ? '<small>' + e(lab) + '</small>' : '') + '<strong' + ((r.sv || '').length > 6 ? ' class="xl"' : (r.sv || '').length > 5 ? ' class="lg"' : '') + '>' + e(r.sv || 'none') + '</strong>' + (here && r.up ? '<em>↑ ' + e(r.b) + '</em>' : '') + '</button>';
+const recHtml = r => '<div class="rec" id="rec"><button class="close" data-close>Close</button><h3>' + e(r.n) + '</h3>' + RW.rec(r) + histHtml(r) + '</div>';
+const histHtml = r => { if (!H) return ''; const ev = H.rows[r.hk] || [], born = H.editions.find(x => x.changes.some(c => c.key === r.hk && c.kind === 'added'));
+  const head = born ? '' : '<li>In the table since the first tagged edition, ' + e(H.editions[0].date) + '.</li>';
+  return '<div class="hist"><h4>History</h4><ul>' + head + ev.map(x => '<li>' + e(x.date) + ': ' + e(x.text) + '</li>').join('') + (ev.length || born ? '' : '<li>No change since then.</li>') + '</ul></div>'; };
+const REPO = 'https://github.com/chrispbsmolen/ramsey-witnesses';
+const anchor = d => d.toLowerCase().replace(/ /g, '-');
+function edView() {
+  const ht = t => where(t)[0];
+  const E = H.editions.slice().reverse(), byKey = {}; D.rows.forEach(r => byKey[r.hk] = r);
+  $('th').innerHTML = '<h2>What changed</h2><p>' + H.editions.length + ' tagged editions, newest first, each a tag in the repository. The history here starts with the first tagged edition, ' + e(H.editions[0].date) + '. The results of 4 November and phase 2 are described in the README.</p>';
+  $('key').innerHTML = '';
+  $('body').innerHTML = '<div class="edv">' + E.map(ed => {
+    const add = ed.changes.filter(c => c.kind === 'added'), oth = ed.changes.filter(c => c.kind !== 'added'), byT = {};
+    add.forEach(c => byT[ht(c.t)] = (byT[ht(c.t)] || 0) + 1);
+    const items = [];
+    if (ed.first) items.push('<li>First tagged edition, ' + ed.rows + ' rows.</li>');
+    Object.entries(byT).forEach(([t, n]) => items.push('<li>' + e(RW.tname(t)) + ': ' + n + ' row' + (n > 1 ? 's' : '') + ' added. <button class="lk" data-t="' + e(t) + '">Open the table</button></li>'));
+    oth.forEach(c => { const r = byKey[c.key]; items.push('<li>' + (r ? '<button class="lk" data-h="' + r.i + '">' + e(c.n) + '</button>' : e(c.n)) + ', ' + e(RW.tname(ht(c.t))) + ': ' + e(c.text) + '</li>'); });
+    if (!ed.changes.length && !ed.first) items.push('<li>No row of the table changed.</li>');
+    ed.corrections.forEach(d => items.push('<li>Corrections of ' + e(d) + ' in <a href="' + REPO + '/blob/' + e(H.editions[H.editions.length - 1].tag) + '/CORRECTIONS.md#' + anchor(d) + '">CORRECTIONS.md</a>.</li>'));
+    return '<section class="edn"><h3>Edition of ' + e(ed.date) + '</h3><div class="meta">Tag <a href="' + REPO + '/tree/' + e(ed.tag) + '">' + e(ed.tag) + '</a>, commit ' + e(ed.commit.slice(0, 7)) + ', ' + ed.rows + ' rows</div><ul>' + items.join('') + '</ul></section>'; }).join('') + '</div>';
+}
+document.addEventListener('click', ev => {
+  const t = ev.target.closest('[data-t]'), c = ev.target.closest('.cell'), x = ev.target.closest('[data-close]');
+  if (t) { cur = t.dataset.t; open = null; history.replaceState(null, '', cur === 'changes' ? '#changes' : '#t-' + cur.replace(/[^A-Za-z0-9]+/g, '-')); draw(); $('th').scrollIntoView({block: 'start'}); }
+  else if (x) { open = null; draw(); }
+  else if (c) { const i = +c.dataset.i; open = open === i ? null : i; if (open !== null) history.replaceState(null, '', '#' + D.rows[i].id); draw(); if (open !== null) $('rec').scrollIntoView({block: 'nearest'}); }
+});
+function go(r) { cur = home(r); open = r.i; history.replaceState(null, '', '#' + r.id); $('hits').innerHTML = ''; draw(); $('rec').scrollIntoView({block: 'center'}); }
+function hits(q, final) {
+  const hs = RW.find(D.rows, q), ex = hs.filter(r => r.key === RW.key(q));
+  if (final && ex.length === 1) return go(ex[0]);
+  if (!q.trim()) { $('hits').innerHTML = ''; return; }
+  if (open !== null) { open = null; draw(); }
+  if (!hs.length) { $('hits').textContent = 'No row for ' + q + '. Write it as the survey does, for example R(4,16) or R(C4,K1,41).'; return; }
+  $('hits').innerHTML = hs.slice(0, 14).map(r => '<button class="hit" data-h="' + r.i + '"><i class="' + lvc(r) + '"></i>' + e(r.n) + ' <span>' + e(RW.tname(home(r))) + ', ' + e(RW.K[r.k].short) + '</span></button>').join('') + (hs.length > 14 ? '<span>and ' + (hs.length - 14) + ' more</span>' : '');
+}
+$('f').addEventListener('submit', ev => { ev.preventDefault(); if (D) hits($('q').value, true); });
+$('q').addEventListener('input', () => D && hits($('q').value, false));
+document.addEventListener('click', ev => { const h = ev.target.closest('[data-h]'), x = ev.target.closest('[data-ex]'); if (h) { const r = D.rows[+h.dataset.h]; $('q').value = r.n; go(r); } if (x) { $('q').value = x.dataset.ex; hits(x.dataset.ex, true); } });
+document.getElementById('tsel').addEventListener('change', ev => { cur = ev.target.value; open = null; history.replaceState(null, '', cur === 'changes' ? '#changes' : '#t-' + cur.replace(/[^A-Za-z0-9]+/g, '-')); draw(); });
+function fromHash() { const h = location.hash.slice(1), r = D.rows.find(r => r.id === h), t = tables().find(t => 't-' + t.replace(/[^A-Za-z0-9]+/g, '-') === h); if (r) { cur = home(r); open = r.i; } else if (t) { cur = t; open = null; } else if (h === 'changes' && H) { cur = 'changes'; open = null; } draw(); if (r && $('rec')) $('rec').scrollIntoView({block: 'center'}); }
+const R0 = 'https://github.com/chrispbsmolen/ramsey-witnesses/';
+RW.load(n => $('st').textContent = 'Loading the table, ' + Math.round(n / 1024) + ' KB received.').then(async d => { D = d; document.querySelectorAll('[data-at]').forEach(a => a.href = R0 + a.dataset.at.replace('/', '/' + D.tag + '/')); $('tagname').textContent = D.tag; const seen = {}; D.rows.forEach(r => { let k = r.f === 'c' ? 'c|' + r.p.join(',').toLowerCase().replace(/\s/g, '') : 'p|' + r.t + '|' + r.p.join(',').toLowerCase().replace(/\s/g, ''); if (seen[k]) { seen[k]++; k += '#' + seen[k]; } else seen[k] = 1; r.hk = k; });
+  try { const hr = await fetch('history.json'); if (!hr.ok) throw new Error('HTTP ' + hr.status); H = await hr.json(); const L = H.editions[H.editions.length - 1];
+    $('ed').innerHTML = '<span><b>Edition of ' + e(L.date) + '</b>, tag <span style="white-space:nowrap">' + e(L.tag) + '</span>, for revision 18 of the survey.</span><span>' + H.editions.length + ' editions since ' + e(H.editions[0].date) + '.</span><button data-t="changes">What changed in each edition</button>'; } catch (err) { $('ed').textContent = 'The list of editions did not load. The table below is the edition tagged ' + D.tag + '.'; }
+  $('exs').innerHTML = ['R(5,15)', 'R(3,23)', 'R(3,3,3)', 'R(C4,C4)'].filter(x => D.rows.some(r => r.key === RW.key(x))).map(x => '<button data-ex="' + e(x) + '">' + e(x) + '</button>').join(' '); open = null; if (location.hash.length > 1) fromHash(); else draw(); addEventListener('hashchange', fromHash); })
+  .catch(err => { document.body.classList.add('nodata'); $('th').innerHTML = '<h2>The table did not load</h2><p id="st"></p>'; $('key').hidden = true; $('st').textContent = 'The reason given: ' + err.message + '. Reload the page to try again.'; $('ed').textContent = 'The edition is not known because the table did not load.'; $('exw').hidden = true; document.querySelectorAll('[data-at]').forEach(a => a.hidden = true); const tn = $('tagname'); if (tn) tn.textContent = 'unknown (the table did not load)'; });
+}</script>
+</body></html>

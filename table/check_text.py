@@ -20,7 +20,7 @@ CRLF = ['phase2/coverage.csv', 'phase2/witnesses/manifest.csv', 'phase2/checks/l
         'phase3/coverage_VI_X.csv', 'phase3/coverage_XII_XIII.csv']
 PROSE = ['README.md', 'CORRECTIONS.md', 'CITATION.cff', 'phase2/README.md', 'phase2/NOTES.md', 'phase2/COVERAGE.md',
          'phase2/CHECKS.md', 'table/COLUMNS.md', 'table/CURRENT.md', 'registration/README.md',
-         'registration/REGISTRATION_intake.md', 'intake/witnesses/NOTICE.md', '.github/ISSUE_TEMPLATE/offer_a_witness.md',
+         'registration/REGISTRATION_intake.md', 'intake/witnesses/NOTICE.md', '.github/ISSUE_TEMPLATE/submit_a_lower_bound.md',
          'phase3/README.md', 'phase3/README_section.md', 'phase3/COVERAGE.md', 'phase3/VERIFICATION_LOG.md',
          'intake/subgraph/README.md', 'phase3/checker_tests/README.md', 'phase3/COVERAGE_III.md',
          'phase3/VERIFICATION_LOG_III.md', 'phase3/checker_tests_III/README.md', 'third_party/circulant-Ramsey/NOTICE.md',

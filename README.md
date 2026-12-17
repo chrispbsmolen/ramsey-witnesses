@@ -16,8 +16,8 @@ shares no solver code with `clique.c`.
 This edition, tagged `table-2026-12-14`, has rows for every table of revision 18 of the survey that gives lower
 bounds. Table Ib gives upper bounds only and has none. Each row of `table/cells.csv` and of the five
 `phase3/coverage*.csv` files says whether a witness for it was checked here and how, and the current table below
-counts the rows of each kind. New bounds and corrections are added in later editions, each tagged with its date. To offer
-a witness or report an error, open a GitHub issue or write to chrispbsmolen@gmail.com.
+counts the rows of each kind. New bounds and corrections are added in later editions, each tagged with its date. To submit
+a lower bound or report an error, open a GitHub issue or write to chrispbsmolen@gmail.com.
 
 ## How to use this
 
@@ -150,8 +150,8 @@ Checked witnesses that give more than the survey's table:
 | R(3,3,3,7) | 247 [6.2.h (derived, unpublished explicit)] | 259 | built here by Robertson's construction (Electron. J. Combin. 6 (1999) #R3, Part Two) from Geoffrey Exoo's (3,3,7;84) coloring | built here from a published construction | two checkers, every color | implied by the survey's own items | 2026-11-29 |
 | R(C4,C4,C4,C4,C4,C4) | 34 [Ex22] | 37 | Daniel Kirtchakov | third party: public file | two checkers, every color | above the survey table | 2026-12-09 |
 
-Intake: 17 accepted, 1 pending, 0 recorded as claims with no file checked here (`table/CURRENT.md`). To offer a witness, open a GitHub issue
-with the template "Offer a witness".
+Intake: 17 accepted, 1 pending, 0 recorded as claims with no file checked here (`table/CURRENT.md`). To submit a lower bound, open a GitHub issue
+with the template "Submit a lower bound".
 
 ## Results of 4 November 2026 (phase 1)
 

@@ -155,8 +155,8 @@ current = '\n'.join([
     '\n'.join(sum1), '', '\n'.join(sum3), '',
     "Checked witnesses that give more than the survey's table:", '', tabove, '',
     'Intake: %d accepted, %d pending, %d recorded as claims with no file checked here'
-    % (tint['accepted'], tint['pending'], tint['noted']) + ' (`table/CURRENT.md`). To offer a witness, open a GitHub issue',
-    'with the template "Offer a witness".'])
+    % (tint['accepted'], tint['pending'], tint['noted']) + ' (`table/CURRENT.md`). To submit a lower bound, open a GitHub issue',
+    'with the template "Submit a lower bound".'])
 phase2 = rd('phase2/README_section.md') + '\n' if os.path.exists('phase2/README_section.md') else ''
 phase3 = rd('phase3/README_section.md') + '\n' if os.path.exists('phase3/README_section.md') else ''
 fl = rd('results/fetch_log.txt').split('\n'); fetch_ok = sum(1 for l in fl if l.startswith('OK ')); fetch_n = len(fl) - 1
@@ -179,8 +179,8 @@ shares no solver code with `clique.c`.
 This edition, tagged `table-2026-12-14`, has rows for every table of revision 18 of the survey that gives lower
 bounds. Table Ib gives upper bounds only and has none. Each row of `table/cells.csv` and of the five
 `phase3/coverage*.csv` files says whether a witness for it was checked here and how, and the current table below
-counts the rows of each kind. New bounds and corrections are added in later editions, each tagged with its date. To offer
-a witness or report an error, open a GitHub issue or write to chrispbsmolen@gmail.com.
+counts the rows of each kind. New bounds and corrections are added in later editions, each tagged with its date. To submit
+a lower bound or report an error, open a GitHub issue or write to chrispbsmolen@gmail.com.
 
 ## How to use this
 

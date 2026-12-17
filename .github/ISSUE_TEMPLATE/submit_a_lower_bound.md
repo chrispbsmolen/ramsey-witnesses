@@ -1,5 +1,5 @@
 ---
-name: Offer a witness
+name: Submit a lower bound
 about: A file that gives a lower bound on a Ramsey number
 title: "Witness for R(k,l) >= n"
 ---
@@ -18,5 +18,5 @@ the file is linked, not stored
 
 **Where it was first made public, and when**:
 
-Every offered file is checked as described in `registration/REGISTRATION_intake.md`, and the result is recorded in
+Every file submitted is checked as described in `registration/REGISTRATION_intake.md`, and the result is recorded in
 `table/intake.csv` whether or not it passes.
