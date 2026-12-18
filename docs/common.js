@@ -8,9 +8,11 @@ RW.kind = r => r.s === 'two' && r.ck === 'two checkers and a cited theorem' ? 't
 RW.K = {
   two: {lv: 1, short: 'Two checkers'}, ver: {lv: 1, short: 'Two checkers (VERIFIED)'},
   thm: {lv: 2, short: 'Two checkers and a cited theorem'}, one: {lv: 3, short: 'One checker'},
-  cited: {lv: 4, short: 'CITED'}, conj: {lv: 4, short: 'CONJECTURE'}, none: {lv: 5, short: 'No checked witness for the survey value'},
+  cited: {lv: 4, short: 'Survey bound, no file checked here'}, conj: {lv: 4, short: 'Conjecture in the survey, no file checked here'}, none: {lv: 5, short: 'No checked witness for the survey value'},
   same: {lv: 0, short: 'Same as another row'}, nosurvey: {lv: 6, short: 'No survey value'}
 };
+// The data's label, except the two the repository writes as codes (CITED, CONJECTURE), which are named in words.
+RW.lab = r => (r.s === 'cited' || r.s === 'conj') ? RW.K[r.s].short : r.lab;
 RW.key = s => String(s).toLowerCase().replace(/^\s*r\s*[_(]?\s*/, '').replace(/[()\s]+/g, ',').replace(/,+/g, ',').replace(/^,|,$/g, '');
 RW.slug = r => (r.t + '-' + r.p.join('-')).replace(/[^A-Za-z0-9]+/g, '-').replace(/^-|-$/g, '');
 RW.load = async (onProgress) => {
@@ -43,7 +45,7 @@ RW.rec = (r, repo) => {
   add(r.f === 'c' || r.sk === 'bounds' || r.sk === 'lower bound' ? 'Survey lower bound' : 'Survey value', sv);
   const ot = (r.ot || '').match(/^(\S+) lists (.+)$/);
   add('Survey tables', r.f === 'c' && r.t.includes('/') ? e(r.t) + ', as written in results/coverage.csv' + (ot ? '. The lower bound above is from Table ' + e(r.lt) + '. ' + (ot[1] === 'text' ? 'The survey\'s text gives ' : 'Table ' + e(ot[1]) + ' prints ') + e(ot[2]) : '') : r.f === 'c' && (!r.t || r.t === 'other') ? 'none given in results/coverage.csv or table/cells.csv' : '');
-  add('Status here', e(r.lab));
+  add('Status here', e(RW.lab(r)));
   add('Bound from the witness', r.b ? e(r.b) + (r.up ? ', above the survey value' : '') : '');
   add('Witness file', r.file ? '<a href="' + e(r.file) + '">' + e(r.fn || r.file) + '</a>' : e(r.fn));
   add('Credit', e(r.cr));

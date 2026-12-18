@@ -16,4 +16,4 @@ After a new edition is tagged, run from the repository root:
     python3 site/make_data.py docs/data.json TAG COMMIT
     python3 site/make_history.py docs/history.json
 
-TAG is the new tag and COMMIT the commit it names. The page reads the edition, its links to the data files and the build line from these two files. `docs/index.html` names the survey's revision (18, of 24 April 2026) in the edition strip and the footer, and changes only when that revision does.
+TAG is the new tag and COMMIT the commit it names. The page reads the edition, its links to the data files and the build line from these two files. `docs/index.html` names the survey's revision (18, of 24 April 2026) in two places, both at the foot of the page (the edition line and the text under it), and changes only when that revision does.
