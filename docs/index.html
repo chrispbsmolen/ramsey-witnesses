@@ -45,6 +45,11 @@ h1,h2,h3{font-family:'Libre Caslon Text',Georgia,serif;font-weight:400;line-heig
 nav.pick{--tl:light-dark(#9a9da5,#55585f);display:flex;flex-wrap:wrap;align-items:flex-end;gap:10px 30px;border-bottom:1px solid var(--tl)}
 .pg>span{display:block;font-size:15px;font-weight:600;color:var(--ink);padding:0 0 6px 2px}.pg>span i{font-style:normal}.pg>span sub{font-size:.75em;vertical-align:sub;line-height:0}
 .pg>div{display:flex;gap:2px}
+/* every tab the same width, filling the table panel: one grid of 23 equal columns, a fixed gap between sections, "Survey text" two columns wide */
+nav.pick{display:grid;grid-template-columns:repeat(4,minmax(0,1fr)) 18px repeat(5,minmax(0,1fr)) 18px repeat(4,minmax(0,1fr)) 18px repeat(4,minmax(0,1fr)) 18px repeat(6,minmax(0,1fr));column-gap:2px;row-gap:0;align-items:end}
+.pg,.pg>div{display:contents}.pg>span{grid-row:1;white-space:nowrap}.pg button{grid-row:2;min-width:0;padding-inline:4px;white-space:nowrap}
+.pg:nth-child(1)>span{grid-column:1/5}.pg:nth-child(2)>span{grid-column:6/11}.pg:nth-child(3)>span{grid-column:12/16}.pg:nth-child(4)>span{grid-column:17/21}.pg:nth-child(5)>span{grid-column:22/28}
+.pg:nth-child(1) button:nth-child(1){grid-column:1}.pg:nth-child(1) button:nth-child(2){grid-column:2}.pg:nth-child(1) button:nth-child(3){grid-column:3}.pg:nth-child(1) button:nth-child(4){grid-column:4}.pg:nth-child(2) button:nth-child(1){grid-column:6}.pg:nth-child(2) button:nth-child(2){grid-column:7}.pg:nth-child(2) button:nth-child(3){grid-column:8}.pg:nth-child(2) button:nth-child(4){grid-column:9}.pg:nth-child(2) button:nth-child(5){grid-column:10}.pg:nth-child(3) button:nth-child(1){grid-column:12}.pg:nth-child(3) button:nth-child(2){grid-column:13}.pg:nth-child(3) button:nth-child(3){grid-column:14}.pg:nth-child(3) button:nth-child(4){grid-column:15}.pg:nth-child(4) button:nth-child(1){grid-column:17}.pg:nth-child(4) button:nth-child(2){grid-column:18}.pg:nth-child(4) button:nth-child(3){grid-column:19}.pg:nth-child(4) button:nth-child(4){grid-column:20}.pg:nth-child(5) button:nth-child(1){grid-column:22}.pg:nth-child(5) button:nth-child(2){grid-column:23}.pg:nth-child(5) button:nth-child(3){grid-column:24}.pg:nth-child(5) button:nth-child(4){grid-column:25}.pg:nth-child(5) button:nth-child(5){grid-column:26 / span 2}.pg button{justify-self:stretch}
 .pg button{font:inherit;font-size:14px;min-width:2.8em;padding:6px 11px;min-height:36px;border:1px solid var(--tb,var(--tl));border-bottom:0;border-radius:8px 8px 0 0;background:var(--tc,var(--soft));color:var(--ink);cursor:pointer}
 .pg button[aria-current=true]{background:var(--bg);position:relative;z-index:1;margin-bottom:-1px;padding-bottom:7px}
 main.lay>section{border:1px solid light-dark(#9a9da5,#55585f);border-top:0;border-radius:0 0 12px 12px;padding:22px 24px 26px}
@@ -198,7 +203,7 @@ RW.load(n => $('st').textContent = 'Loading the table, ' + Math.round(n / 1024) 
 (()=>{const nav=document.getElementById('tabs'),b=document.body;let busy=false;
 const fit=()=>{if(busy)return;busy=true;b.classList.remove('narrow');
  const gs=[...nav.querySelectorAll('.pg')];const tops=new Set(gs.map(g=>Math.round(g.getBoundingClientRect().top)));
- const wraps=gs.length===0?false:(tops.size>1||nav.scrollWidth>nav.clientWidth+1);
+ const wraps=gs.length===0?false:(tops.size>1||nav.scrollWidth>nav.clientWidth+1||[...nav.querySelectorAll('button')].some(x=>x.scrollWidth>x.clientWidth+1));
  if(wraps)b.classList.add('narrow');busy=false};
 new ResizeObserver(fit).observe(document.querySelector('main.lay'));new MutationObserver(fit).observe(nav,{childList:true});
 if(document.fonts)document.fonts.ready.then(fit);fit();})();
