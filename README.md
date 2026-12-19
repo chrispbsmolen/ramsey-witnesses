@@ -11,6 +11,15 @@ bounds) searches for a clique of the forbidden size. `selftest.py` checks the so
 graphs and on planted cliques and corrupted witnesses; `crosscheck.py` rechecks some witnesses with networkx, which
 shares no solver code with `clique.c`.
 
+## Edition of 19 December 2026
+
+This edition, tagged `table-2026-12-19`, adds checked witnesses for R(3,39) to R(3,43), each above the survey's lower
+bound: R(3,39) >= 294, R(3,40) >= 305, R(3,41) >= 317, R(3,42) >= 327 and R(3,43) >= 340. They are the certificates of
+Coniglio, Furini, Ljubic, San Segundo, Thuerauf and Traversi (arXiv:2608.18769). Each was checked here by one exact
+checker, `clique.c`, on every color, under Amendment 2 of `registration/REGISTRATION_intake.md`, which was written
+after the check had been run. The table labels them One checker. Their check records are in `intake/checks/`.
+The certificate for R(3,44) is still being checked.
+
 ## Edition of 14 December 2026
 
 This edition, tagged `table-2026-12-14`, has rows for every table of revision 18 of the survey that gives lower
@@ -64,8 +73,8 @@ table that copy a phase label unchanged.
 | survey value (revision 18) | cells |
 |---|---|
 | witness checked by two independent checkers | 106 |
-| witness checked by one checker | 69 |
-| no witness checked here | 30 |
+| witness checked by one checker | 74 |
+| no witness checked here | 25 |
 | no survey value | 4 |
 
 The survey (revision 18) numbers its tables Ia, Ib, IIa, IIb, IIc, IIIa, IIIb, IVa, IVb, IVc, Va, Vb,
@@ -83,7 +92,7 @@ Table XII.
 | Ia | 61 | 17 | 40 | 1 | 3 |
 | IIa | 39 | 27 | 7 | 5 | 0 |
 | IIa/Ia | 4 | 3 | 1 | 0 | 0 |
-| IIb | 26 | 1 | 8 | 17 | 0 |
+| IIb | 26 | 1 | 13 | 12 | 0 |
 | IIc | 8 | 5 | 0 | 3 | 0 |
 | IIc/Ia | 5 | 4 | 0 | 1 | 0 |
 | XIa | 26 | 23 | 2 | 1 | 0 |
@@ -91,7 +100,7 @@ Table XII.
 | XIII | 1 | 1 | 0 | 0 | 0 |
 | text | 16 | 14 | 0 | 2 | 0 |
 | (blank) | 1 | 0 | 0 | 0 | 1 |
-| all | 209 | 106 | 69 | 30 | 4 |
+| all | 209 | 106 | 74 | 25 | 4 |
 
 | survey table | rows | VERIFIED | CITED | CONJECTURE | a label that begins SAME AS | file |
 |---|---|---|---|---|---|---|
@@ -137,6 +146,11 @@ Checked witnesses that give more than the survey's table:
 | R(3,30) | 197 [FuLS] | 199 | Coniglio, Furini, Ljubic, San Segundo, Thuerauf, Traversi, certificates (arXiv:2608.18769) | third party: public file | one checker, every color | above the survey table | 2026-11-04 |
 | R(3,31) | 208 [FuLS] | 210 | Coniglio, Furini, Ljubic, San Segundo, Thuerauf, Traversi, certificates (arXiv:2608.18769) | third party: public file | one checker, every color | above the survey table | 2026-11-04 |
 | R(3,32) | 217 [LiLi] | 219 | Coniglio, Furini, Ljubic, San Segundo, Thuerauf, Traversi, certificates (arXiv:2608.18769) | third party: public file | one checker, every color | above the survey table | 2026-11-04 |
+| R(3,39) | 290 [LiaX] | 294 | Coniglio, Furini, Ljubic, San Segundo, Thuerauf, Traversi, certificates (arXiv:2608.18769) | third party: public file | one checker, every color | above the survey table | 2026-12-19 |
+| R(3,40) | 298 [LiaX] | 305 | Coniglio, Furini, Ljubic, San Segundo, Thuerauf, Traversi, certificates (arXiv:2608.18769) | third party: public file | one checker, every color | above the survey table | 2026-12-19 |
+| R(3,41) | 311 [FuLS] | 317 | Coniglio, Furini, Ljubic, San Segundo, Thuerauf, Traversi, certificates (arXiv:2608.18769) | third party: public file | one checker, every color | above the survey table | 2026-12-19 |
+| R(3,42) | 320 [FuLS] | 327 | Coniglio, Furini, Ljubic, San Segundo, Thuerauf, Traversi, certificates (arXiv:2608.18769) | third party: public file | one checker, every color | above the survey table | 2026-12-19 |
+| R(3,43) | 333 [FuLS] | 340 | Coniglio, Furini, Ljubic, San Segundo, Thuerauf, Traversi, certificates (arXiv:2608.18769) | third party: public file | one checker, every color | above the survey table | 2026-12-19 |
 | R(5,5,5,5,5) | 41626 [Row5] | 44338 | Courties, github.com/JuloJC/multicolour-ramsey-numbers, commit d9ca62fe0307bebf00e519103cb711e588b69a5f (6 Nov 2026), records/R_5_5_5_5_5_n44337_firstrow.txt (CC0 1.0) | third party: public file | two checkers, symmetry-reduced | above the survey table | 2026-11-12 |
 | R(3,3,9) | 129 [Ex18] | 133 | Lachlan Dauth, Neighbourhood counting and new bounds for small three-colour Ramsey numbers (preprint), ancillary data | third party: public file | one checker, every color | above the survey table | 2026-11-04 |
 | R(3,3,11) | 174 [ExT] | 183 | Lachlan Dauth, Neighbourhood counting and new bounds for small three-colour Ramsey numbers (preprint), ancillary data | third party: public file | one checker, every color | above the survey table | 2026-11-04 |
@@ -150,7 +164,7 @@ Checked witnesses that give more than the survey's table:
 | R(3,3,3,7) | 247 [6.2.h (derived, unpublished explicit)] | 259 | built here by Robertson's construction (Electron. J. Combin. 6 (1999) #R3, Part Two) from Geoffrey Exoo's (3,3,7;84) coloring | built here from a published construction | two checkers, every color | implied by the survey's own items | 2026-11-29 |
 | R(C4,C4,C4,C4,C4,C4) | 34 [Ex22] | 37 | Daniel Kirtchakov | third party: public file | two checkers, every color | above the survey table | 2026-12-09 |
 
-Intake: 17 accepted, 1 pending, 0 recorded as claims with no file checked here (`table/CURRENT.md`). To submit a lower bound, open a GitHub issue
+Intake: 22 accepted, 1 pending, 0 recorded as claims with no file checked here (`table/CURRENT.md`). To submit a lower bound, open a GitHub issue
 with the template "Submit a lower bound".
 
 ## Results of 4 November 2026 (phase 1)
