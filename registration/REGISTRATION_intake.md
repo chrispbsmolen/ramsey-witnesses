@@ -79,3 +79,23 @@ A witness for a cell whose forbidden graphs are not all complete is checked the 
 (`registration/REGISTRATION_phase3.md`, "Verification protocol", with its Amendments 2 to 4). Two independent exact
 checkers run on every color, and every color gets a planted copy and a one-vertex-larger control. `verify_ramsey.py`
 checks cliques only and is not run on those colors. Everything else in this registration is unchanged.
+
+## Amendment 2 (19 Dec 2026)
+Written 19 Dec 2026 by Christopher Smolen, after the checks it covers had been run. It was not adopted before them.
+
+A witness may be accepted when one exact checker, `clique.c` of this repository, has checked every color of it. Its
+row says "one checker, every color", and the table labels it One checker, as it labels the phase-1 witnesses checked
+the same way. For such a witness:
+- `clique.c` runs on every color of the whole object, or on pieces that together cover it exactly. A symmetry used
+  to make the pieces is verified on the file itself, and the row and the scripts as run say how the pieces were made.
+- The controls of this registration are run with `clique.c`.
+- The logs, the scripts as run and the SHA-256 of every input are stored under `intake/checks/`, in the
+  witness's own folder or in a run folder that its `CHECKS.md` names.
+- `gen0.c` is not run. Nor is `verify_ramsey.py`, which calls `clique.c` and would repeat the same search.
+
+If a second checker is later run on such a witness and passes, its row becomes two checkers in a commit of its own.
+Witnesses checked by both programs keep their label. Everything else in this registration is unchanged.
+
+The first witnesses under this amendment are the certificates for R(3,39) to R(3,43) of Coniglio, Furini, Ljubic,
+San Segundo, Thuerauf and Traversi (arXiv:2608.18769). Their check by `clique.c` took about 990 hours, the elapsed
+times of the pieces it was split into added up.
