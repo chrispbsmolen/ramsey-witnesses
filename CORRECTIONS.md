@@ -3,6 +3,17 @@
 One entry per change: date, what changed, why, and who asked (with their agreement to be named). Requests go to a
 GitHub issue or to chrispbsmolen@gmail.com.
 
+## 19 December 2026
+
+- The credit for the witness files of Nagda, Raghavan and Thakurta (arXiv:2603.09172) read "Nagda, Raghavan and
+  Thakurta (AlphaEvolve), arXiv:2603.09172, witness matrices". It now reads "Nagda, Raghavan and Thakurta,
+  arXiv:2603.09172, witness matrices". Whether AI tools were used in the work that found a result is now recorded in
+  the new column `ai_tools_used` of `table/register.csv`. It says Yes for these files and for those of Cremer, of
+  Dauth, of ste-al and of Kirtchakov, as each says in the place that `table/ai_tools.csv` gives, and for the four
+  files found here by search. The closed record `sources/sources.csv` keeps its name for the source.
+  `table/credits_shown.csv` gives the credit shown, and one intake row of `table/intake.csv` that quoted the credit
+  now points to that file. Asked by Christopher Smolen.
+
 ## 14 December 2026
 
 - In `phase3/coverage.csv`, the 20 rows of Table Va with G = P_s and H = C_r, r even and s <= r, take their

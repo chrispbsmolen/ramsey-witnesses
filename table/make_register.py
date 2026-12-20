@@ -49,7 +49,7 @@ WITNESS_CHECKS = {'two checkers, every color', 'two checkers, symmetry-reduced',
                   'one checker, every color'}
 
 COLS = ['witness_id', 'cell', 'colors', 'n', 'n_measured_here', 'bound_from_witness', 'claimed_bound', 'origin', 'file_credit',
-        'public_date', 'construction_credit', 'bound_credit', 'survey_basis', 'license', 'held', 'file', 'url',
+        'public_date', 'construction_credit', 'ai_tools_used', 'bound_credit', 'survey_basis', 'license', 'held', 'file', 'url',
         'sha256', 'canonical_hash', 'checks', 'check_scope', 'check_date', 'check_record', 'label_in_phase',
         'registration', 'entered_on', 'decision', 'record_of', 'notes']
 
@@ -69,6 +69,10 @@ def n_of(fmt, path):
 cov1 = {key(c['parameters']): c for c in rd('results/coverage.csv')}
 cov2 = {key(c['cell']): c for c in rd('phase2/coverage.csv')}
 src = {s['source']: s for s in rd('sources/sources.csv')}
+# a credit shown differently from the closed record's name (table/credits_shown.csv, each with its CORRECTIONS.md entry).
+# The closed record itself is not rewritten
+for x in rd('table/credits_shown.csv'):
+    src[x['source']] = dict(src[x['source']], name=x['credit_shown'])
 claims1 = {(key(c['parameters']), c['source']): c['where_claimed'] for c in rd('sources/claims.csv')}
 cross = {l.split(':')[0] for l in open('results/crosscheck_output.txt') if ': n = ' in l}
 RUN_DATE = {'cloud': '2026-11-03', 'cloud_constructions': '2026-11-03', 'repo': '2026-11-04'}
@@ -196,6 +200,23 @@ for i in intake:
              entered_on=i['decision_on'] or i['received_on'], decision=i['decision'],
              record_of='table/intake.csv', notes=i['notes']))
 
+# AI tools used: Yes, Unclear or No as the credited authors say (table/ai_tools.csv names the row, or the
+# start of its witness_id, and where they say it). Blank where the source does not say
+AI = rd('table/ai_tools.csv')
+def ai_match(wid, a):
+    return any(wid == k or (k.endswith('*') and wid.startswith(k[:-1])) for k in a['witness_ids'].split(';'))
+for a in AI:
+    if a['ai_tools_used'] not in ('Yes', 'Unclear', 'No'):
+        raise SystemExit('table/ai_tools.csv: %s: the answer is not Yes, Unclear or No' % a['witness_ids'])
+    for k in a['witness_ids'].split(';'):
+        if not any(ai_match(r['witness_id'], dict(a, witness_ids=k)) for r in reg):
+            raise SystemExit('table/ai_tools.csv: %s matches no row' % k)
+for r in reg:
+    hit = [a for a in AI if ai_match(r['witness_id'], a)]
+    if len(hit) > 1:
+        raise SystemExit('table/ai_tools.csv: %s is matched by more than one row' % r['witness_id'])
+    r['ai_tools_used'] = hit[0]['ai_tools_used'] if hit else ''
+
 for r in reg:
     for col, allowed in (('origin', ORIGINS), ('checks', CHECKS), ('survey_basis', BASES)):
         if r[col] and r[col] not in allowed:
@@ -242,7 +263,8 @@ for k in allcells:
                       label_phase2=cov2[k]['label'] if k in cov2 else '', status_now=now,
                       best_bound=best['bound_from_witness'] if best else '',
                       best_witness=best['witness_id'] if best else '', best_origin=best['origin'] if best else '',
-                      best_file_credit=best['file_credit'] if best else '', best_checks=best['checks'] if best else '',
+                      best_file_credit=best['file_credit'] if best else '',
+                      best_ai_tools_used=best['ai_tools_used'] if best else '', best_checks=best['checks'] if best else '',
                       above_survey='yes' if best and lo is not None and int(best['bound_from_witness']) > lo else '',
                       witnesses=str(len(ws)),
                       same_bound=';'.join(r['witness_id'] for r in ws if best and r is not best
@@ -265,21 +287,25 @@ out = ['# Current table', '',
        'The five `phase3/coverage*.csv` files (the survey\'s Tables IIIa to X, XII and XIII) are not read for this '
        'page. One cell of Table XIII, R(C4,C4,C4,C4,C4,C4), is a cell of `table/cells.csv` and is on this page. The '
        'section "Current table" of `README.md` counts the rows of those five files, table by table.', '',
+       'AI tools used: Yes where the credited authors say that they used AI tools in the work that found the result. '
+       'Unclear where they say they used AI tools but not whether for that work. Blank where they do not say so. A file '
+       'built here from a published construction, or typed in from a printed paper, has the answer of the published '
+       'work, and the four files found here by search say Yes. `table/ai_tools.csv` says where each answer was given.', '',
        '## Checked witnesses above the survey\'s table', '',
-       '| number | survey [ref] | bound from the witness | file credit | origin | checks | survey basis | entered |',
-       '|---|---|---|---|---|---|---|---|']
+       '| number | survey [ref] | bound from the witness | file credit | AI tools used | origin | checks | survey basis | entered |',
+       '|---|---|---|---|---|---|---|---|---|']
 for c in cells:
     if c['above_survey']:
         b = byid[c['best_witness']]
-        out.append('| %s | %s [%s] | %s | %s | %s | %s | %s | %s |' % (
-            R(c['cell']), c['survey_lower'], c['survey_ref'], c['best_bound'], b['file_credit'], b['origin'],
+        out.append('| %s | %s [%s] | %s | %s | %s | %s | %s | %s | %s |' % (
+            R(c['cell']), c['survey_lower'], c['survey_ref'], c['best_bound'], b['file_credit'], b['ai_tools_used'], b['origin'],
             b['checks'], b['survey_basis'], b['entered_on']))
 out += ['', '## Checked witnesses for cells the survey gives no lower bound', '',
-        '| number | bound from the witness | file credit | origin | checks | entered |', '|---|---|---|---|---|---|']
+        '| number | bound from the witness | file credit | AI tools used | origin | checks | entered |', '|---|---|---|---|---|---|---|']
 for c in cells:
     if c['status_now'] == 'no survey value' and c['best_witness']:
         b = byid[c['best_witness']]
-        out.append('| %s | %s | %s | %s | %s | %s |' % (R(c['cell']), c['best_bound'], b['file_credit'], b['origin'],
+        out.append('| %s | %s | %s | %s | %s | %s | %s |' % (R(c['cell']), c['best_bound'], b['file_credit'], b['ai_tools_used'], b['origin'],
                                                     b['checks'], b['entered_on']))
 out += ['', '## Survey values with no checked witness', '',
         '| number | survey [ref] | status on 4 November | phase-2 label |', '|---|---|---|---|']

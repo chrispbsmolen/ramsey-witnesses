@@ -21,7 +21,7 @@ def key(s):
 
 
 for f in ('table/register.csv', 'table/cells.csv', 'table/claims.csv', 'table/intake.csv', 'table/closed_inputs.csv',
-          'table/phase2_entered.csv'):
+          'table/phase2_entered.csv', 'table/ai_tools.csv', 'table/credits_shown.csv'):
     b = open(f, 'rb').read()
     assert b.count(b'\n') == b.count(b'\r\n'), f + ' is not CRLF'
 

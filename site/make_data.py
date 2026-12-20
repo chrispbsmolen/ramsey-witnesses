@@ -11,6 +11,10 @@ at_tag = lambda p: bool(p) and subprocess.run(['git', 'cat-file', '-e', '%s:%s' 
 # table/cells.csv keeps only the table that gives the survey lower bound
 cov = {r['parameters']: r for r in csv.DictReader(open('results/coverage.csv', newline=''))}
 reg = {r['witness_id']: r for r in csv.DictReader(open('table/register.csv', newline=''))}
+# where the authors say an AI tool was used (table/ai_tools.csv), for the link beside Yes
+ait = list(csv.DictReader(open('table/ai_tools.csv', newline='')))
+aiu = lambda w: next((a['url'] for a in ait if any(w['witness_id'] == k or (k.endswith('*') and w['witness_id'].startswith(k[:-1]))
+                                                     for k in a['witness_ids'].split(';'))), '')
 ST = {'survey value: witness checked by two checkers': 'two', 'survey value: witness checked by one checker': 'one',
       'survey value: no checked witness': 'none', 'no survey value': 'nosurvey'}
 rows = []
@@ -24,7 +28,8 @@ for r in csv.DictReader(open('table/cells.csv', newline='')):
     rec = w['check_record'].split(',')[0].strip() if w else ''
     rows.append(dict(f='c', t=t, p=p, n='R(' + ', '.join(p) + ')', sv=r['survey_lower'], ref=r['survey_ref'],
         lab=r['status_now'], s=ST.get(r['status_now'], 'none'), b=r['best_bound'], up=r['above_survey'] == 'yes',
-        cr=r['best_file_credit'], o=r['best_origin'], ck=r['best_checks'], file=f,
+        cr=r['best_file_credit'], ai=w['ai_tools_used'] if w else '', aiu=aiu(w) if w and w['ai_tools_used'] else '',
+        o=r['best_origin'], ck=r['best_checks'], file=f,
         fn=(w['file'] or w['url'].rsplit('/', 1)[-1]) if w else '', rec=rec,
         recu=(blob(rec) if '.' in rec.rsplit('/', 1)[-1] else tree(rec)) if at_tag(rec) else '',
         lic=w['license'] if w else '', nw=r['witnesses'], lt=r['survey_tables'], ot=c.get('other_table_values', '')))

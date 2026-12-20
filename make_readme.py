@@ -7,6 +7,8 @@ S = json.load(open('results/summary.json'))
 led = {r['id']: r for r in csv.DictReader(open('results/ledger.csv'))}
 cov = list(csv.DictReader(open('results/coverage.csv')))
 src = list(csv.DictReader(open('sources/sources.csv')))   # the closed phase-1 list (table/closed_inputs.csv)
+shown = {x['source']: x['credit_shown'] for x in csv.DictReader(open('table/credits_shown.csv'))}
+src = [dict(x, name=shown.get(x['source'], x['name'])) for x in src]   # credits shown as table/credits_shown.csv says
 src3 = list(csv.DictReader(open('phase3/sources.csv')))   # the phase-3 sources whose files are stored or used
 rd = lambda f: open(f).read().strip() if os.path.exists(f) else '(not run)'
 fmt = lambda x: '{:,}'.format(int(x))
@@ -153,7 +155,12 @@ current = '\n'.join([
     'CELL each point to a row of `table/cells.csv`, and the %d labeled SAME AS TABLE XII CELL each point to a row of' % n_xii,
     'Table XII.', '',
     '\n'.join(sum1), '', '\n'.join(sum3), '',
-    "Checked witnesses that give more than the survey's table:", '', tabove, '',
+    "Checked witnesses that give more than the survey's table. AI tools used: Yes where the credited authors say that",
+    'they used AI tools in the work that found the result. Unclear where they say they used AI tools but not whether for',
+    'that work. Blank where they do not say so. A file built here from a published construction, or typed in from a',
+    'printed paper, has the answer of the published work, and the four files found here by search say Yes.',
+    '`table/ai_tools.csv` says where each answer was given.',
+    '', tabove, '',
     'Intake: %d accepted, %d pending, %d recorded as claims with no file checked here'
     % (tint['accepted'], tint['pending'], tint['noted']) + ' (`table/CURRENT.md`). To submit a lower bound, open a GitHub issue',
     'with the template "Submit a lower bound".'])

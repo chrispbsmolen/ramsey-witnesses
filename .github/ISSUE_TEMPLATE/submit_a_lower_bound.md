@@ -13,6 +13,9 @@ file attached here. If the file is not yet public, say that you agree to its bei
 
 **Who made it**: the name to credit, and any graphs or papers it was built from
 
+**AI tools used**: Yes or No. Yes if AI tools were used in the work that found the file, and if so, for what. The
+table shows your answer as you give it
+
 **License**: the license under which the file may be stored here (for example CC BY 4.0, CC0 or MIT). Without one,
 the file is linked, not stored
 

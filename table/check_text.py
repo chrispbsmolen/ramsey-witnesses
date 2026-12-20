@@ -15,7 +15,7 @@ os.chdir(ROOT)
 CRLF = ['phase2/coverage.csv', 'phase2/witnesses/manifest.csv', 'phase2/checks/logs/INDEX.csv',
         'phase2/scripts_as_run/INDEX.csv', 'phase2/above_survey.csv', 'sources/manifest.csv', 'survey/search_notes.csv',
         'results/coverage.csv', 'table/register.csv', 'table/cells.csv', 'table/claims.csv', 'table/intake.csv',
-        'table/closed_inputs.csv', 'table/phase2_entered.csv', 'phase3/coverage.csv',
+        'table/closed_inputs.csv', 'table/phase2_entered.csv', 'table/ai_tools.csv', 'table/credits_shown.csv', 'phase3/coverage.csv',
         'phase3/cells_V.csv', 'phase3/cells_DS1rev18_tables_III_XIII.csv', 'phase3/coverage_III.csv', 'phase3/coverage_IV.csv',
         'phase3/coverage_VI_X.csv', 'phase3/coverage_XII_XIII.csv']
 PROSE = ['README.md', 'CORRECTIONS.md', 'CITATION.cff', 'phase2/README.md', 'phase2/NOTES.md', 'phase2/COVERAGE.md',

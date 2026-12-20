@@ -63,10 +63,14 @@ for t in tags:
     eds.append(dict(tag=t, date=name, iso=d, commit=git('rev-list', '-n1', t).strip(), rows=len(S), first=prev is None, changes=ch, corrections=[]))
     for key in S: rows.setdefault(key, [])
     prev = S
-# a CORRECTIONS.md section goes with the first edition on or after its date
+# a CORRECTIONS.md section goes with the first edition whose own CORRECTIONS.md has it, so that of two editions of one
+# date the section goes with the one that brought it (dates alone put it on the earlier one, found on 19 Dec 2026)
+def heads(tag):
+    try: return set(re.findall(r'^## (\d+ \w+ \d{4})', git('show', tag + ':CORRECTIONS.md'), re.M))
+    except subprocess.CalledProcessError: return set()
+H = {e['tag']: heads(e['tag']) for e in eds}
 for c, _ in corr:
-    ci = iso(c)
     for e in eds:
-        if e['iso'] >= ci: e['corrections'].append(c); break
+        if c in H[e['tag']]: e['corrections'].append(c); break
 json.dump(dict(first=tags[0], editions=eds, rows=rows), open(OUT, 'w'), separators=(',', ':'), ensure_ascii=False)
 for e in eds: print(e['tag'], e['rows'], 'rows', len(e['changes']), 'changes', e['corrections'])

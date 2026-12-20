@@ -23,6 +23,7 @@ columns `status_4_nov`, `label_phase2` and `label_in_phase`, with the meaning th
 | file_credit | who made or published the file |
 | public_date | the earliest dated public posting of the file (repository commit, Zenodo record, paper version), where recorded |
 | construction_credit | the graphs or colorings the file was built from, and their authors |
+| ai_tools_used | Yes where the credited authors say that they used AI tools in the work that found the result, No where they say they did not, Unclear where they say they used AI tools but not whether for that work, blank where they do not say so. A file built here from a published construction, or typed in from a printed paper, has the answer of the published work. The four files found here by search say Yes. From `table/ai_tools.csv`, which gives for each answer the rows it covers (witness_ids separated by semicolons, a final * marking the start of an id), where the authors say it and for what, its address, the page's date and the date it was read. For files submitted from 19 December 2026 on, the answer is the submitter's, from the issue template |
 | bound_credit | the survey's reference for the cell's value (revision 18), which may be a paper or a personal communication |
 | survey_basis | for witnesses, compared with the survey's table only: in the survey table (the bound is at most the table's value), implied by the survey's own items (above the table, but given by items and entries of the survey itself), or above the survey table. Blank for rows that are not witnesses and for cells with no survey value |
 | license | the license found for the file |
@@ -40,10 +41,13 @@ columns `status_4_nov`, `label_phase2` and `label_in_phase`, with the meaning th
 | record_of | the input the row comes from |
 | notes | as in the record |
 
+A file credit can be shown differently from the name in a closed record, without changing that record:
+`table/credits_shown.csv` gives the source, the credit shown and its entry in `CORRECTIONS.md`.
+
 ## cells.csv: one row per cell
 
 `status_4_nov` and `label_phase2` are copied from the closed records. `status_now` says whether the survey's value has
-a witness checked here, and by how many checkers. `best_*` describe the witness giving the largest bound. `same_bound`
+a witness checked here, and by how many checkers. `best_*` describe the witness giving the largest bound, `best_ai_tools_used` included. `same_bound`
 lists other witnesses giving that bound. `received_not_counted` lists intake rows that are not accepted witnesses, and
 `claims` the claims recorded for the cell.
 

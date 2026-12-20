@@ -99,3 +99,13 @@ Witnesses checked by both programs keep their label. Everything else in this reg
 The first witnesses under this amendment are the certificates for R(3,39) to R(3,43) of Coniglio, Furini, Ljubic,
 San Segundo, Thuerauf and Traversi (arXiv:2608.18769). Their check by `clique.c` took about 990 hours, the elapsed
 times of the pieces it was split into added up.
+
+## Amendment 3 (19 Dec 2026)
+Written 19 December 2026 by Christopher Smolen.
+
+Each witness row says whether the credited authors used AI tools in the work that found the result: Yes, or No, where
+they say so, Unclear where they say they used AI tools but not whether for that work, and blank where they do not say
+so. A file built here from a published construction, or typed in from a printed paper, has the answer of the published
+work. For a file submitted with the issue template "Submit a lower bound", the answer is the submitter's.
+`table/ai_tools.csv` records each answer, the rows it covers and where it was given. The answer does not change how a
+file is checked or whether it is accepted.

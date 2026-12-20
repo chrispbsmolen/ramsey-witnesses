@@ -49,6 +49,7 @@ RW.rec = (r, repo) => {
   add('Bound from the witness', r.b ? e(r.b) + (r.up ? ', above the survey value' : '') : '');
   add('Witness file', r.file ? '<a href="' + e(r.file) + '">' + e(r.fn || r.file) + '</a>' : e(r.fn));
   add('Credit', e(r.cr));
+  add('AI tools used', r.ai ? e(r.ai) + (r.aiu ? ' (<a href="' + e(r.aiu) + '">where this is said</a>)' : '') : '');
   add(r.f === 'c' ? 'Origin' : 'Construction', e(r.o));
   add('Checks', e(r.ck));
   add('Check record', r.recu ? '<a href="' + e(r.recu) + '">' + e(r.rec) + '</a>' : '');
