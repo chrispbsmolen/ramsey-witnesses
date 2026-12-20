@@ -11,6 +11,15 @@ bounds) searches for a clique of the forbidden size. `selftest.py` checks the so
 graphs and on planted cliques and corrupted witnesses; `crosscheck.py` rechecks some witnesses with networkx, which
 shares no solver code with `clique.c`.
 
+## Edition of 20 December 2026
+
+This edition, tagged `table-2026-12-20`, adds checked witnesses for R(3,33) to R(3,38), each above the survey's lower
+bound: R(3,33) >= 230, R(3,34) >= 239, R(3,35) >= 253, R(3,36) >= 261, R(3,37) >= 272 and R(3,38) >= 281. They are
+the certificates of Coniglio, Furini, Ljubic, San Segundo, Thuerauf and Traversi (arXiv:2608.18769), each checked here
+by one exact checker, `clique.c`, on every color, under Amendment 2 of `registration/REGISTRATION_intake.md`. The
+table labels them One checker, and their check records are in `intake/checks/`. 19 of the 25 certificates in Table 7
+of that paper are now in the table. R(3,44) is still being checked. R(3,45) to R(3,49) have not been checked here.
+
 ## Edition of 19 December 2026, second release
 
 This edition, tagged `table-2026-12-19b`, adds the column AI tools used. It says Yes where the credited authors say
@@ -83,8 +92,8 @@ table that copy a phase label unchanged.
 | survey value (revision 18) | cells |
 |---|---|
 | witness checked by two independent checkers | 106 |
-| witness checked by one checker | 74 |
-| no witness checked here | 25 |
+| witness checked by one checker | 80 |
+| no witness checked here | 19 |
 | no survey value | 4 |
 
 The survey (revision 18) numbers its tables Ia, Ib, IIa, IIb, IIc, IIIa, IIIb, IVa, IVb, IVc, Va, Vb,
@@ -102,7 +111,7 @@ Table XII.
 | Ia | 61 | 17 | 40 | 1 | 3 |
 | IIa | 39 | 27 | 7 | 5 | 0 |
 | IIa/Ia | 4 | 3 | 1 | 0 | 0 |
-| IIb | 26 | 1 | 13 | 12 | 0 |
+| IIb | 26 | 1 | 19 | 6 | 0 |
 | IIc | 8 | 5 | 0 | 3 | 0 |
 | IIc/Ia | 5 | 4 | 0 | 1 | 0 |
 | XIa | 26 | 23 | 2 | 1 | 0 |
@@ -110,7 +119,7 @@ Table XII.
 | XIII | 1 | 1 | 0 | 0 | 0 |
 | text | 16 | 14 | 0 | 2 | 0 |
 | (blank) | 1 | 0 | 0 | 0 | 1 |
-| all | 209 | 106 | 74 | 25 | 4 |
+| all | 209 | 106 | 80 | 19 | 4 |
 
 | survey table | rows | VERIFIED | CITED | CONJECTURE | a label that begins SAME AS | file |
 |---|---|---|---|---|---|---|
@@ -160,6 +169,12 @@ printed paper, has the answer of the published work, and the four files found he
 | R(3,30) | 197 [FuLS] | 199 | Coniglio, Furini, Ljubic, San Segundo, Thuerauf, Traversi, certificates (arXiv:2608.18769) | Unclear | third party: public file | one checker, every color | above the survey table | 2026-11-04 |
 | R(3,31) | 208 [FuLS] | 210 | Coniglio, Furini, Ljubic, San Segundo, Thuerauf, Traversi, certificates (arXiv:2608.18769) | Unclear | third party: public file | one checker, every color | above the survey table | 2026-11-04 |
 | R(3,32) | 217 [LiLi] | 219 | Coniglio, Furini, Ljubic, San Segundo, Thuerauf, Traversi, certificates (arXiv:2608.18769) | Unclear | third party: public file | one checker, every color | above the survey table | 2026-11-04 |
+| R(3,33) | 227 [LiaX] | 230 | Coniglio, Furini, Ljubic, San Segundo, Thuerauf, Traversi, certificates (arXiv:2608.18769) | Unclear | third party: public file | one checker, every color | above the survey table | 2026-12-20 |
+| R(3,34) | 234 [LiaX] | 239 | Coniglio, Furini, Ljubic, San Segundo, Thuerauf, Traversi, certificates (arXiv:2608.18769) | Unclear | third party: public file | one checker, every color | above the survey table | 2026-12-20 |
+| R(3,35) | 248 [LiaX] | 253 | Coniglio, Furini, Ljubic, San Segundo, Thuerauf, Traversi, certificates (arXiv:2608.18769) | Unclear | third party: public file | one checker, every color | above the survey table | 2026-12-20 |
+| R(3,36) | 255 [FuLS] | 261 | Coniglio, Furini, Ljubic, San Segundo, Thuerauf, Traversi, certificates (arXiv:2608.18769) | Unclear | third party: public file | one checker, every color | above the survey table | 2026-12-20 |
+| R(3,37) | 267 [LiaX] | 272 | Coniglio, Furini, Ljubic, San Segundo, Thuerauf, Traversi, certificates (arXiv:2608.18769) | Unclear | third party: public file | one checker, every color | above the survey table | 2026-12-20 |
+| R(3,38) | 278 [LiaX] | 281 | Coniglio, Furini, Ljubic, San Segundo, Thuerauf, Traversi, certificates (arXiv:2608.18769) | Unclear | third party: public file | one checker, every color | above the survey table | 2026-12-20 |
 | R(3,39) | 290 [LiaX] | 294 | Coniglio, Furini, Ljubic, San Segundo, Thuerauf, Traversi, certificates (arXiv:2608.18769) | Unclear | third party: public file | one checker, every color | above the survey table | 2026-12-19 |
 | R(3,40) | 298 [LiaX] | 305 | Coniglio, Furini, Ljubic, San Segundo, Thuerauf, Traversi, certificates (arXiv:2608.18769) | Unclear | third party: public file | one checker, every color | above the survey table | 2026-12-19 |
 | R(3,41) | 311 [FuLS] | 317 | Coniglio, Furini, Ljubic, San Segundo, Thuerauf, Traversi, certificates (arXiv:2608.18769) | Unclear | third party: public file | one checker, every color | above the survey table | 2026-12-19 |
@@ -178,7 +193,7 @@ printed paper, has the answer of the published work, and the four files found he
 | R(3,3,3,7) | 247 [6.2.h (derived, unpublished explicit)] | 259 | built here by Robertson's construction (Electron. J. Combin. 6 (1999) #R3, Part Two) from Geoffrey Exoo's (3,3,7;84) coloring |  | built here from a published construction | two checkers, every color | implied by the survey's own items | 2026-11-29 |
 | R(C4,C4,C4,C4,C4,C4) | 34 [Ex22] | 37 | Daniel Kirtchakov | Yes | third party: public file | two checkers, every color | above the survey table | 2026-12-09 |
 
-Intake: 22 accepted, 1 pending, 0 recorded as claims with no file checked here (`table/CURRENT.md`). To submit a lower bound, open a GitHub issue
+Intake: 28 accepted, 1 pending, 0 recorded as claims with no file checked here (`table/CURRENT.md`). To submit a lower bound, open a GitHub issue
 with the template "Submit a lower bound".
 
 ## Results of 4 November 2026 (phase 1)

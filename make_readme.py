@@ -181,6 +181,15 @@ bounds) searches for a clique of the forbidden size. `selftest.py` checks the so
 graphs and on planted cliques and corrupted witnesses; `crosscheck.py` rechecks some witnesses with networkx, which
 shares no solver code with `clique.c`.
 
+## Edition of 20 December 2026
+
+This edition, tagged `table-2026-12-20`, adds checked witnesses for R(3,33) to R(3,38), each above the survey's lower
+bound: R(3,33) >= 230, R(3,34) >= 239, R(3,35) >= 253, R(3,36) >= 261, R(3,37) >= 272 and R(3,38) >= 281. They are
+the certificates of Coniglio, Furini, Ljubic, San Segundo, Thuerauf and Traversi (arXiv:2608.18769), each checked here
+by one exact checker, `clique.c`, on every color, under Amendment 2 of `registration/REGISTRATION_intake.md`. The
+table labels them One checker, and their check records are in `intake/checks/`. 19 of the 25 certificates in Table 7
+of that paper are now in the table. R(3,44) is still being checked. R(3,45) to R(3,49) have not been checked here.
+
 ## Edition of 19 December 2026, second release
 
 This edition, tagged `table-2026-12-19b`, adds the column AI tools used. It says Yes where the credited authors say
