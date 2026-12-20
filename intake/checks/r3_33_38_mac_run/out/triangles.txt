@@ -1,0 +1,6 @@
+R3_33_t229.txt triangle: NONE 2
+R3_34_t238.txt triangle: NONE 2
+R3_35_t252.txt triangle: NONE 2
+R3_36_t260.txt triangle: NONE 2
+R3_37_t271.txt triangle: NONE 2
+R3_38_t280.txt triangle: NONE 2
