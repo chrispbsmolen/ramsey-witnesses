@@ -31,6 +31,7 @@ AI tools used: Yes where the credited authors say that they used AI tools in the
 | R(3,30) | 197 [FuLS] | 199 | Coniglio, Furini, Ljubic, San Segundo, Thuerauf, Traversi, certificates (arXiv:2608.18769) | Unclear | third party: public file | one checker, every color | above the survey table | 2026-11-04 |
 | R(3,31) | 208 [FuLS] | 210 | Coniglio, Furini, Ljubic, San Segundo, Thuerauf, Traversi, certificates (arXiv:2608.18769) | Unclear | third party: public file | one checker, every color | above the survey table | 2026-11-04 |
 | R(3,32) | 217 [LiLi] | 219 | Coniglio, Furini, Ljubic, San Segundo, Thuerauf, Traversi, certificates (arXiv:2608.18769) | Unclear | third party: public file | one checker, every color | above the survey table | 2026-11-04 |
+| R(3,33) | 227 [LiaX] | 230 | Coniglio, Furini, Ljubic, San Segundo, Thuerauf, Traversi, certificates (arXiv:2608.18769) | Unclear | third party: public file | one checker, every color | above the survey table | 2026-12-20 |
 | R(3,39) | 290 [LiaX] | 294 | Coniglio, Furini, Ljubic, San Segundo, Thuerauf, Traversi, certificates (arXiv:2608.18769) | Unclear | third party: public file | one checker, every color | above the survey table | 2026-12-19 |
 | R(3,40) | 298 [LiaX] | 305 | Coniglio, Furini, Ljubic, San Segundo, Thuerauf, Traversi, certificates (arXiv:2608.18769) | Unclear | third party: public file | one checker, every color | above the survey table | 2026-12-19 |
 | R(3,41) | 311 [FuLS] | 317 | Coniglio, Furini, Ljubic, San Segundo, Thuerauf, Traversi, certificates (arXiv:2608.18769) | Unclear | third party: public file | one checker, every color | above the survey table | 2026-12-19 |
@@ -71,7 +72,6 @@ AI tools used: Yes where the credited authors say that they used AI tools in the
 | R(5,19) | 411 [XSR2] | NO_FILE_FOUND | NOT REPRODUCED |
 | R(5,20) | 424 [XSR2] | NO_FILE_FOUND | NOT REPRODUCED |
 | R(8,18) | 1049 [2.2.h] | PARTIAL |  |
-| R(3,33) | 227 [LiaX] | PARTIAL |  |
 | R(3,34) | 234 [LiaX] | PARTIAL |  |
 | R(3,35) | 248 [LiaX] | PARTIAL |  |
 | R(3,36) | 255 [FuLS] | PARTIAL |  |
