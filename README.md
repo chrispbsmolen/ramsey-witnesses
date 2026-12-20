@@ -11,6 +11,16 @@ bounds) searches for a clique of the forbidden size. `selftest.py` checks the so
 graphs and on planted cliques and corrupted witnesses; `crosscheck.py` rechecks some witnesses with networkx, which
 shares no solver code with `clique.c`.
 
+## Edition of 19 December 2026, second release
+
+This edition, tagged `table-2026-12-19b`, adds the column AI tools used. It says Yes where the credited authors say
+that they used AI tools in the work that found the result, Unclear where they say they used AI tools but not whether
+for that work, and is blank where they do not say so (`table/ai_tools.csv`, intake Amendment 3). A file built here
+from a published construction, or typed in from a printed paper, has the answer of the published work. AI tools were
+used in the searches that found the four files found here by search: R(4,10), R(5,8), R(4,17) and R(3,3,3,7) in
+`phase2/coverage.csv`. The credit of Nagda, Raghavan and Thakurta is shown without the name of the tool
+(`CORRECTIONS.md`). No bound, file or check changed.
+
 ## Edition of 19 December 2026
 
 This edition, tagged `table-2026-12-19`, adds checked witnesses for R(3,39) to R(3,43), each above the survey's lower
