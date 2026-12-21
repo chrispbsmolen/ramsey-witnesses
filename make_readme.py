@@ -181,6 +181,11 @@ bounds) searches for a clique of the forbidden size. `selftest.py` checks the so
 graphs and on planted cliques and corrupted witnesses; `crosscheck.py` rechecks some witnesses with networkx, which
 shares no solver code with `clique.c`.
 
+## Edition of 21 December 2026
+
+This edition, tagged `table-2026-12-21`, writes the names of two of the authors of arXiv:2608.18769 as they write
+them, Ljubić and Thürauf (`CORRECTIONS.md`). No bound, file or check changed.
+
 ## Edition of 20 December 2026
 
 This edition, tagged `table-2026-12-20`, adds checked witnesses for R(3,33) to R(3,38), each above the survey's lower
