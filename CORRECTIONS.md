@@ -3,6 +3,16 @@
 One entry per change: date, what changed, why, and who asked (with their agreement to be named). Requests go to a
 GitHub issue or to chrispbsmolen@gmail.com.
 
+## 21 December 2026
+
+- Two of the six authors of arXiv:2608.18769 write their names Ljubić and Thürauf. This repository wrote them "Ljubic"
+  and "Thuerauf" (the first page of the paper prints the second as Thuerauf). They are now written as the authors
+  write them in the credit shown for their certificates (`table/credits_shown.csv`), in the twelve rows of
+  `table/intake.csv` that name them, in `table/ai_tools.csv` and in `README.md`, and so in `table/register.csv`,
+  `table/cells.csv`, `table/CURRENT.md` and the web page. The closed record `sources/sources.csv`, Amendment 2 of
+  `registration/REGISTRATION_intake.md`, the check records and run scripts in `intake/checks/`, and the search records
+  and scripts as run in `phase2/` keep the spelling they were written with. Pointed out by one of the authors.
+
 ## 19 December 2026
 
 - The credit for the witness files of Nagda, Raghavan and Thakurta (arXiv:2603.09172) read "Nagda, Raghavan and

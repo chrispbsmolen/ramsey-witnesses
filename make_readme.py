@@ -185,7 +185,7 @@ shares no solver code with `clique.c`.
 
 This edition, tagged `table-2026-12-20`, adds checked witnesses for R(3,33) to R(3,38), each above the survey's lower
 bound: R(3,33) >= 230, R(3,34) >= 239, R(3,35) >= 253, R(3,36) >= 261, R(3,37) >= 272 and R(3,38) >= 281. They are
-the certificates of Coniglio, Furini, Ljubic, San Segundo, Thuerauf and Traversi (arXiv:2608.18769), each checked here
+the certificates of Coniglio, Furini, Ljubić, San Segundo, Thürauf and Traversi (arXiv:2608.18769), each checked here
 by one exact checker, `clique.c`, on every color, under Amendment 2 of `registration/REGISTRATION_intake.md`. The
 table labels them One checker, and their check records are in `intake/checks/`. 19 of the 25 certificates in Table 7
 of that paper are now in the table. R(3,44) is still being checked. R(3,45) to R(3,49) have not been checked here.
@@ -204,7 +204,7 @@ used in the searches that found the four files found here by search: R(4,10), R(
 
 This edition, tagged `table-2026-12-19`, adds checked witnesses for R(3,39) to R(3,43), each above the survey's lower
 bound: R(3,39) >= 294, R(3,40) >= 305, R(3,41) >= 317, R(3,42) >= 327 and R(3,43) >= 340. They are the certificates of
-Coniglio, Furini, Ljubic, San Segundo, Thuerauf and Traversi (arXiv:2608.18769). Each was checked here by one exact
+Coniglio, Furini, Ljubić, San Segundo, Thürauf and Traversi (arXiv:2608.18769). Each was checked here by one exact
 checker, `clique.c`, on every color, under Amendment 2 of `registration/REGISTRATION_intake.md`, which was written
 after the check had been run. The table labels them One checker. Their check records are in `intake/checks/`.
 The certificate for R(3,44) is still being checked.

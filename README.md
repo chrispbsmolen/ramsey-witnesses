@@ -15,7 +15,7 @@ shares no solver code with `clique.c`.
 
 This edition, tagged `table-2026-12-20`, adds checked witnesses for R(3,33) to R(3,38), each above the survey's lower
 bound: R(3,33) >= 230, R(3,34) >= 239, R(3,35) >= 253, R(3,36) >= 261, R(3,37) >= 272 and R(3,38) >= 281. They are
-the certificates of Coniglio, Furini, Ljubic, San Segundo, Thuerauf and Traversi (arXiv:2608.18769), each checked here
+the certificates of Coniglio, Furini, Ljubić, San Segundo, Thürauf and Traversi (arXiv:2608.18769), each checked here
 by one exact checker, `clique.c`, on every color, under Amendment 2 of `registration/REGISTRATION_intake.md`. The
 table labels them One checker, and their check records are in `intake/checks/`. 19 of the 25 certificates in Table 7
 of that paper are now in the table. R(3,44) is still being checked. R(3,45) to R(3,49) have not been checked here.
@@ -34,7 +34,7 @@ used in the searches that found the four files found here by search: R(4,10), R(
 
 This edition, tagged `table-2026-12-19`, adds checked witnesses for R(3,39) to R(3,43), each above the survey's lower
 bound: R(3,39) >= 294, R(3,40) >= 305, R(3,41) >= 317, R(3,42) >= 327 and R(3,43) >= 340. They are the certificates of
-Coniglio, Furini, Ljubic, San Segundo, Thuerauf and Traversi (arXiv:2608.18769). Each was checked here by one exact
+Coniglio, Furini, Ljubić, San Segundo, Thürauf and Traversi (arXiv:2608.18769). Each was checked here by one exact
 checker, `clique.c`, on every color, under Amendment 2 of `registration/REGISTRATION_intake.md`, which was written
 after the check had been run. The table labels them One checker. Their check records are in `intake/checks/`.
 The certificate for R(3,44) is still being checked.
@@ -161,25 +161,25 @@ printed paper, has the answer of the published work, and the four files found he
 | R(4,20) | 234 [Ex16] | 237 | Nagda, Raghavan and Thakurta, arXiv:2603.09172, witness matrices | Yes | third party: public file | one checker, every color | above the survey table | 2026-11-04 |
 | R(4,21) | 242 [SLZL] | 244 | Nagda, Raghavan and Thakurta, arXiv:2603.09172, witness matrices | Yes | third party: public file | one checker, every color | above the survey table | 2026-11-04 |
 | R(5,16) | 293 [ExT] | 323 | Eugene Kuznetsov, personal communication |  | third party: sent by the author | two checkers, every color | above the survey table | 2026-11-22 |
-| R(3,24) | 143 [W1+] | 151 | Coniglio, Furini, Ljubic, San Segundo, Thuerauf, Traversi, certificates (arXiv:2608.18769) | Unclear | third party: public file | one checker, every color | above the survey table | 2026-11-04 |
-| R(3,25) | 154 [W2+] | 160 | Coniglio, Furini, Ljubic, San Segundo, Thuerauf, Traversi, certificates (arXiv:2608.18769) | Unclear | third party: public file | one checker, every color | above the survey table | 2026-11-04 |
-| R(3,26) | 161 [FuLS] | 163 | Coniglio, Furini, Ljubic, San Segundo, Thuerauf, Traversi, certificates (arXiv:2608.18769) | Unclear | third party: public file | one checker, every color | above the survey table | 2026-11-04 |
-| R(3,28) | 179 [FuLS] | 181 | Coniglio, Furini, Ljubic, San Segundo, Thuerauf, Traversi, certificates (arXiv:2608.18769) | Unclear | third party: public file | one checker, every color | above the survey table | 2026-11-04 |
-| R(3,29) | 190 [LiLi] | 194 | Coniglio, Furini, Ljubic, San Segundo, Thuerauf, Traversi, certificates (arXiv:2608.18769) | Unclear | third party: public file | one checker, every color | above the survey table | 2026-11-04 |
-| R(3,30) | 197 [FuLS] | 199 | Coniglio, Furini, Ljubic, San Segundo, Thuerauf, Traversi, certificates (arXiv:2608.18769) | Unclear | third party: public file | one checker, every color | above the survey table | 2026-11-04 |
-| R(3,31) | 208 [FuLS] | 210 | Coniglio, Furini, Ljubic, San Segundo, Thuerauf, Traversi, certificates (arXiv:2608.18769) | Unclear | third party: public file | one checker, every color | above the survey table | 2026-11-04 |
-| R(3,32) | 217 [LiLi] | 219 | Coniglio, Furini, Ljubic, San Segundo, Thuerauf, Traversi, certificates (arXiv:2608.18769) | Unclear | third party: public file | one checker, every color | above the survey table | 2026-11-04 |
-| R(3,33) | 227 [LiaX] | 230 | Coniglio, Furini, Ljubic, San Segundo, Thuerauf, Traversi, certificates (arXiv:2608.18769) | Unclear | third party: public file | one checker, every color | above the survey table | 2026-12-20 |
-| R(3,34) | 234 [LiaX] | 239 | Coniglio, Furini, Ljubic, San Segundo, Thuerauf, Traversi, certificates (arXiv:2608.18769) | Unclear | third party: public file | one checker, every color | above the survey table | 2026-12-20 |
-| R(3,35) | 248 [LiaX] | 253 | Coniglio, Furini, Ljubic, San Segundo, Thuerauf, Traversi, certificates (arXiv:2608.18769) | Unclear | third party: public file | one checker, every color | above the survey table | 2026-12-20 |
-| R(3,36) | 255 [FuLS] | 261 | Coniglio, Furini, Ljubic, San Segundo, Thuerauf, Traversi, certificates (arXiv:2608.18769) | Unclear | third party: public file | one checker, every color | above the survey table | 2026-12-20 |
-| R(3,37) | 267 [LiaX] | 272 | Coniglio, Furini, Ljubic, San Segundo, Thuerauf, Traversi, certificates (arXiv:2608.18769) | Unclear | third party: public file | one checker, every color | above the survey table | 2026-12-20 |
-| R(3,38) | 278 [LiaX] | 281 | Coniglio, Furini, Ljubic, San Segundo, Thuerauf, Traversi, certificates (arXiv:2608.18769) | Unclear | third party: public file | one checker, every color | above the survey table | 2026-12-20 |
-| R(3,39) | 290 [LiaX] | 294 | Coniglio, Furini, Ljubic, San Segundo, Thuerauf, Traversi, certificates (arXiv:2608.18769) | Unclear | third party: public file | one checker, every color | above the survey table | 2026-12-19 |
-| R(3,40) | 298 [LiaX] | 305 | Coniglio, Furini, Ljubic, San Segundo, Thuerauf, Traversi, certificates (arXiv:2608.18769) | Unclear | third party: public file | one checker, every color | above the survey table | 2026-12-19 |
-| R(3,41) | 311 [FuLS] | 317 | Coniglio, Furini, Ljubic, San Segundo, Thuerauf, Traversi, certificates (arXiv:2608.18769) | Unclear | third party: public file | one checker, every color | above the survey table | 2026-12-19 |
-| R(3,42) | 320 [FuLS] | 327 | Coniglio, Furini, Ljubic, San Segundo, Thuerauf, Traversi, certificates (arXiv:2608.18769) | Unclear | third party: public file | one checker, every color | above the survey table | 2026-12-19 |
-| R(3,43) | 333 [FuLS] | 340 | Coniglio, Furini, Ljubic, San Segundo, Thuerauf, Traversi, certificates (arXiv:2608.18769) | Unclear | third party: public file | one checker, every color | above the survey table | 2026-12-19 |
+| R(3,24) | 143 [W1+] | 151 | Coniglio, Furini, Ljubić, San Segundo, Thürauf, Traversi, certificates (arXiv:2608.18769) | Unclear | third party: public file | one checker, every color | above the survey table | 2026-11-04 |
+| R(3,25) | 154 [W2+] | 160 | Coniglio, Furini, Ljubić, San Segundo, Thürauf, Traversi, certificates (arXiv:2608.18769) | Unclear | third party: public file | one checker, every color | above the survey table | 2026-11-04 |
+| R(3,26) | 161 [FuLS] | 163 | Coniglio, Furini, Ljubić, San Segundo, Thürauf, Traversi, certificates (arXiv:2608.18769) | Unclear | third party: public file | one checker, every color | above the survey table | 2026-11-04 |
+| R(3,28) | 179 [FuLS] | 181 | Coniglio, Furini, Ljubić, San Segundo, Thürauf, Traversi, certificates (arXiv:2608.18769) | Unclear | third party: public file | one checker, every color | above the survey table | 2026-11-04 |
+| R(3,29) | 190 [LiLi] | 194 | Coniglio, Furini, Ljubić, San Segundo, Thürauf, Traversi, certificates (arXiv:2608.18769) | Unclear | third party: public file | one checker, every color | above the survey table | 2026-11-04 |
+| R(3,30) | 197 [FuLS] | 199 | Coniglio, Furini, Ljubić, San Segundo, Thürauf, Traversi, certificates (arXiv:2608.18769) | Unclear | third party: public file | one checker, every color | above the survey table | 2026-11-04 |
+| R(3,31) | 208 [FuLS] | 210 | Coniglio, Furini, Ljubić, San Segundo, Thürauf, Traversi, certificates (arXiv:2608.18769) | Unclear | third party: public file | one checker, every color | above the survey table | 2026-11-04 |
+| R(3,32) | 217 [LiLi] | 219 | Coniglio, Furini, Ljubić, San Segundo, Thürauf, Traversi, certificates (arXiv:2608.18769) | Unclear | third party: public file | one checker, every color | above the survey table | 2026-11-04 |
+| R(3,33) | 227 [LiaX] | 230 | Coniglio, Furini, Ljubić, San Segundo, Thürauf, Traversi, certificates (arXiv:2608.18769) | Unclear | third party: public file | one checker, every color | above the survey table | 2026-12-20 |
+| R(3,34) | 234 [LiaX] | 239 | Coniglio, Furini, Ljubić, San Segundo, Thürauf, Traversi, certificates (arXiv:2608.18769) | Unclear | third party: public file | one checker, every color | above the survey table | 2026-12-20 |
+| R(3,35) | 248 [LiaX] | 253 | Coniglio, Furini, Ljubić, San Segundo, Thürauf, Traversi, certificates (arXiv:2608.18769) | Unclear | third party: public file | one checker, every color | above the survey table | 2026-12-20 |
+| R(3,36) | 255 [FuLS] | 261 | Coniglio, Furini, Ljubić, San Segundo, Thürauf, Traversi, certificates (arXiv:2608.18769) | Unclear | third party: public file | one checker, every color | above the survey table | 2026-12-20 |
+| R(3,37) | 267 [LiaX] | 272 | Coniglio, Furini, Ljubić, San Segundo, Thürauf, Traversi, certificates (arXiv:2608.18769) | Unclear | third party: public file | one checker, every color | above the survey table | 2026-12-20 |
+| R(3,38) | 278 [LiaX] | 281 | Coniglio, Furini, Ljubić, San Segundo, Thürauf, Traversi, certificates (arXiv:2608.18769) | Unclear | third party: public file | one checker, every color | above the survey table | 2026-12-20 |
+| R(3,39) | 290 [LiaX] | 294 | Coniglio, Furini, Ljubić, San Segundo, Thürauf, Traversi, certificates (arXiv:2608.18769) | Unclear | third party: public file | one checker, every color | above the survey table | 2026-12-19 |
+| R(3,40) | 298 [LiaX] | 305 | Coniglio, Furini, Ljubić, San Segundo, Thürauf, Traversi, certificates (arXiv:2608.18769) | Unclear | third party: public file | one checker, every color | above the survey table | 2026-12-19 |
+| R(3,41) | 311 [FuLS] | 317 | Coniglio, Furini, Ljubić, San Segundo, Thürauf, Traversi, certificates (arXiv:2608.18769) | Unclear | third party: public file | one checker, every color | above the survey table | 2026-12-19 |
+| R(3,42) | 320 [FuLS] | 327 | Coniglio, Furini, Ljubić, San Segundo, Thürauf, Traversi, certificates (arXiv:2608.18769) | Unclear | third party: public file | one checker, every color | above the survey table | 2026-12-19 |
+| R(3,43) | 333 [FuLS] | 340 | Coniglio, Furini, Ljubić, San Segundo, Thürauf, Traversi, certificates (arXiv:2608.18769) | Unclear | third party: public file | one checker, every color | above the survey table | 2026-12-19 |
 | R(5,5,5,5,5) | 41626 [Row5] | 44338 | Courties, github.com/JuloJC/multicolour-ramsey-numbers, commit d9ca62fe0307bebf00e519103cb711e588b69a5f (6 Nov 2026), records/R_5_5_5_5_5_n44337_firstrow.txt (CC0 1.0) |  | third party: public file | two checkers, symmetry-reduced | above the survey table | 2026-11-12 |
 | R(3,3,9) | 129 [Ex18] | 133 | Lachlan Dauth, Neighbourhood counting and new bounds for small three-colour Ramsey numbers (preprint), ancillary data | Yes | third party: public file | one checker, every color | above the survey table | 2026-11-04 |
 | R(3,3,11) | 174 [ExT] | 183 | Lachlan Dauth, Neighbourhood counting and new bounds for small three-colour Ramsey numbers (preprint), ancillary data | Yes | third party: public file | one checker, every color | above the survey table | 2026-11-04 |
@@ -448,7 +448,7 @@ the large AlphaEvolve witnesses on a separate machine.
 | Exoo and Tatarevic, New Lower Bounds for 28 Classical Ramsey Numbers, Electron. J. Combin. 22(3) (2015) #P3.11, data file | https://www.combinatorics.org/ojs/index.php/eljc/article/view/v22i3p11 | none stated for the data file | not redistributed; fetched (one zip) |
 | Milos Tatarevic's graphs | https://github.com/milostatarevic/ramsey-numbers (commit f3e9b7009f78ce24ddbc140df5141725bb85a7fa) | no license file | not redistributed; fetched |
 | Kuznetsov, Computational lower limits on small Ramsey numbers, arXiv:1505.07186v5, Table 2 | https://arxiv.org/abs/1505.07186v5 | arXiv license of the paper; treated as not redistributable | not redistributed; fetch_data.py extracts the circulants from the PDF |
-| Coniglio, Furini, Ljubic, San Segundo, Thuerauf, Traversi, certificates (arXiv:2608.18769) | https://github.com/fabiofurini/ramsey-number-lower-bounds (commit 0b53ca478bec9f9aa6c64e33c8b9b0088bafd9e8) | GPL-3.0 license file in the repository | not redistributed; fetched |
+| Coniglio, Furini, Ljubić, San Segundo, Thürauf, Traversi, certificates (arXiv:2608.18769) | https://github.com/fabiofurini/ramsey-number-lower-bounds (commit 0b53ca478bec9f9aa6c64e33c8b9b0088bafd9e8) | GPL-3.0 license file in the repository | not redistributed; fetched |
 | Nagda, Raghavan and Thakurta, arXiv:2603.09172, witness matrices | https://github.com/google-research/google-research/tree/master/ramsey_number_bounds (commit 83f1e7b59e762648c953de751d31f75720683622) | repository README: datasets CC BY 4.0, source files Apache 2.0 | committed unchanged in third_party/google-research/ with attribution |
 | Lachlan Dauth, Neighbourhood counting and new bounds for small three-colour Ramsey numbers (preprint), ancillary data | https://github.com/Lachy-Dauth/ramsey-neighbourhood-counting (commit 5770baac746878a3a63b9720fdda97726fe02851) | MIT (code and data) | circulants.json committed unchanged in third_party/lachy-dauth/ with its LICENSE; the 277-vertex R(3,3,15) file is fetched |
 | witness graphs in the GitHub repository fritzcremer/ramsey-lower-bounds (arXiv:2610.12122) | https://github.com/fritzcremer/ramsey-lower-bounds (commit 9382a5eb8e6ec634873cea0850b133764e0eecbf) | CC BY 4.0 | not redistributed; fetched |
