@@ -169,3 +169,18 @@ SOFTWARE.
 - Changed: written in this repository's color matrix form by
   `intake/checks/2026-12-09_kirtchakov_R6_C4_n36/convert.py`. The two comment lines and the line "36 6" are dropped,
   the spaces between entries are removed, and the diagonal "-" is written as 0. The colors of all edges are unchanged.
+
+## K4_K4_K4-e_n55_germek.colormat
+
+- Creator: Julian Germek (ORCID 0009-0005-3376-7309)
+- Source: Julian Germek, *A 3-colouring of K55 showing R(K4, K4, K4-e) >= 56*, Zenodo, version 1.0, 22 December 2026,
+  doi:10.5281/zenodo.25529141, file `colouring_K4_K4_K4-e_n55.txt` (SHA-256
+  4e9933b8d14152336d92b5b2780569ddb936d0860344f2b57dceac24b33c71f6, as in the record's own SHA256SUMS)
+- Copyright notice: none was supplied with the record, beyond the creator's name and the line "Julian Germek,
+  22.12.2026" of its README
+- License: Creative Commons Attribution 4.0 International, https://creativecommons.org/licenses/by/4.0/ (the record's
+  license; its README gives the same license for the coloring and its text). The license disclaims warranties (its
+  section 5)
+- Changed: written in this repository's color matrix form by
+  `intake/checks/2026-12-22_germek_K4_K4_K4-e_n55/convert.py`. The diagonal "-" is written as 0. The colors of all edges
+  are unchanged.

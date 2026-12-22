@@ -82,8 +82,10 @@ reg = []
 
 # Cells outside the classical table that intake rows name (registration/REGISTRATION_intake.md, Amendment 1), with the
 # survey's lower bound and its reference: DS1 rev. 18, Table XIII p.62 (k = 6, m = 4: 34 and 38) and the list on p.63
-# ("34 <= R6(C4) <= 38 [Ex22] [Boza8]").
-OTHER_CELLS = {'C4,C4,C4,C4,C4,C4': dict(survey_lower='34', lower_ref='Ex22', survey_table_of_lower='XIII', status='')}
+# ("34 <= R6(C4) <= 38 [Ex22] [Boza8]"), and the text bound of 6.5(c) p.68 ("55 <= R(K4,K4,K4-e) <= 94 [Ea1] [LidP]"),
+# a single numeric lower bound in the text within registration/REGISTRATION_phase3.md, Scope.
+OTHER_CELLS = {'C4,C4,C4,C4,C4,C4': dict(survey_lower='34', lower_ref='Ex22', survey_table_of_lower='XIII', status=''),
+               'K4,K4,K4-e': dict(survey_lower='55', lower_ref='Ea1', survey_table_of_lower='text', status='')}
 
 
 def survey_cell(cell):
