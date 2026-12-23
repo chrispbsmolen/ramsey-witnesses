@@ -204,7 +204,7 @@ printed paper, has the answer of the published work, and the four files found he
 | R(C4,C4,C4,C4,C4,C4) | 34 [Ex22] | 37 | Daniel Kirtchakov | Yes | third party: public file | two checkers, every color | above the survey table | 2026-12-09 |
 | R(K4,K4,K4-e) | 55 [Ea1] | 56 | Julian Germek | Yes | third party: public file | two checkers, every color | above the survey table | 2026-12-22 |
 
-Intake: 30 accepted, 1 pending, 0 recorded as claims with no file checked here (`table/CURRENT.md`). To submit a lower bound, open a GitHub issue
+Intake: 31 accepted, 1 pending, 0 recorded as claims with no file checked here (`table/CURRENT.md`). To submit a lower bound, open a GitHub issue
 with the template "Submit a lower bound".
 
 ## Results of 4 November 2026 (phase 1)

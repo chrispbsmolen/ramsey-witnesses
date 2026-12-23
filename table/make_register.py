@@ -252,8 +252,11 @@ for k in allcells:
     c = survey_cell(k) or {}
     lo = survey_lower(k)
     ws = [r for r in by[k] if is_witness(r)]
-    best = max(ws, key=lambda r: (int(r['n']), r['checks'].startswith('two'), [-ord(x) for x in r['entered_on']]),
-               default=None)
+    # at the same n and checks, a witness not found by search (such as a published coloring) comes before one found
+    # here by search
+    # (registration/REGISTRATION_phase2.md, Amendment 2), and then the one entered first
+    best = max(ws, key=lambda r: (int(r['n']), r['checks'].startswith('two'), r['origin'] != 'found here by search',
+                                  [-ord(x) for x in r['entered_on']]), default=None)
     at = [r for r in ws if lo is not None and int(r['bound_from_witness']) >= lo]
     if lo is None:
         now = 'no survey value'
