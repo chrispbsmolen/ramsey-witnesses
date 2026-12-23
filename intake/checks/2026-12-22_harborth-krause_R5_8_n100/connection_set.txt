@@ -1,0 +1,6 @@
+order 100
+connection set (distances, each joined in both directions; the green edges)
+1 2 3 6 7 8 13 15 19 22 25 26 29 31 33 36 37 40 42 43 47 48 50
+Transcribed from H. Harborth and S. Krause, Ramsey numbers for circulant colorings, Congr. Numer. 161 (2003) 139-150, Table 8, p.147, row n = 100, t = 8
+("Green edges in critical circulant colorings of K_n for K5 versus K_t"). Green has no K5, red has no K8.
+graph6 written by networkx.circulant_graph(order, connection set), compressed with gzip level 9 and mtime 0
