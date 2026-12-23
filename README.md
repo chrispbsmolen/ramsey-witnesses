@@ -83,7 +83,7 @@ browser.
 
 The current table comes first. The dated sections after it are kept, with their dates added to the headings: the results of 4 November 2026
 (phase 1), and phase 2 (7 to 21 November 2026), which added witnesses, checks and notes for the 105 cells that had no
-public witness then and is kept in `phase2/`. Two statements, one of them in the License section, are corrected and
+public witness then and is kept in `phase2/`. Three statements, one of them in the License section, are corrected and
 recorded in `CORRECTIONS.md`.
 
 ## Current table
@@ -345,7 +345,7 @@ construction these give the survey's bounds for R(11,11), R(13,13), R(14,14), R(
 
 ## Phase 2 (updated 21 November 2026)
 
-On 4 November 105 cells of the table above had no public witness (32 RECIPE, 73 NO_FILE_FOUND). Phase 2 built the published constructions for these cells, looked again for public files, and checked what was found or built. For three cells, R(4,10), R(5,8) and R(4,17), the published coloring is not public, and the witness here was found by a short search. Those rows, and R(6,15) and R(7,18), which are built from two of them, say so. For R(3,3,3,7) the input coloring needed by the published construction is not public, and a registered search found one (see below). For R(3,14) the witness is the graph of the author the survey cites, Kolodyazhny, read from archived copies of his page. For R(6,13), R(3,3,7), R(3,3,8), R(3,4,6) and R(3,3,3,4) the witness is the coloring of the author the survey cites, sent by him on request in November 2026 (Eugene Kuznetsov and Geoffrey Exoo) and credited to him as personal communication. Everything is in `phase2/`, with one row per cell in `phase2/coverage.csv` and `phase2/COVERAGE.md`.
+On 4 November 105 cells of the table above had no public witness (32 RECIPE, 73 NO_FILE_FOUND). Phase 2 built the published constructions for these cells, looked again for public files, and checked what was found or built. For three cells, R(4,10), R(5,8) and R(4,17), the witness here was found by a short search when no public version of the published coloring had been found. For R(4,10) and R(5,8), the same graphs were found on the archived page of Fujita on 13 November 2026, and the colorings of Harborth and Krause, printed in their paper and read here on 22 December 2026, are now the primary witnesses (`CORRECTIONS.md`). Those rows, and R(6,15) and R(7,18), which are built from two of them, say so. For R(3,3,3,7) the input coloring needed by the published construction is not public, and a registered search found one (see below). For R(3,14) the witness is the graph of the author the survey cites, Kolodyazhny, read from archived copies of his page. For R(6,13), R(3,3,7), R(3,3,8), R(3,4,6) and R(3,3,3,4) the witness is the coloring of the author the survey cites, sent by him on request in November 2026 (Eugene Kuznetsov and Geoffrey Exoo) and credited to him as personal communication. Everything is in `phase2/`, with one row per cell in `phase2/coverage.csv` and `phase2/COVERAGE.md`.
 
 | status on 16 November | two-color | multicolor | total |
 |---|---|---|---|

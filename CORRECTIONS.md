@@ -3,6 +3,37 @@
 One entry per change: date, what changed, why, and who asked (with their agreement to be named). Requests go to a
 GitHub issue or to chrispbsmolen@gmail.com.
 
+## 22 December 2026
+
+- Harborth and Krause (HaKr1, Congr. Numer. 161 (2003) 139-150) print the circulant colorings behind R(4,10) >= 92 and
+  R(5,8) >= 101, in Table 6 p.145 and Table 8 p.147. Amendment 2 of `registration/REGISTRATION_phase2.md` was "Adopted
+  on the condition that no public version of the original authors' coloring exists", and the notes of the two rows in
+  `phase2/coverage.csv` say "independent witness found here by search, not the coloring of HaKr1, which is
+  unpublished". The paper shows that their colorings were published, and each file found by search is the same graph
+  as theirs, so both parts of that label are out of date. Phase 2 had also found a public version without acting on
+  it: in its fourth search round, on 13 November 2026, it found (4,10;91) and (5,8;100) graphs on Fujita's page (the
+  survey's reference Fuj1, Wayback captures of 16 and 17 January 2014) and recorded them as passing both checkers
+  (`phase2/search_records/hunt4__sources.csv`; their SHA-256 values are in `phase2/checks/logs/hunt4/SHA256SUMS`, and
+  the files are not in this repository). They are the same graphs, by canonical hash, as the colorings Harborth and
+  Krause print. Amendment 2 was not applied to them then. The two colorings were typed in from the paper and checked
+  by two checkers, with the records in `intake/checks/2026-12-22_harborth-krause_R4_10_n91/` and
+  `intake/checks/2026-12-22_harborth-krause_R5_8_n100/`. Each is the same graph, by canonical hash, as the file found
+  here by search. As Amendment 2 says for this case, they are now the primary witnesses for these two numbers,
+  credited to Harborth and Krause, and the files found by search stay as second witnesses. `table/make_register.py`
+  now puts a witness not found by search before one found here by search at the same order and checks. The sentence of
+  the phase-2 section of `README.md` that said "the published coloring is not public" for these cells now says that
+  the searches found the witnesses before any public version was found, that Fujita's page held the same graphs, and
+  that these colorings were read here on 22 December 2026, in `phase2/README_section.md`, in `phase2/make_phase2.py`,
+  which writes it, and so in `README.md`. Left as written, as records of their time: the registration page; the closed
+  record `phase2/coverage.csv` and the rows carried from it into `table/register.csv` (the notes of
+  `p2:R4_10_n91.g6.gz` and `p2:R5_8_n100.g6.gz`, and the input label quoted in the notes of `p2:R6_15_n400.g6.gz`);
+  the status of 4 November, NO_FILE_FOUND, in `results/coverage.csv` and in the column `status_4_nov` of
+  `table/cells.csv`; section 5 of `phase2/NOTES.md`, which says these colorings "are not public"; and every other
+  phase-1 or phase-2 file that says no copy, no file or no public witness was found for these cells, among them
+  `survey/search_notes.csv`, the search records in `phase2/search_records/`, the logs in `phase2/checks/logs/` and the
+  scripts as run in `phase2/scripts_as_run/` (`hunt2_multicolour/scripts/make_tables.py`, `build_G3/make_results.py`).
+  The paper was read from a copy received by email. Asked by Christopher Smolen.
+
 ## 21 December 2026
 
 - Two of the six authors of arXiv:2608.18769 write their names Ljubić and Thürauf. This repository wrote them "Ljubic"

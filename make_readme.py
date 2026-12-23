@@ -253,7 +253,7 @@ browser.
 
 The current table comes first. The dated sections after it are kept, with their dates added to the headings: the results of 4 November 2026
 (phase 1), and phase 2 (7 to 21 November 2026), which added witnesses, checks and notes for the 105 cells that had no
-public witness then and is kept in `phase2/`. Two statements, one of them in the License section, are corrected and
+public witness then and is kept in `phase2/`. Three statements, one of them in the License section, are corrected and
 recorded in `CORRECTIONS.md`.
 
 {current}
