@@ -109,3 +109,30 @@ so. A file built here from a published construction, or typed in from a printed 
 work. For a file submitted with the issue template "Submit a lower bound", the answer is the submitter's.
 `table/ai_tools.csv` records each answer, the rows it covers and where it was given. The answer does not change how a
 file is checked or whether it is accepted.
+
+## Amendment 4 (22 Dec 2026)
+Written 22 December 2026 by Christopher Smolen, before any witness under it was checked. The same day, after the first
+witness was checked and before anything was entered under it, its wording was corrected on his approval four times:
+what counts as given by the survey ("gives no number", then "gives no lower bound", then "lists no lower bound", then
+"states no lower bound for those graphs and colors"), and the rule on lower bounds that follow from the survey's
+entries (added, then narrowed to the largest, then made to cover general formulas as well).
+
+The scope widens to lower bounds the survey does not state. In, besides the items of "Scope": a witness file for a
+lower bound on a Ramsey number of fixed graphs and a fixed number of colors for which the survey states no lower bound
+for those graphs and colors, in neither a cell of its tables nor a value in its text, public or sent under the same
+conditions as the first item of "Scope". A general formula of the survey, and a lower bound that only follows from its
+other entries, do not count as stating one.
+
+For such a witness:
+- It is checked as this registration and its Amendment 1 say: two independent exact checkers on every color, with
+  the same controls, and the same records under `intake/checks/`.
+- Its row in `table/intake.csv` has the survey basis "not in the survey". Its notes give the largest lower bound for
+  the number that the survey's entries yield (by putting the graphs and colors into a general formula, from fewer
+  colors, or from a subgraph), with the entry it comes from, and credit that entry's authors as earlier work. The
+  table shows it with no survey value.
+- The file credit, the public date, the license and the answer of Amendment 3 are recorded as for any other row.
+
+Upper bounds, and any claim that a survey entry is wrong, stay out. Everything else in this registration is unchanged.
+
+A cell of named graphs with a comma in a name, such as K2,3, is written in `table/intake.csv` and the tables with x for
+that comma (K2x3, as the phase-3 file names do), and shown with the comma.

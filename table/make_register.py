@@ -3,7 +3,7 @@
 Inputs: the closed phase records (pinned in table/closed_inputs.csv) and the open intake (table/intake.csv).
 Run from anywhere: python3 table/make_register.py
 """
-import os, sys, csv, gzip, hashlib, collections
+import os, sys, csv, gzip, hashlib, collections, re
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 os.chdir(ROOT)
@@ -44,7 +44,8 @@ ORIGINS = {'third party: public file', 'third party: sent by the author', 'third
 CHECKS = {'two checkers, every color', 'two checkers, symmetry-reduced', 'two checkers and a cited theorem',
           'one checker, every color', 'one checker, some colors', 'not completed', 'not checked', 'failed'}
 DECISIONS = {'pending', 'accepted', 'failed', 'noted', 'withdrawn'}
-BASES = {'in the survey table', "implied by the survey's own items", 'above the survey table'}
+BASES = {'in the survey table', "implied by the survey's own items", 'above the survey table',
+         'not in the survey'}   # 'not in the survey': registration/REGISTRATION_intake.md, Amendment 4
 WITNESS_CHECKS = {'two checkers, every color', 'two checkers, symmetry-reduced', 'two checkers and a cited theorem',
                   'one checker, every color'}
 
@@ -278,7 +279,9 @@ write_csv('table/cells.csv', list(cells[0]), cells)
 
 
 def R(p):
-    return 'R(%s)' % p
+    # a name with x for a comma (K2x3, intake Amendment 4) is shown with the comma, and then the names with ', '
+    q = re.sub(r'\bK(\d+)x(\d+)\b', r'K\1,\2', p)
+    return 'R(%s)' % (q if q == p else ', '.join(re.sub(r'K(\d+)x(\d+)', r'K\1,\2', x) for x in p.split(',')))
 
 
 byid = {r['witness_id']: r for r in reg}

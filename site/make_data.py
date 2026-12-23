@@ -1,6 +1,7 @@
 """Writes data.json for the site from table/cells.csv, table/register.csv, results/coverage.csv and phase3/coverage*.csv.
 Run from the repository root: python3 site/make_data.py docs/data.json TAG COMMIT"""
-import csv, glob, json, subprocess, sys
+import csv
+import re, glob, json, subprocess, sys
 OUT, TAG, COMMIT = sys.argv[1], sys.argv[2], sys.argv[3]
 REPO = 'https://github.com/chrispbsmolen/ramsey-witnesses'
 blob = lambda p: '%s/blob/%s/%s' % (REPO, TAG, p) if p else ''
@@ -19,7 +20,7 @@ ST = {'survey value: witness checked by two checkers': 'two', 'survey value: wit
       'survey value: no checked witness': 'none', 'no survey value': 'nosurvey'}
 rows = []
 for r in csv.DictReader(open('table/cells.csv', newline='')):
-    p = r['cell'].split(',')
+    p = [re.sub(r'^K(\d+)x(\d+)$', r'K\1,\2', x) for x in r['cell'].split(',')]   # intake Amendment 4
     c = cov.get(r['cell'], {})
     t = c.get('survey_tables') or r['survey_tables'] or 'other'
     w = reg.get(r['best_witness'])
