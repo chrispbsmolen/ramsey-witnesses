@@ -11,6 +11,18 @@ bounds) searches for a clique of the forbidden size. `selftest.py` checks the so
 graphs and on planted cliques and corrupted witnesses; `crosscheck.py` rechecks some witnesses with networkx, which
 shares no solver code with `clique.c`.
 
+## Edition of 22 December 2026, second release
+
+This release, tagged `table-2026-12-22b`, adds R_5(K2,3) >= 43, a coloring of K42 by Daniel Kirtchakov (GitHub issue
+#6), under Amendment 4 of `registration/REGISTRATION_intake.md`, which takes in lower bounds the survey does not state
+and was published on its own before this release. The survey states no lower bound for R_5(K2,3). The largest that
+its entries yield is R_5(K2,3) >= 34, from its item 6.6(b) at k = 4 with one added color (Chung and Graham, and
+Lazebnik and Mubayi). The coloring is checked by two checkers on every color.
+
+It also adds the colorings that Harborth and Krause print for R(4,10) >= 92 and R(5,8) >= 101 (HaKr1, Tables 6 and
+8), typed in from the paper and checked by two checkers. Each is the same graph as the witness found here by search,
+which stays as a second witness (`CORRECTIONS.md`, 22 December 2026).
+
 ## Edition of 22 December 2026
 
 This edition, tagged `table-2026-12-22`, adds R(K4,K4,K4-e) >= 56, a coloring of K55 by Julian Germek (GitHub issue
