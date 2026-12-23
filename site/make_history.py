@@ -15,7 +15,7 @@ k = lambda s: re.sub(r'\s+', '', s).lower()
 def state(tag):
     S = {}
     for r in read(tag, 'table/cells.csv') or []:
-        p = r['cell'].split(',')
+        p = [re.sub(r'^K(\d+)x(\d+)$', r'K\1,\2', x) for x in r['cell'].split(',')]   # intake Amendment 4
         S['c|' + k(r['cell'])] = dict(n='R(' + ', '.join(p) + ')', t=r.get('survey_tables', ''), status=r.get('status_now', ''),
             bound=r.get('best_bound', ''), witness=r.get('best_witness', ''), credit=r.get('best_file_credit', ''), checks=r.get('best_checks', ''),
             row=dict(r), cols={'status_now', 'best_bound', 'best_witness', 'best_file_credit'})
