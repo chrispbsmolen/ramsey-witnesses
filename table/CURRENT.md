@@ -63,6 +63,7 @@ AI tools used: Yes where the credited authors say that they used AI tools in the
 | R(8,12) | 511 | Nagda, Raghavan and Thakurta, arXiv:2603.09172, witness matrices | Yes | third party: public file | one checker, every color | 2026-11-04 |
 | R(9,11) | 617 | Nagda, Raghavan and Thakurta, arXiv:2603.09172, witness matrices | Yes | third party: public file | one checker, every color | 2026-11-04 |
 | R(6,14) | 357 | Eugene Kuznetsov, personal communication |  | third party: sent by the author | two checkers, every color | 2026-11-22 |
+| R(K2,3, K2,3, K2,3, K2,3, K2,3) | 43 | Daniel Kirtchakov | Yes | third party: public file | two checkers, every color | 2026-12-22 |
 
 ## Survey values with no checked witness
 

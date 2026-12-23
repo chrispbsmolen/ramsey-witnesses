@@ -86,7 +86,9 @@ reg = []
 # ("34 <= R6(C4) <= 38 [Ex22] [Boza8]"), and the text bound of 6.5(c) p.68 ("55 <= R(K4,K4,K4-e) <= 94 [Ea1] [LidP]"),
 # a single numeric lower bound in the text within registration/REGISTRATION_phase3.md, Scope.
 OTHER_CELLS = {'C4,C4,C4,C4,C4,C4': dict(survey_lower='34', lower_ref='Ex22', survey_table_of_lower='XIII', status=''),
-               'K4,K4,K4-e': dict(survey_lower='55', lower_ref='Ea1', survey_table_of_lower='text', status='')}
+               'K4,K4,K4-e': dict(survey_lower='55', lower_ref='Ea1', survey_table_of_lower='text', status=''),
+               # R_5(K2,3): the survey states no lower bound (intake Amendment 4); 34 follows from its 6.6(b) at k = 4 [ChGra1, LaMu] (row notes)
+               'K2x3,K2x3,K2x3,K2x3,K2x3': dict(survey_lower='', lower_ref='', survey_table_of_lower='', status='')}
 
 
 def survey_cell(cell):

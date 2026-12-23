@@ -36,7 +36,8 @@ BRITISH = re.compile(r'colour|licence|neighbour|labelled|labelling|afterwards|be
                      r'organis|recognis|summaris|minimis|maximis|optimis|analyse|stabilis|catalogue|modelling|'
                      r'travelled|whilst|amongst|programme|artefact', re.I)
 TITLES = ['Neighbourhood counting and new bounds for small three-colour Ramsey numbers',
-          'A 3-colouring of K55 showing R(K4, K4, K4-e) >= 56']
+          'A 3-colouring of K55 showing R(K4, K4, K4-e) >= 56',
+          'A 5-colouring of K_42 with no monochromatic K_{2,3}: R_5(K_{2,3}) ≥ 43']
 
 CODE = ['phase3/build_IV.py', 'phase3/make_IV.py', 'phase3/fetch_IV.sh', 'phase3/run_IV_mac.sh',
         'phase3/search_IV/circ.c', 'phase3/search_IV/bc.c', 'phase3/search_IV/bc1.c', 'phase3/search_IV/sa.c',
@@ -46,7 +47,9 @@ CODE = ['phase3/build_IV.py', 'phase3/make_IV.py', 'phase3/fetch_IV.sh', 'phase3
         'phase3/search_VI_X/sat_search.py', 'phase3/search_VI_X/run_searches.sh', 'intake/checks/2026-12-09_kirtchakov_R6_C4_n36/convert.py',
         'intake/checks/2026-12-09_kirtchakov_R6_C4_n36/canon.py', 'intake/checks/2026-12-09_kirtchakov_R6_C4_n36/run_check.sh',
         'intake/checks/2026-12-22_germek_K4_K4_K4-e_n55/convert.py', 'intake/checks/2026-12-22_germek_K4_K4_K4-e_n55/canon.py',
-        'intake/checks/2026-12-22_germek_K4_K4_K4-e_n55/run_check.sh', 'intake/subgraph/book.c', 'intake/subgraph/book_count.py',
+        'intake/checks/2026-12-22_germek_K4_K4_K4-e_n55/run_check.sh',
+        'intake/checks/2026-12-22_kirtchakov_R5_K2_3_n42/convert.py', 'intake/checks/2026-12-22_kirtchakov_R5_K2_3_n42/canon.py',
+        'intake/checks/2026-12-22_kirtchakov_R5_K2_3_n42/run_check.sh', 'intake/subgraph/book.c', 'intake/subgraph/book_count.py',
         'intake/subgraph/sat_sub.py', 'intake/subgraph/test_book.py', 'intake/subgraph/test_sat.py',
         'intake/subgraph/patterns.py', 'intake/subgraph/check_subgraph_colormat.py', 'intake/subgraph/run_mac.sh',
         'intake/subgraph/bipartite.c', 'intake/subgraph/bipartite.py', 'intake/subgraph/test_bipartite.py',

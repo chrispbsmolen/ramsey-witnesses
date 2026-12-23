@@ -184,3 +184,14 @@ SOFTWARE.
 - Changed: written in this repository's color matrix form by
   `intake/checks/2026-12-22_germek_K4_K4_K4-e_n55/convert.py`. The diagonal "-" is written as 0. The colors of all edges
   are unchanged.
+
+## R5_K2x3_n42_kirtchakov.colormat
+
+- Creator: Daniel Kirtchakov (ORCID 0009-0009-5213-4098)
+- Source: Zenodo record https://doi.org/10.5281/zenodo.25005673 (version 1.0, created 9 December 2026), file
+  `K42_5col.txt` (SHA-256 2583053ff095ce888428b2642fa81aad8de7b53470b8b0b529f9784df5ef4426)
+- License: Apache License 2.0, as the record states (license id apache2.0). The text of the license is in
+  `third_party/apache-2.0/LICENSE-2.0.txt`. The record holds no LICENSE file and no NOTICE file, as GitHub issue #6 says
+- Changed: written in this repository's color matrix form by
+  `intake/checks/2026-12-22_kirtchakov_R5_K2_3_n42/convert.py`. The two comment lines and the line "42 5" are dropped,
+  the spaces between entries are removed, and the diagonal "-" is written as 0. The colors of all edges are unchanged.
