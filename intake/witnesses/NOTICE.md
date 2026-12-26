@@ -211,3 +211,19 @@ SOFTWARE.
 - Changed: written in this repository's color matrix form by
   `intake/checks/2026-12-26_atala_K4_K4_K4-e_n57/convert.py`. The colors 1, 2 and 3 are written as 0, 1 and 2. The
   colors of all edges are otherwise unchanged.
+
+## C4_K4_K4_n52_atala.colormat
+
+- Creator: Yair Nik Atala Ríos (ORCID 0009-0004-8737-4511)
+- Source: Yair Nik Atala Ríos, *A 3-colouring of K52 showing R(C4, K4, K4) >= 53*, Zenodo, version 1.0, 26 December
+  2026, doi:10.5281/zenodo.25666060, file `colouring_C4_K4_K4_n52.txt` (SHA-256
+  f0acc32402a83c40ea1e199e73ba3c32f402a3fe41b2683b51b03444fe791ac6; MD5 b09db4c7f2d0cee2629acb54b1d89bf0, as the record
+  lists)
+- Copyright notice: none was supplied with the record, beyond the creator's name in the record and the line "Author:
+  Yair Nik Atala Ríos (ORCID 0009-0004-8737-4511)" of its README
+- License: Creative Commons Attribution 4.0 International, https://creativecommons.org/licenses/by/4.0/ (the record's
+  license; its README gives the same license for the coloring and its text, and MIT for its code, which is not stored
+  here). The license disclaims warranties (its section 5)
+- Changed: written in this repository's color matrix form by
+  `intake/checks/2026-12-26_atala_C4_K4_K4_n52/convert.py`. The colors 1, 2 and 3 are written as 0, 1 and 2. The
+  colors of all edges are otherwise unchanged.
