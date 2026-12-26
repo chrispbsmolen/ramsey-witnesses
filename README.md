@@ -11,6 +11,13 @@ bounds) searches for a clique of the forbidden size. `selftest.py` checks the so
 graphs and on planted cliques and corrupted witnesses; `crosscheck.py` rechecks some witnesses with networkx, which
 shares no solver code with `clique.c`.
 
+## Edition of 26 December 2026
+
+This edition, tagged `table-2026-12-26`, adds two colorings by Yair Nik Atala Ríos (GitHub issues #8 and #9), each
+checked by two checkers on every color. R(K4,K4,K4-e) >= 58 comes from a coloring of K57. It is above the survey's 55
+and above the 56 of Julian Germek's coloring of 22 December, which stays an accepted witness. R(C4,K4,K4) >= 53 comes
+from a coloring of K52. It is above the survey's 52 (Xu, Shao and Radziszowski).
+
 ## Edition of 22 December 2026, second release
 
 This release, tagged `table-2026-12-22b`, adds R_5(K2,3) >= 43, a coloring of K42 by Daniel Kirtchakov (GitHub issue
