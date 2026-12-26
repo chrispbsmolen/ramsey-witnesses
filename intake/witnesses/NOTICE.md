@@ -195,3 +195,19 @@ SOFTWARE.
 - Changed: written in this repository's color matrix form by
   `intake/checks/2026-12-22_kirtchakov_R5_K2_3_n42/convert.py`. The two comment lines and the line "42 5" are dropped,
   the spaces between entries are removed, and the diagonal "-" is written as 0. The colors of all edges are unchanged.
+
+## K4_K4_K4-e_n57_atala.colormat
+
+- Creator: Yair Nik Atala Ríos
+- Source: Yair Nik Atala Ríos, *A 3-colouring of K57 showing R(K4, K4, K4-e) >= 58*, Zenodo, version 1.0, 26 December
+  2026, doi:10.5281/zenodo.25664594, file `colouring_K4_K4_K4-e_n57.txt` (SHA-256
+  4247ebe7cd2d736a394a4b42dca0a7ff4981cb7889483d2696c2a0fe1825119d; MD5 34a0621514f682885674a7380dbca166, as the record
+  lists)
+- Copyright notice: none was supplied with the record, beyond the creator's name in the record and the line "Author:
+  Yair Nik Atala Ríos" of its README
+- License: Creative Commons Attribution 4.0 International, https://creativecommons.org/licenses/by/4.0/ (the record's
+  license; its README gives the same license for the coloring and its text, and MIT for its code, which is not stored
+  here). The license disclaims warranties (its section 5)
+- Changed: written in this repository's color matrix form by
+  `intake/checks/2026-12-26_atala_K4_K4_K4-e_n57/convert.py`. The colors 1, 2 and 3 are written as 0, 1 and 2. The
+  colors of all edges are otherwise unchanged.
