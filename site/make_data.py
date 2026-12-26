@@ -16,6 +16,10 @@ reg = {r['witness_id']: r for r in csv.DictReader(open('table/register.csv', new
 ait = list(csv.DictReader(open('table/ai_tools.csv', newline='')))
 aiu = lambda w: next((a['url'] for a in ait if any(w['witness_id'] == k or (k.endswith('*') and w['witness_id'].startswith(k[:-1]))
                                                      for k in a['witness_ids'].split(';'))), '')
+# the paper behind a witness file, where its authors asked for it to be shown beside the file (table/papers.csv)
+pap = list(csv.DictReader(open('table/papers.csv', newline='')))
+ppr = lambda w: next((a for a in pap if any(w['witness_id'] == k or (k.endswith('*') and w['witness_id'].startswith(k[:-1]))
+                                            for k in a['witness_ids'].split(';'))), None)
 ST = {'survey value: witness checked by two checkers': 'two', 'survey value: witness checked by one checker': 'one',
       'survey value: no checked witness': 'none', 'no survey value': 'nosurvey'}
 rows = []
@@ -27,13 +31,14 @@ for r in csv.DictReader(open('table/cells.csv', newline='')):
     f = ''
     if w: f = (blob(w['file']) if at_tag(w['file']) else '') if w['held'] == 'stored' and w['file'] else w['url']
     rec = w['check_record'].split(',')[0].strip() if w else ''
+    pp = ppr(w) if w else None
     rows.append(dict(f='c', t=t, p=p, n='R(' + ', '.join(p) + ')', sv=r['survey_lower'], ref=r['survey_ref'],
         lab=r['status_now'], s=ST.get(r['status_now'], 'none'), b=r['best_bound'], up=r['above_survey'] == 'yes',
         cr=r['best_file_credit'], ai=w['ai_tools_used'] if w else '', aiu=aiu(w) if w and w['ai_tools_used'] else '',
         o=r['best_origin'], ck=r['best_checks'], file=f,
         fn=(w['file'] or w['url'].rsplit('/', 1)[-1]) if w else '', rec=rec,
         recu=(blob(rec) if '.' in rec.rsplit('/', 1)[-1] else tree(rec)) if at_tag(rec) else '',
-        lic=w['license'] if w else '', nw=r['witnesses'], lt=r['survey_tables'], ot=c.get('other_table_values', '')))
+        lic=w['license'] if w else '', pp=pp['reference'] if pp else '', ppu=pp['url'] if pp else '', nw=r['witnesses'], lt=r['survey_tables'], ot=c.get('other_table_values', '')))
 for fn in sorted(glob.glob('phase3/coverage*.csv')):
     for r in csv.DictReader(open(fn, newline='')):
         lab = r['label']

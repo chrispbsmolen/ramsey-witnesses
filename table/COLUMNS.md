@@ -54,3 +54,16 @@ lists other witnesses giving that bound. `received_not_counted` lists intake row
 ## claims.csv
 
 Claims of a bound with no file checked here, with who made them, where, and why they were not checked.
+
+## table/papers.csv
+
+The paper shown beside a witness file on the web page, where the file's authors asked for it (for the certificates of
+Coniglio et al., 22 December 2026). One row per paper.
+
+| column | meaning |
+|---|---|
+| witness_ids | the rows of `table/register.csv` it covers, separated by semicolons, a final * marking the start of an id |
+| reference | the paper, with its authors' names as they asked for them |
+| url | the paper's page |
+| page_date | the date of the version cited |
+| read_on | the date the page was read here |
