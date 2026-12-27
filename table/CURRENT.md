@@ -42,6 +42,7 @@ AI tools used: Yes where the credited authors say that they used AI tools in the
 | R(3,41) | 311 [FuLS] | 317 | Coniglio, Furini, Ljubić, San Segundo, Thürauf, Traversi, certificates (arXiv:2608.18769) | Unclear | third party: public file | one checker, every color | above the survey table | 2026-12-19 |
 | R(3,42) | 320 [FuLS] | 327 | Coniglio, Furini, Ljubić, San Segundo, Thürauf, Traversi, certificates (arXiv:2608.18769) | Unclear | third party: public file | one checker, every color | above the survey table | 2026-12-19 |
 | R(3,43) | 333 [FuLS] | 340 | Coniglio, Furini, Ljubić, San Segundo, Thürauf, Traversi, certificates (arXiv:2608.18769) | Unclear | third party: public file | one checker, every color | above the survey table | 2026-12-19 |
+| R(3,44) | 339 [FuLS] | 348 | Coniglio, Furini, Ljubić, San Segundo, Thürauf, Traversi, certificates (arXiv:2608.18769) | Unclear | third party: public file | one checker, every color | above the survey table | 2026-12-26 |
 | R(5,5,5,5,5) | 41626 [Row5] | 44338 | Courties, github.com/JuloJC/multicolour-ramsey-numbers, commit d9ca62fe0307bebf00e519103cb711e588b69a5f (6 Nov 2026), records/R_5_5_5_5_5_n44337_firstrow.txt (CC0 1.0) |  | third party: public file | two checkers, symmetry-reduced | above the survey table | 2026-11-12 |
 | R(3,3,9) | 129 [Ex18] | 133 | Lachlan Dauth, Neighbourhood counting and new bounds for small three-colour Ramsey numbers (preprint), ancillary data | Yes | third party: public file | one checker, every color | above the survey table | 2026-11-04 |
 | R(3,3,11) | 174 [ExT] | 183 | Lachlan Dauth, Neighbourhood counting and new bounds for small three-colour Ramsey numbers (preprint), ancillary data | Yes | third party: public file | one checker, every color | above the survey table | 2026-11-04 |
@@ -80,7 +81,6 @@ AI tools used: Yes where the credited authors say that they used AI tools in the
 | R(5,19) | 411 [XSR2] | NO_FILE_FOUND | NOT REPRODUCED |
 | R(5,20) | 424 [XSR2] | NO_FILE_FOUND | NOT REPRODUCED |
 | R(8,18) | 1049 [2.2.h] | PARTIAL |  |
-| R(3,44) | 339 [FuLS] | PARTIAL |  |
 | R(3,45) | 354 [Ji+] | PARTIAL |  |
 | R(3,46) | 362 [FuLS] | PARTIAL |  |
 | R(3,47) | 380 [Ji+] | PARTIAL |  |

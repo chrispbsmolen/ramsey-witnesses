@@ -121,8 +121,8 @@ table that copy a phase label unchanged.
 | survey value (revision 18) | cells |
 |---|---|
 | witness checked by two independent checkers | 108 |
-| witness checked by one checker | 80 |
-| no witness checked here | 19 |
+| witness checked by one checker | 81 |
+| no witness checked here | 18 |
 | no survey value | 5 |
 
 The survey (revision 18) numbers its tables Ia, Ib, IIa, IIb, IIc, IIIa, IIIb, IVa, IVb, IVc, Va, Vb,
@@ -140,7 +140,7 @@ Table XII.
 | Ia | 61 | 17 | 40 | 1 | 3 |
 | IIa | 39 | 27 | 7 | 5 | 0 |
 | IIa/Ia | 4 | 3 | 1 | 0 | 0 |
-| IIb | 26 | 1 | 19 | 6 | 0 |
+| IIb | 26 | 1 | 20 | 5 | 0 |
 | IIc | 8 | 5 | 0 | 3 | 0 |
 | IIc/Ia | 5 | 4 | 0 | 1 | 0 |
 | XIa | 26 | 23 | 2 | 1 | 0 |
@@ -148,7 +148,7 @@ Table XII.
 | XIII | 1 | 1 | 0 | 0 | 0 |
 | text | 18 | 16 | 0 | 2 | 0 |
 | (blank) | 2 | 0 | 0 | 0 | 2 |
-| all | 212 | 108 | 80 | 19 | 5 |
+| all | 212 | 108 | 81 | 18 | 5 |
 
 | survey table | rows | VERIFIED | CITED | CONJECTURE | a label that begins SAME AS | file |
 |---|---|---|---|---|---|---|
@@ -209,6 +209,7 @@ printed paper, has the answer of the published work, and the four files found he
 | R(3,41) | 311 [FuLS] | 317 | Coniglio, Furini, Ljubić, San Segundo, Thürauf, Traversi, certificates (arXiv:2608.18769) | Unclear | third party: public file | one checker, every color | above the survey table | 2026-12-19 |
 | R(3,42) | 320 [FuLS] | 327 | Coniglio, Furini, Ljubić, San Segundo, Thürauf, Traversi, certificates (arXiv:2608.18769) | Unclear | third party: public file | one checker, every color | above the survey table | 2026-12-19 |
 | R(3,43) | 333 [FuLS] | 340 | Coniglio, Furini, Ljubić, San Segundo, Thürauf, Traversi, certificates (arXiv:2608.18769) | Unclear | third party: public file | one checker, every color | above the survey table | 2026-12-19 |
+| R(3,44) | 339 [FuLS] | 348 | Coniglio, Furini, Ljubić, San Segundo, Thürauf, Traversi, certificates (arXiv:2608.18769) | Unclear | third party: public file | one checker, every color | above the survey table | 2026-12-26 |
 | R(5,5,5,5,5) | 41626 [Row5] | 44338 | Courties, github.com/JuloJC/multicolour-ramsey-numbers, commit d9ca62fe0307bebf00e519103cb711e588b69a5f (6 Nov 2026), records/R_5_5_5_5_5_n44337_firstrow.txt (CC0 1.0) |  | third party: public file | two checkers, symmetry-reduced | above the survey table | 2026-11-12 |
 | R(3,3,9) | 129 [Ex18] | 133 | Lachlan Dauth, Neighbourhood counting and new bounds for small three-colour Ramsey numbers (preprint), ancillary data | Yes | third party: public file | one checker, every color | above the survey table | 2026-11-04 |
 | R(3,3,11) | 174 [ExT] | 183 | Lachlan Dauth, Neighbourhood counting and new bounds for small three-colour Ramsey numbers (preprint), ancillary data | Yes | third party: public file | one checker, every color | above the survey table | 2026-11-04 |
@@ -224,7 +225,7 @@ printed paper, has the answer of the published work, and the four files found he
 | R(C4,K4,K4) | 52 [XSR1] | 53 | Yair Nik Atala Ríos | Yes | third party: public file | two checkers, every color | above the survey table | 2026-12-26 |
 | R(K4,K4,K4-e) | 55 [Ea1] | 58 | Yair Nik Atala Ríos | Yes | third party: public file | two checkers, every color | above the survey table | 2026-12-26 |
 
-Intake: 34 accepted, 1 pending, 0 recorded as claims with no file checked here (`table/CURRENT.md`). To submit a lower bound, open a GitHub issue
+Intake: 35 accepted, 1 pending, 0 recorded as claims with no file checked here (`table/CURRENT.md`). To submit a lower bound, open a GitHub issue
 with the template "Submit a lower bound".
 
 ## Results of 4 November 2026 (phase 1)

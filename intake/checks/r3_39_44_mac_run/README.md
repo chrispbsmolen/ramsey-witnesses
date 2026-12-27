@@ -16,8 +16,14 @@ circulant for each of R(3,39) to R(3,44). This folder holds the run that checked
   paths here, with a comment. Nothing else in any script is changed. A progress script that only counted answers is
   not kept.
 - `out/R3_K_vNNN.out`: the answer for each piece, with its seconds. Answers are added here as each graph is accepted.
+- By 20 December 2026 (US Central time, the Mac's clock, as for the times in `log.txt` and `out/`) the first start
+  had stopped making progress, and the run was started again that day with
+  `run_r3_39_44.sh`, which skips finished pieces (`log.txt` has both starts). Twelve programs of the first start, on
+  pieces of R(3,44), were still listed on 23 December, at 0% CPU, and were ended by hand that day; `piece.sh` wrote
+  `out/R3_44_vNNN.stopped` for each. Every answer here is NONE or FOUND from a piece that ran to its end.
 - `pieces_SHA256SUMS`: the SHA-256 of each piece that ran.
 
 `clique.c` was compiled with `cc -O3` from the file with SHA-256
 137a100275a4a0618412707af2ebee2b1f4fc3b0c24e49bc709b83be09369101, the same as in this repository. Each graph's check
-record is its folder `intake/checks/2026-12-19_coniglio-al_R3_K_nN/`.
+record is its folder `intake/checks/2026-12-19_coniglio-al_R3_K_nN/`, and for R(3,44)
+`intake/checks/2026-12-26_coniglio-al_R3_44_n347/`.
