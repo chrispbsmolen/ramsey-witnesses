@@ -45,11 +45,11 @@ h1,h2,h3{font-family:'Libre Caslon Text',Georgia,serif;font-weight:400;line-heig
 nav.pick{--tl:light-dark(#9a9da5,#55585f);display:flex;flex-wrap:wrap;align-items:flex-end;gap:10px 30px;border-bottom:1px solid var(--tl)}
 .pg>span{display:block;font-size:15px;font-weight:600;color:var(--ink);padding:0 0 6px 2px}.pg>span i{font-style:normal}.pg>span sub{font-size:.75em;vertical-align:sub;line-height:0}
 .pg>div{display:flex;gap:2px}
-/* every tab the same width, filling the table panel: one grid of 23 equal columns, a fixed gap between sections, "Survey text" two columns wide */
-nav.pick{display:grid;grid-template-columns:repeat(4,minmax(0,1fr)) 18px repeat(5,minmax(0,1fr)) 18px repeat(4,minmax(0,1fr)) 18px repeat(4,minmax(0,1fr)) 18px repeat(6,minmax(0,1fr));column-gap:2px;row-gap:0;align-items:end}
+/* every tab the same width, filling the table panel: one grid of 25 equal columns, a fixed gap of 6px between sections, "Survey text" and "No table" two columns wide */
+nav.pick{display:grid;grid-template-columns:repeat(4,minmax(0,1fr)) 6px repeat(5,minmax(0,1fr)) 6px repeat(4,minmax(0,1fr)) 6px repeat(4,minmax(0,1fr)) 6px repeat(6,minmax(0,1fr)) 6px repeat(2,minmax(0,1fr));column-gap:2px;row-gap:0;align-items:end}
 .pg,.pg>div{display:contents}.pg>span{grid-row:1;white-space:nowrap}.pg button{grid-row:2;min-width:0;padding-inline:4px;white-space:nowrap}
-.pg:nth-child(1)>span{grid-column:1/5}.pg:nth-child(2)>span{grid-column:6/11}.pg:nth-child(3)>span{grid-column:12/16}.pg:nth-child(4)>span{grid-column:17/21}.pg:nth-child(5)>span{grid-column:22/28}
-.pg:nth-child(1) button:nth-child(1){grid-column:1}.pg:nth-child(1) button:nth-child(2){grid-column:2}.pg:nth-child(1) button:nth-child(3){grid-column:3}.pg:nth-child(1) button:nth-child(4){grid-column:4}.pg:nth-child(2) button:nth-child(1){grid-column:6}.pg:nth-child(2) button:nth-child(2){grid-column:7}.pg:nth-child(2) button:nth-child(3){grid-column:8}.pg:nth-child(2) button:nth-child(4){grid-column:9}.pg:nth-child(2) button:nth-child(5){grid-column:10}.pg:nth-child(3) button:nth-child(1){grid-column:12}.pg:nth-child(3) button:nth-child(2){grid-column:13}.pg:nth-child(3) button:nth-child(3){grid-column:14}.pg:nth-child(3) button:nth-child(4){grid-column:15}.pg:nth-child(4) button:nth-child(1){grid-column:17}.pg:nth-child(4) button:nth-child(2){grid-column:18}.pg:nth-child(4) button:nth-child(3){grid-column:19}.pg:nth-child(4) button:nth-child(4){grid-column:20}.pg:nth-child(5) button:nth-child(1){grid-column:22}.pg:nth-child(5) button:nth-child(2){grid-column:23}.pg:nth-child(5) button:nth-child(3){grid-column:24}.pg:nth-child(5) button:nth-child(4){grid-column:25}.pg:nth-child(5) button:nth-child(5){grid-column:26 / span 2}.pg button{justify-self:stretch}
+.pg:nth-child(1)>span{grid-column:1/5}.pg:nth-child(2)>span{grid-column:6/11}.pg:nth-child(3)>span{grid-column:12/16}.pg:nth-child(4)>span{grid-column:17/21}.pg:nth-child(5)>span{grid-column:22/28}.pg:nth-child(6)>span{grid-column:29/31}
+.pg:nth-child(1) button:nth-child(1){grid-column:1}.pg:nth-child(1) button:nth-child(2){grid-column:2}.pg:nth-child(1) button:nth-child(3){grid-column:3}.pg:nth-child(1) button:nth-child(4){grid-column:4}.pg:nth-child(2) button:nth-child(1){grid-column:6}.pg:nth-child(2) button:nth-child(2){grid-column:7}.pg:nth-child(2) button:nth-child(3){grid-column:8}.pg:nth-child(2) button:nth-child(4){grid-column:9}.pg:nth-child(2) button:nth-child(5){grid-column:10}.pg:nth-child(3) button:nth-child(1){grid-column:12}.pg:nth-child(3) button:nth-child(2){grid-column:13}.pg:nth-child(3) button:nth-child(3){grid-column:14}.pg:nth-child(3) button:nth-child(4){grid-column:15}.pg:nth-child(4) button:nth-child(1){grid-column:17}.pg:nth-child(4) button:nth-child(2){grid-column:18}.pg:nth-child(4) button:nth-child(3){grid-column:19}.pg:nth-child(4) button:nth-child(4){grid-column:20}.pg:nth-child(5) button:nth-child(1){grid-column:22}.pg:nth-child(5) button:nth-child(2){grid-column:23}.pg:nth-child(5) button:nth-child(3){grid-column:24}.pg:nth-child(5) button:nth-child(4){grid-column:25}.pg:nth-child(5) button:nth-child(5){grid-column:26 / span 2}.pg:nth-child(6) button:nth-child(1){grid-column:29 / span 2}.pg button{justify-self:stretch}
 .pg button{font:inherit;font-size:14px;min-width:2.8em;padding:6px 11px;min-height:36px;border:1px solid var(--tb,var(--tl));border-bottom:0;border-radius:8px 8px 0 0;background:var(--tc,var(--soft));color:var(--ink);cursor:pointer}
 .pg button[aria-current=true]{background:var(--bg);position:relative;z-index:1;margin-bottom:-1px;padding-bottom:7px}
 main.lay>section{border:1px solid light-dark(#9a9da5,#55585f);border-top:0;border-radius:0 0 12px 12px;padding:22px 24px 26px}
@@ -109,6 +109,7 @@ nav.pick button:focus-visible,.cell:focus-visible{outline:2px solid var(--teal);
 .pg:nth-child(3){--tc:#646648;--tb:#535538;--tt:#fff}
 .pg:nth-child(4){--tc:#4d6b5a;--tb:#3c5a4a;--tt:#fff}
 .pg:nth-child(5){--tc:#5e646a;--tb:#4e5359;--tt:#fff}
+.pg:nth-child(6){--tc:#6b6176;--tb:#5a5065;--tt:#fff}
 .pg button{color:var(--tt,var(--ink))}.pg button[aria-current=true]{color:var(--ink)}
 
 </style>
@@ -119,10 +120,10 @@ const $ = i => document.getElementById(i), e = RW.esc;
 let D, H = null, cur = 'Ia', open = null;
 const lv = r => { const l = RW.K[r.k].lv; return l === 6 ? 0 : l; }, lvc = r => 'l' + lv(r);
 const KEY = [[1, 'Two checkers'], [2, 'Two checkers and a cited theorem'], [3, 'One checker'], [4, 'Survey bound or conjecture, no file checked here'], [5, 'No checked witness for the survey value'], [0, 'Same as another row, or no survey value']];
-const GROUPS = [['Classical', 'Classical Two-Color Ramsey Numbers', ['Ia', 'IIa', 'IIb', 'IIc']], ['K<sub>n</sub> \u2212 e, K<sub>3</sub>, K<sub>m,n</sub>', 'Two Colors: Kn \u2212 e, K3, Km,n', ['IIIa', 'IIIb', 'IVa', 'IVb', 'IVc']], ['Cycles', 'Two Colors: Numbers Involving Cycles', ['Va', 'Vb', 'VI', 'VII']], ['General graphs', 'General Graph Ramsey Numbers in Two Colors', ['VIII', 'IXa', 'IXb', 'X']], ['Multicolor', 'Multicolor Ramsey Numbers', ['XIa', 'XIb', 'XII', 'XIII', 'text']]];
-const where = t => t === '' || t === 'other' ? ['Ia'] : t === 'IIa/Ia' ? ['IIa', 'Ia'] : [t.split('/')[0]];
+const GROUPS = [['Classical', 'Classical Two-Color Ramsey Numbers', ['Ia', 'IIa', 'IIb', 'IIc']], ['K<sub>n</sub> \u2212 e, K<sub>3</sub>, K<sub>m,n</sub>', 'Two Colors: Kn \u2212 e, K3, Km,n', ['IIIa', 'IIIb', 'IVa', 'IVb', 'IVc']], ['Cycles', 'Two Colors: Numbers Involving Cycles', ['Va', 'Vb', 'VI', 'VII']], ['General graphs', 'General Graph Ramsey Numbers in Two Colors', ['VIII', 'IXa', 'IXb', 'X']], ['Multicolor', 'Multicolor Ramsey Numbers', ['XIa', 'XIb', 'XII', 'XIII', 'text']], ['Other', 'Numbers that no table of the survey prints', ['other']]];
+const where = t => t === '' || t === 'other' ? ['other'] : t === 'IIa/Ia' ? ['IIa', 'Ia'] : [t.split('/')[0]];
 const home = r => where(r.t)[0], inT = (r, t) => where(r.t).includes(t);
-const short = t => t === 'text' ? 'Survey text' : t === 'other' ? 'Not in a table' : t;
+const short = t => t === 'text' ? 'Survey text' : t === 'other' ? 'No table' : t;
 const tables = () => RW.order.filter(t => D.rows.some(r => inT(r, t)));
 const keyHtml = rs => KEY.filter(([l]) => rs.some(r => lv(r) === l)).map(([l, t]) => '<li><i class="l' + l + '"></i>' + t + ' (' + rs.filter(r => lv(r) === l).length + ')</li>').join('');
 function draw() {
@@ -179,7 +180,7 @@ document.addEventListener('click', ev => {
 });
 function go(r) { cur = home(r); open = r.i; history.replaceState(null, '', '#' + r.id); $('hits').innerHTML = ''; draw(); $('rec').scrollIntoView({block: 'center'}); }
 function hits(q, final) {
-  const hs = RW.find(D.rows, q), ex = hs.filter(r => r.key === RW.key(q));
+  const hs = RW.find(D.rows, q), ex = hs.filter(r => RW.same(r, RW.key(q)));
   if (final && ex.length === 1) return go(ex[0]);
   if (!q.trim()) { $('hits').innerHTML = ''; return; }
   if (open !== null) { open = null; draw(); }
@@ -192,7 +193,7 @@ document.addEventListener('click', ev => { const h = ev.target.closest('[data-h]
 document.getElementById('tsel').addEventListener('change', ev => { cur = ev.target.value; open = null; history.replaceState(null, '', cur === 'changes' ? '#changes' : '#t-' + cur.replace(/[^A-Za-z0-9]+/g, '-')); draw(); });
 function fromHash() { const h = location.hash.slice(1), r = D.rows.find(r => r.id === h), t = tables().find(t => 't-' + t.replace(/[^A-Za-z0-9]+/g, '-') === h); if (r) { cur = home(r); open = r.i; } else if (t) { cur = t; open = null; } else if (h === 'changes' && H) { cur = 'changes'; open = null; } draw(); if (r && $('rec')) $('rec').scrollIntoView({block: 'center'}); }
 const R0 = 'https://github.com/chrispbsmolen/ramsey-witnesses/';
-RW.load(n => $('st').textContent = 'Loading the table, ' + Math.round(n / 1024) + ' KB received.').then(async d => { D = d; document.querySelectorAll('[data-at]').forEach(a => a.href = R0 + a.dataset.at.replace('/', '/' + D.tag + '/')); $('tagname').textContent = D.tag; const seen = {}; D.rows.forEach(r => { let k = r.f === 'c' ? 'c|' + r.p.join(',').toLowerCase().replace(/\s/g, '') : 'p|' + r.t + '|' + r.p.join(',').toLowerCase().replace(/\s/g, ''); if (seen[k]) { seen[k]++; k += '#' + seen[k]; } else seen[k] = 1; r.hk = k; });
+RW.load(n => $('st').textContent = 'Loading the table, ' + Math.round(n / 1024) + ' KB received.').then(async d => { D = d; document.querySelectorAll('[data-at]').forEach(a => a.href = R0 + a.dataset.at.replace('/', '/' + D.tag + '/')); $('tagname').textContent = D.tag; const seen = {}; D.rows.forEach(r => { let k = r.hk ? r.hk : r.f === 'c' ? 'c|' + r.p.join(',').toLowerCase().replace(/\s/g, '') : 'p|' + r.t + '|' + r.p.join(',').toLowerCase().replace(/\s/g, ''); if (seen[k]) { seen[k]++; k += '#' + seen[k]; } else seen[k] = 1; r.hk = k; });
   try { const hr = await fetch('history.json'); if (!hr.ok) throw new Error('HTTP ' + hr.status); H = await hr.json(); const L = H.editions[H.editions.length - 1];
     $('ed').innerHTML = '<span><b>Edition of ' + e(L.date) + '</b>, tag <span style="white-space:nowrap">' + e(L.tag) + '</span>, for revision 18 of the survey.</span><span>' + H.editions.length + ' editions since ' + e(H.editions[0].date) + '.</span><button data-t="changes">What changed in each edition</button>'; } catch (err) { $('ed').textContent = 'The list of editions did not load. The table on this page is the edition tagged ' + D.tag + '.'; }
   $('exs').innerHTML = ['R(5,15)', 'R(3,23)', 'R(3,3,3)', 'R(C4,C4)'].filter(x => D.rows.some(r => r.key === RW.key(x))).map(x => '<button data-ex="' + e(x) + '">' + e(x) + '</button>').join(' '); open = null; if (location.hash.length > 1) fromHash(); else draw(); addEventListener('hashchange', fromHash); })

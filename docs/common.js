@@ -25,9 +25,14 @@ RW.load = async (onProgress) => {
   d.rows.forEach((r, i) => { r.i = i; r.k = RW.kind(r); r.key = RW.key(r.p.join(',')); let s = RW.slug(r); if (seen[s]) s += '-' + i; seen[s] = 1; r.id = s; });
   return d;
 };
+/* a Ramsey number does not depend on the order of its graphs: R(G,H) = R(H,G), so R(K5-e,K9) finds R(K9, K5-e).
+   The query is read as graph names: a name such as K2,3 or K1,41 (a letter part ending in digits, then a comma and
+   digits) is one name, as the rows write it; a row is matched by its own list of names (r.p) */
+RW.names = k => k.split(',').reduce((a, x) => { const l = a[a.length - 1]; if (l !== undefined && /^\d+$/.test(x) && /^[a-z].*\d$/.test(l) && !/,/.test(l)) a[a.length - 1] = l + ',' + x; else a.push(x); return a; }, []);
+RW.same = (r, k) => { if (r.key === k) return true; const a = r.p.map(x => RW.key(x)).sort().join('|'), b = RW.names(k).sort().join('|'); return a === b; };
 RW.find = (rows, q) => {
   const k = RW.key(q); if (!k) return [];
-  const exact = rows.filter(r => r.key === k), pre = rows.filter(r => r.key !== k && r.key.startsWith(k));
+  const exact = rows.filter(r => RW.same(r, k)), pre = rows.filter(r => !RW.same(r, k) && r.key.startsWith(k));
   return exact.concat(pre);
 };
 RW.cmd = r => {

@@ -2,24 +2,34 @@
 compared with the edition before it, and each row's history. Read from git, from table/cells.csv and the
 phase3/coverage*.csv files at each tag. Run from the repository root: python3 site/make_history.py docs/history.json"""
 import csv, io, json, re, subprocess, sys
+from upper_only import UPPER_ONLY   # cells a table of the survey prints with an upper bound only
 OUT = sys.argv[1]
 git = lambda *a: subprocess.run(['git', *a], capture_output=True, text=True, check=True).stdout
 MONTHS = 'January February March April May June July August September October November December'.split()
 def tagdate(t):
     y, m, d, x = re.match(r'table-(\d{4})-(\d\d)-(\d\d)(.*)$', t).groups()
-    return '%d %s %s' % (int(d), MONTHS[int(m) - 1], y) + (', second edition' if x else ''), '%s-%s-%s' % (y, m, d)
+    # a later release of the same day: suffix b or -2 is the second, c or -3 the third
+    nth = {'': '', 'b': 'second', '-2': 'second', 'c': 'third', '-3': 'third'}[x]
+    return '%d %s %s' % (int(d), MONTHS[int(m) - 1], y) + (', ' + nth + ' edition' if nth else ''), '%s-%s-%s' % (y, m, d)
 def read(tag, path):
     try: return list(csv.DictReader(io.StringIO(git('show', '%s:%s' % (tag, path)))))
     except subprocess.CalledProcessError: return None
 k = lambda s: re.sub(r'\s+', '', s).lower()
 def state(tag):
     S = {}
+    files = [f for f in git('ls-tree', '--name-only', tag, 'phase3/').split() if re.match(r'phase3/coverage.*\.csv$', f)]
+    # the survey's order of the graphs for a cell that is also a cell of a phase-3 table, as site/make_data.py shows it
+    p3o = {}
+    for f in files:
+        for r in read(tag, f) or []:
+            if 'G' in r: p3o.setdefault((r['table'], tuple(sorted([r['G'], r['H']]))), [r['G'], r['H']])
     for r in read(tag, 'table/cells.csv') or []:
         p = [re.sub(r'^K(\d+)x(\d+)$', r'K\1,\2', x) for x in r['cell'].split(',')]   # intake Amendment 4
-        S['c|' + k(r['cell'])] = dict(n='R(' + ', '.join(p) + ')', t=r.get('survey_tables', ''), status=r.get('status_now', ''),
+        t = r.get('survey_tables', '') or UPPER_ONLY.get(r['cell'], '')
+        p = p3o.get((t, tuple(sorted(p))), p)
+        S['c|' + k(','.join(p))] = dict(n='R(' + ', '.join(p) + ')', t=t, status=r.get('status_now', ''),
             bound=r.get('best_bound', ''), witness=r.get('best_witness', ''), credit=r.get('best_file_credit', ''), checks=r.get('best_checks', ''),
             row=dict(r), cols={'status_now', 'best_bound', 'best_witness', 'best_file_credit'})
-    files = [f for f in git('ls-tree', '--name-only', tag, 'phase3/').split() if re.match(r'phase3/coverage.*\.csv$', f)]
     for f in files:
         for r in read(tag, f) or []:
             p = [r['G'], r['H']] if 'G' in r else r['cycles'].split(',')
@@ -29,6 +39,13 @@ def state(tag):
             S[key] = dict(n='R(' + ', '.join(p) + ')', t=r['table'], status=r.get('label', ''),
                 bound=str(int(n) + 1) if r.get('label') == 'VERIFIED' and n else '', witness=r.get('witness', ''),
                 credit=r.get('file_credit', ''), checks=r.get('checks', ''), row=dict(r), cols={'label', 'n', 'witness', 'file_credit'})
+    # a row of table/cells.csv that passes phase 3's own witness for the same cell of the same table takes that cell's
+    # key, as site/make_data.py shows it in the cell's place, so the cell's history runs on (bound raised, and so on)
+    for key in [x for x in S if x.startswith('c|')]:
+        v = S[key]; pk = 'p|' + v['t'] + '|' + key[2:]
+        o = S.get(pk)
+        if o and o['status'] == 'VERIFIED' and o['bound'].isdigit() and v['bound'].isdigit() and int(v['bound']) > int(o['bound']):
+            S[pk] = S.pop(key)
     return S
 tags = sorted(t for t in git('tag').split() if t.startswith('table-'))
 corr = [(m.group(1), m.group(1)) for m in re.finditer(r'^## (\d+ \w+ \d{4})', git('show', tags[-1] + ':CORRECTIONS.md'), re.M)]
