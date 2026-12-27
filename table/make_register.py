@@ -92,7 +92,10 @@ OTHER_CELLS = {'C4,C4,C4,C4,C4,C4': dict(survey_lower='34', lower_ref='Ex22', su
                'C4,K4,K4': dict(survey_lower='52', lower_ref='XSR1', survey_table_of_lower='text', status=''),
                'K5-e,K9': dict(survey_lower='75', lower_ref='Ea1', survey_table_of_lower='IIIa', status=''),
                # R_5(K2,3): the survey states no lower bound (intake Amendment 4); 34 follows from its 6.6(b) at k = 4 [ChGra1, LaMu] (row notes)
-               'K2x3,K2x3,K2x3,K2x3,K2x3': dict(survey_lower='', lower_ref='', survey_table_of_lower='', status='')}
+               'K2x3,K2x3,K2x3,K2x3,K2x3': dict(survey_lower='', lower_ref='', survey_table_of_lower='', status=''),
+               # R(K10,K5-e): the survey states no lower bound (intake Amendment 4; Table IIIa p.16 gives only the upper
+               # bound 233 [BZ3]); 92 follows from R(4,10) >= 92 [HaKr1] since K5-e contains K4 (row notes)
+               'K10,K5-e': dict(survey_lower='', lower_ref='', survey_table_of_lower='', status='')}
 
 
 def survey_cell(cell):

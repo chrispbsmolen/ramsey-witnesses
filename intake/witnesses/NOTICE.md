@@ -238,3 +238,15 @@ SOFTWARE.
   repository to store and publish this witness with credit to my account."
 - Changed: written in this repository's color matrix form by `intake/checks/2026-12-26_barnes_K5-e_K9_n80/convert.py`.
   The edges of the graph are written as color 0 and its non-edges as color 1. Nothing else is changed.
+
+## K10_K5-e_n92_barnes.colormat
+
+- Creator: Sam Barnes (GitHub account sambarnes)
+- Source: GitHub issue #11 of this repository, *Witness for R(K5-e, K10) >= 93*, 26 December 2026, file
+  `R_K5-e_K10_n92.g6`, one graph6 line in the issue (SHA-256 ab360ece567482a216beda5ed58de93fb7d0e81912410a2b2e331dad336ba567,
+  the line with one newline)
+- License: none. Stored and published here with the submitter's written permission in the issue: "I authorize this
+  repository to store and publish this witness with credit to my account."
+- Changed: written in this repository's color matrix form by `intake/checks/2026-12-26_barnes_K10_K5-e_n92/convert.py`.
+  The non-edges of the graph are written as color 0 and its edges as color 1, in the order of the cell's graphs
+  (K10, K5-e). Nothing else is changed.

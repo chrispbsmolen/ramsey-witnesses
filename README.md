@@ -131,12 +131,12 @@ table that copy a phase label unchanged.
 | witness checked by two independent checkers | 109 |
 | witness checked by one checker | 81 |
 | no witness checked here | 18 |
-| no survey value | 5 |
+| no survey value | 6 |
 
 The survey (revision 18) numbers its tables Ia, Ib, IIa, IIb, IIc, IIIa, IIIb, IVa, IVb, IVc, Va, Vb,
 VI, VII, VIII, IXa, IXb, X, XIa, XIb, XII and XIII.
 Table Ib gives upper bounds and is not counted below. Every other table has rows in `table/cells.csv` or in the
-five `phase3/coverage*.csv` files, counted in the two tables below. The first counts the 213 cells above by the
+five `phase3/coverage*.csv` files, counted in the two tables below. The first counts the 214 cells above by the
 column `survey_tables` of `table/cells.csv`, as written there. The second counts the rows of the five
 `phase3/coverage*.csv` files (Tables IIIa to X, XII and XIII, phase 3, described below) by their column `label`.
 The two tables are not to be added. In the second, the 16 rows labeled SAME AS CLASSICAL CELL or SAME AS INTAKE
@@ -156,8 +156,8 @@ Table XII.
 | XIb | 22 | 11 | 11 | 0 | 0 |
 | XIII | 1 | 1 | 0 | 0 | 0 |
 | text | 18 | 16 | 0 | 2 | 0 |
-| (blank) | 2 | 0 | 0 | 0 | 2 |
-| all | 213 | 109 | 81 | 18 | 5 |
+| (blank) | 3 | 0 | 0 | 0 | 3 |
+| all | 214 | 109 | 81 | 18 | 6 |
 
 | survey table | rows | VERIFIED | CITED | CONJECTURE | a label that begins SAME AS | file |
 |---|---|---|---|---|---|---|
@@ -235,7 +235,7 @@ printed paper, has the answer of the published work, and the four files found he
 | R(K4,K4,K4-e) | 55 [Ea1] | 58 | Yair Nik Atala Ríos | Yes | third party: public file | two checkers, every color | above the survey table | 2026-12-26 |
 | R(K5-e,K9) | 75 [Ea1] | 81 | Sam Barnes | Yes | third party: public file | two checkers, every color | above the survey table | 2026-12-26 |
 
-Intake: 36 accepted, 1 pending, 0 recorded as claims with no file checked here (`table/CURRENT.md`). To submit a lower bound, open a GitHub issue
+Intake: 37 accepted, 1 pending, 0 recorded as claims with no file checked here (`table/CURRENT.md`). To submit a lower bound, open a GitHub issue
 with the template "Submit a lower bound".
 
 ## Results of 4 November 2026 (phase 1)
