@@ -11,6 +11,13 @@ bounds) searches for a clique of the forbidden size. `selftest.py` checks the so
 graphs and on planted cliques and corrupted witnesses; `crosscheck.py` rechecks some witnesses with networkx, which
 shares no solver code with `clique.c`.
 
+## Edition of 26 December 2026, third release
+
+This release, tagged `table-2026-12-26c`, adds two graphs by Sam Barnes (GitHub issues #10 and #11), each checked by
+two checkers on every color. R(K5-e,K9) >= 81 comes from a graph on 80 vertices. It is above the survey's 75 [Ea1] in
+Table IIIa. R(K10,K5-e) >= 93 comes from a graph on 92 vertices. The survey states no lower bound for that cell, and
+the largest that its entries yield is 92, from R(4,10) >= 92 (Harborth and Krause), since K5-e contains K4.
+
 ## Edition of 26 December 2026, second release
 
 This release, tagged `table-2026-12-26b`, adds a checked witness for R(3,44), above the survey's lower bound of 339:
