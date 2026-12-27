@@ -181,6 +181,14 @@ bounds) searches for a clique of the forbidden size. `selftest.py` checks the so
 graphs and on planted cliques and corrupted witnesses; `crosscheck.py` rechecks some witnesses with networkx, which
 shares no solver code with `clique.c`.
 
+## Edition of 26 December 2026, second release
+
+This release, tagged `table-2026-12-26b`, adds a checked witness for R(3,44), above the survey's lower bound of 339:
+R(3,44) >= 348. It is the certificate of Coniglio, Furini, Ljubić, San Segundo, Thürauf and Traversi
+(arXiv:2608.18769), checked here by one exact checker, `clique.c`, on every color, under Amendment 2 of
+`registration/REGISTRATION_intake.md`. 20 of the 25 certificates in Table 7 of that paper are now in the table.
+R(3,45) to R(3,49) have not been checked here.
+
 ## Edition of 26 December 2026
 
 This edition, tagged `table-2026-12-26`, adds two colorings by Yair Nik Atala Ríos (GitHub issues #8 and #9), each
