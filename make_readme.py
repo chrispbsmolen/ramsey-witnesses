@@ -58,7 +58,7 @@ SURVEY_TABLES = ['Ia', 'Ib', 'IIa', 'IIb', 'IIc', 'IIIa', 'IIIb', 'IVa', 'IVb', 
                  'IXa', 'IXb', 'X', 'XIa', 'XIb', 'XII', 'XIII']
 T_STATUS = ['survey value: witness checked by two checkers', 'survey value: witness checked by one checker',
             'survey value: no checked witness', 'no survey value']
-T_ORDER = ['Ia', 'IIa', 'IIa/Ia', 'IIb', 'IIc', 'IIc/Ia', 'XIa', 'XIb', 'XIII', 'text', '']
+T_ORDER = ['Ia', 'IIa', 'IIa/Ia', 'IIb', 'IIc', 'IIc/Ia', 'IIIa', 'XIa', 'XIb', 'XIII', 'text', '']
 assert set(c['survey_tables'] for c in tcells) == set(T_ORDER) and set(c['status_now'] for c in tcells) == set(T_STATUS)
 sum1 = ['| `survey_tables` | cells | witness checked by two independent checkers | witness checked by one checker '
         '| no witness checked here | no survey value |', '|---|---|---|---|---|---|']

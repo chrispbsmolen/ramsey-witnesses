@@ -227,3 +227,14 @@ SOFTWARE.
 - Changed: written in this repository's color matrix form by
   `intake/checks/2026-12-26_atala_C4_K4_K4_n52/convert.py`. The colors 1, 2 and 3 are written as 0, 1 and 2. The
   colors of all edges are otherwise unchanged.
+
+## K5-e_K9_n80_barnes.colormat
+
+- Creator: Sam Barnes (GitHub account sambarnes)
+- Source: GitHub issue #10 of this repository, *Witness for R(K5-e, K9) >= 81*, 26 December 2026, file
+  `R_K5-e_K9_n80.g6`, one graph6 line in the issue (SHA-256 a21881ef77ffe6643a6359d75941785b283ff8491e4f260ab8ab598df352bfce,
+  the line with one newline)
+- License: none. Stored and published here with the submitter's written permission in the issue: "I authorize this
+  repository to store and publish this witness with credit to my account."
+- Changed: written in this repository's color matrix form by `intake/checks/2026-12-26_barnes_K5-e_K9_n80/convert.py`.
+  The edges of the graph are written as color 0 and its non-edges as color 1. Nothing else is changed.

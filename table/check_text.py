@@ -54,6 +54,8 @@ CODE = ['phase3/build_IV.py', 'phase3/make_IV.py', 'phase3/fetch_IV.sh', 'phase3
         'intake/checks/2026-12-22_kirtchakov_R5_K2_3_n42/run_check.sh',
         'intake/checks/2026-12-26_atala_K4_K4_K4-e_n57/convert.py', 'intake/checks/2026-12-26_atala_K4_K4_K4-e_n57/canon.py',
         'intake/checks/2026-12-26_atala_K4_K4_K4-e_n57/run_check.sh',
+        'intake/checks/2026-12-26_barnes_K5-e_K9_n80/convert.py', 'intake/checks/2026-12-26_barnes_K5-e_K9_n80/canon.py',
+        'intake/checks/2026-12-26_barnes_K5-e_K9_n80/run_check.sh',
         'intake/checks/2026-12-26_atala_C4_K4_K4_n52/convert.py', 'intake/checks/2026-12-26_atala_C4_K4_K4_n52/canon.py',
         'intake/checks/2026-12-26_atala_C4_K4_K4_n52/run_check.sh', 'intake/subgraph/book.c', 'intake/subgraph/book_count.py',
         'intake/subgraph/sat_sub.py', 'intake/subgraph/test_book.py', 'intake/subgraph/test_sat.py',

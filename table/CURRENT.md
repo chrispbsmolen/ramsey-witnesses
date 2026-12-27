@@ -57,6 +57,7 @@ AI tools used: Yes where the credited authors say that they used AI tools in the
 | R(C4,C4,C4,C4,C4,C4) | 34 [Ex22] | 37 | Daniel Kirtchakov | Yes | third party: public file | two checkers, every color | above the survey table | 2026-12-09 |
 | R(C4,K4,K4) | 52 [XSR1] | 53 | Yair Nik Atala Ríos | Yes | third party: public file | two checkers, every color | above the survey table | 2026-12-26 |
 | R(K4,K4,K4-e) | 55 [Ea1] | 58 | Yair Nik Atala Ríos | Yes | third party: public file | two checkers, every color | above the survey table | 2026-12-26 |
+| R(K5-e,K9) | 75 [Ea1] | 81 | Sam Barnes | Yes | third party: public file | two checkers, every color | above the survey table | 2026-12-26 |
 
 ## Checked witnesses for cells the survey gives no lower bound
 

@@ -128,7 +128,7 @@ table that copy a phase label unchanged.
 
 | survey value (revision 18) | cells |
 |---|---|
-| witness checked by two independent checkers | 108 |
+| witness checked by two independent checkers | 109 |
 | witness checked by one checker | 81 |
 | no witness checked here | 18 |
 | no survey value | 5 |
@@ -136,7 +136,7 @@ table that copy a phase label unchanged.
 The survey (revision 18) numbers its tables Ia, Ib, IIa, IIb, IIc, IIIa, IIIb, IVa, IVb, IVc, Va, Vb,
 VI, VII, VIII, IXa, IXb, X, XIa, XIb, XII and XIII.
 Table Ib gives upper bounds and is not counted below. Every other table has rows in `table/cells.csv` or in the
-five `phase3/coverage*.csv` files, counted in the two tables below. The first counts the 212 cells above by the
+five `phase3/coverage*.csv` files, counted in the two tables below. The first counts the 213 cells above by the
 column `survey_tables` of `table/cells.csv`, as written there. The second counts the rows of the five
 `phase3/coverage*.csv` files (Tables IIIa to X, XII and XIII, phase 3, described below) by their column `label`.
 The two tables are not to be added. In the second, the 16 rows labeled SAME AS CLASSICAL CELL or SAME AS INTAKE
@@ -151,12 +151,13 @@ Table XII.
 | IIb | 26 | 1 | 20 | 5 | 0 |
 | IIc | 8 | 5 | 0 | 3 | 0 |
 | IIc/Ia | 5 | 4 | 0 | 1 | 0 |
+| IIIa | 1 | 1 | 0 | 0 | 0 |
 | XIa | 26 | 23 | 2 | 1 | 0 |
 | XIb | 22 | 11 | 11 | 0 | 0 |
 | XIII | 1 | 1 | 0 | 0 | 0 |
 | text | 18 | 16 | 0 | 2 | 0 |
 | (blank) | 2 | 0 | 0 | 0 | 2 |
-| all | 212 | 108 | 81 | 18 | 5 |
+| all | 213 | 109 | 81 | 18 | 5 |
 
 | survey table | rows | VERIFIED | CITED | CONJECTURE | a label that begins SAME AS | file |
 |---|---|---|---|---|---|---|
@@ -232,8 +233,9 @@ printed paper, has the answer of the published work, and the four files found he
 | R(C4,C4,C4,C4,C4,C4) | 34 [Ex22] | 37 | Daniel Kirtchakov | Yes | third party: public file | two checkers, every color | above the survey table | 2026-12-09 |
 | R(C4,K4,K4) | 52 [XSR1] | 53 | Yair Nik Atala Ríos | Yes | third party: public file | two checkers, every color | above the survey table | 2026-12-26 |
 | R(K4,K4,K4-e) | 55 [Ea1] | 58 | Yair Nik Atala Ríos | Yes | third party: public file | two checkers, every color | above the survey table | 2026-12-26 |
+| R(K5-e,K9) | 75 [Ea1] | 81 | Sam Barnes | Yes | third party: public file | two checkers, every color | above the survey table | 2026-12-26 |
 
-Intake: 35 accepted, 1 pending, 0 recorded as claims with no file checked here (`table/CURRENT.md`). To submit a lower bound, open a GitHub issue
+Intake: 36 accepted, 1 pending, 0 recorded as claims with no file checked here (`table/CURRENT.md`). To submit a lower bound, open a GitHub issue
 with the template "Submit a lower bound".
 
 ## Results of 4 November 2026 (phase 1)

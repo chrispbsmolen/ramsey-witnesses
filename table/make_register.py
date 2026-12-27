@@ -85,10 +85,12 @@ reg = []
 # survey's lower bound and its reference: DS1 rev. 18, Table XIII p.62 (k = 6, m = 4: 34 and 38) and the list on p.63
 # ("34 <= R6(C4) <= 38 [Ex22] [Boza8]"), the text bound of 6.5(c) p.68 ("55 <= R(K4,K4,K4-e) <= 94 [Ea1] [LidP]") and
 # the text bound of 6.3.3(a) p.64 and 6.5(d) p.68 ("52 <= R(C4,K4,K4) <= 66 [XSR1] [BoRa]"), each
-# a single numeric lower bound in the text within registration/REGISTRATION_phase3.md, Scope.
+# a single numeric lower bound in the text within registration/REGISTRATION_phase3.md, Scope, and Table IIIa p.16
+# (row K9, column K5-e: 75 and 169, references p.17: Ea1 and BZ3).
 OTHER_CELLS = {'C4,C4,C4,C4,C4,C4': dict(survey_lower='34', lower_ref='Ex22', survey_table_of_lower='XIII', status=''),
                'K4,K4,K4-e': dict(survey_lower='55', lower_ref='Ea1', survey_table_of_lower='text', status=''),
                'C4,K4,K4': dict(survey_lower='52', lower_ref='XSR1', survey_table_of_lower='text', status=''),
+               'K5-e,K9': dict(survey_lower='75', lower_ref='Ea1', survey_table_of_lower='IIIa', status=''),
                # R_5(K2,3): the survey states no lower bound (intake Amendment 4); 34 follows from its 6.6(b) at k = 4 [ChGra1, LaMu] (row notes)
                'K2x3,K2x3,K2x3,K2x3,K2x3': dict(survey_lower='', lower_ref='', survey_table_of_lower='', status='')}
 
